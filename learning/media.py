@@ -26,6 +26,10 @@ PHOTOS = {
                 "en": "Writing posts with a phone and laptop", "zh": "用手機和筆電寫貼文"},
     "swing": {"id": "1650047708006-227ca59f5992", "by": "Kemal Esensoy", "user": "kemalesensoy",
               "en": "Working on a laptop from a hanging chair on a tropical beach", "zh": "在熱帶海灘的吊椅上用筆電工作"},
+    "woman_tech": {"id": "1580894908361-967195033215", "by": "ThisisEngineering", "user": "thisisengineering",
+                   "en": "A woman engineer working with code on multiple screens", "zh": "在多螢幕前寫程式的女性工程師"},
+    "woman_laptop": {"id": "1562071707-7249ab429b2a", "by": "Mulberry Digital", "user": "mulberrydigital",
+                     "en": "A smiling woman working on her laptop in a modern space", "zh": "在現代空間用筆電工作、帶著微笑的女性"},
     "office_it": {"id": "1766066014773-0074bf4911de", "by": "BaljkanN4", "user": "baljkann4",
                   "en": "A tech professional holding a laptop in a modern office", "zh": "在現代辦公室拿著筆電的科技工作者"},
     "team": {"id": "1519389950473-47ba0277781c", "by": "Marvin Meyer", "user": "marvelous",
@@ -67,10 +71,15 @@ def photo(lang, key, cover=False):
             f'<figcaption>{credit}</figcaption></figure>')
 
 
-def hero(lang, key="office_it"):
+def hero_src(key, w):
+    # 4:3 crop centred on faces, so the person stays in frame on phones and desktop
+    return f"https://images.unsplash.com/photo-{PHOTOS[key]['id']}?w={w}&h={round(w * 3 / 4)}&fit=crop&crop=faces,center&auto=format&q=72"
+
+
+def hero(lang, key="woman_tech"):
     p = PHOTOS[key]
-    return (f'<img src="{photo_src(key, 900)}" srcset="{photo_src(key, 600)} 600w, {photo_src(key, 900)} 900w, '
-            f'{photo_src(key, 1400)} 1400w" sizes="(min-width: 800px) 380px, 100vw" width="900" height="506" '
+    return (f'<img src="{hero_src(key, 900)}" srcset="{hero_src(key, 600)} 600w, {hero_src(key, 900)} 900w, '
+            f'{hero_src(key, 1400)} 1400w" sizes="(min-width: 800px) 460px, 100vw" width="900" height="675" '
             f'alt="{esc(p[lang])}" fetchpriority="high" decoding="async">'
             f'<span class="hero-credit">{CREDIT[lang]}: {esc(p["by"])} / Unsplash</span>')
 
