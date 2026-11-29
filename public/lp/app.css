@@ -521,3 +521,8 @@ body[data-lang="zh"] .hero h1 { font-size: 34px; line-height: 1.25; }
   .nl-form { flex-direction: row; }
   .nl-form input { flex: 1; }
 }
+
+/* pillars */
+.pillar-tools { margin: 6px 0 8px; }
+.cat .fd-promo { margin-top: 16px; }
+.guide .acards { margin-bottom: 10px; }

@@ -21,7 +21,7 @@ media.apply(GUIDES)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(os.path.dirname(HERE), "public")
-VERSION = "8"
+VERSION = "9"
 TRACK_FILE = os.path.join(HERE, "stats_url.txt")
 TRACK_URL = open(TRACK_FILE).read().strip() if os.path.exists(TRACK_FILE) else ""
 # Newsletter form (Kit): put the form's action URL from Kit's embed code in newsletter_action.txt. Hidden until then.
@@ -103,7 +103,7 @@ def next_card(lang, slug):
         g = GUIDES[slug]
         return f'''<a class="next" href="{url(lang, "guides/" + slug + "/")}">
   <span class="next-k">{u["next"]}</span><b>{esc(g[lang]["title"])}</b><span class="next-m">{g["minutes"]} {u["min"]}</span>{ICONS["arrow"]}</a>'''
-    return f'''<div class="next soon"><span class="next-k">{u["next"]} · {u["coming"]}</span><b>{esc(titles[lang])}</b></div>'''
+    return ""
 
 
 def mission_card(lang, key):
@@ -153,7 +153,7 @@ def render_blocks(lang, slug, blocks):
         elif kind == "fig":
             out.append(media.fig(lang, b[1]))
         elif kind == "mission":
-            out.append(f'<h2 class="ready">{UI[lang]["ready_h"]}</h2>' + mission_card(lang, b[1]))
+            pass
         else:
             raise ValueError(kind)
     return "\n".join(out)
@@ -165,7 +165,7 @@ def guide_index(lang):
 
 
 # ------------------------------------------------------------------------------------------------ page shell
-TABS = (("home", ""), ("tools", "tools/"), ("finder", "finder/"), ("library", "library/"), ("missions", "missions/"), ("about", "about/"), ("saved", "saved/"))
+TABS = (("home", ""), ("workflow", "library/?type=workflow"), ("affiliate", "library/?type=affiliate"), ("tools", "tools/"), ("about", "about/"), ("saved", "saved/"))
 
 
 def page(lang, rel, title, desc, body, tab, extra_head="", og=None):
@@ -263,10 +263,15 @@ def home(lang):
         if not arts:
             continue
         cards = "".join(article_card(lang, g) for g in arts)
+        extra = ""
+        if k == "tools":
+            extra = (f'<div class="tgrid pillar-tools">{"".join(tool_tile(lang, x) for x in GUIDE_TOOLS)}</div>'
+                     f'<a class="cat-more" href="{url(lang, "tools/")}">{u["tg"]["all"]} →</a>{finder_promo(lang)}')
         cats.append(f'''<section class="cat" style="--c:{t["color"]}">
-  <div class="cat-h"><span class="cat-n">{n}</span><div><h2>{esc(t[lang])}</h2><p>{esc(t["d" + lang])}</p></div></div>
+  <div class="cat-h"><span class="cat-n">{n}</span><div><h2>{t["icon"]} {esc(t[lang])}</h2><p>{esc(t["d" + lang])}</p></div></div>
   <div class="rail">{cards}</div>
-  <a class="cat-more" href="{url(lang, "library/")}?type={k}">{u["see_all"]} {esc(t[lang])} →</a>
+  <a class="cat-more" href="{url(lang, "library/")}?type={k}">{u["pillar_all"]}「{esc(t[lang])}」→</a>
+  {extra}
 </section>''')
     work = "".join(
         f'<a class="work" href="{href}"{BLANK if href.startswith("http") else ""}>'
@@ -277,8 +282,8 @@ def home(lang):
     <h1>{esc(u["hero_h1a"])} <em>{esc(u["hero_h1b"])}</em></h1>
     <p class="lede">{esc(u["hero_lede"])}</p>
     <div class="cta">
-      <a class="btn" href="{url(lang, "tools/")}">🧰 {u["cta_mission"]}</a>
-      <a class="btn btn-line" href="{url(lang, "library/")}">📚 {u["cta_library"]}</a>
+      <a class="btn" href="{url(lang, "library/")}?type=workflow">✍️ {u["cta_mission"]}</a>
+      <a class="btn btn-line" href="{url(lang, "tools/")}">🧰 {u["cta_library"]}</a>
     </div>
   </div>
   <div class="hero-pic">{media.hero(lang)}</div>
@@ -287,14 +292,8 @@ def home(lang):
   <h2 class="sec">{u["continue_h"]}</h2>
   <a class="cont-card" href="#"><span class="cont-t"></span>{ICONS["arrow"]}</a>
 </section>
-<section class="tg-home">
-  <div class="sec-row"><h2 class="sec">{u["tg"]["home_h"]}</h2><a href="{url(lang, "tools/")}">{u["tg"]["all"]} →</a></div>
-  <p class="muted tg-home-p">{esc(u["tg"]["home_p"])}</p>
-  <div class="tgrid">{"".join(tool_tile(lang, t) for t in GUIDE_TOOLS)}</div>
-</section>
-{finder_promo(lang)}
-{newsletter(lang)}
 {"".join(cats)}
+{newsletter(lang)}
 <section class="svc">
   <div class="svc-txt">
     <span class="kicker">{u["svc_k"]}</span>
@@ -385,21 +384,14 @@ def guide_page(lang, g):
     has_tools = any(b[0] == "tool" for b in G["blocks"])
     disc = (f'<p class="disc">{esc(u["disclosure_short"])} <a href="{url(lang, "disclosure/")}">{u["disclosure_link"]}</a></p>'
             if has_tools else "")
-    in_mission = g["path"] is not None
-    if in_mission:
-        p = PATH_BY_KEY[g["path"]]
-        crumb = (f'<a class="crumb" href="{url(lang, "missions/" + p["key"] + "/")}">← 🎯 {esc(p[lang][0])}</a>')
-        slugs = live_slugs(p)
-        idx = slugs.index(g["slug"])
-        nxt = slugs[idx + 1] if idx + 1 < len(slugs) else None
-        end_next = (next_card(lang, nxt) if nxt else
-                    f'<a class="next" href="{url(lang, "missions/" + p["key"] + "/")}"><span class="next-k">{u["back_mission"]}</span>'
-                    f'<b>{esc(p[lang][0])}</b>{ICONS["arrow"]}</a>')
-        done_l, done_d, tab = u["mark_done"], u["is_done"], "missions"
-    else:
-        crumb = f'<a class="crumb" href="{url(lang, "library/")}">← 📚 {u["back_library"]}</a>'
-        end_next = ""
-        done_l, done_d, tab = u["mark_read"], u["is_read"], "library"
+    T = TYPES[g["kind"]]
+    crumb = f'<a class="crumb" href="{url(lang, "library/")}?type={g["kind"]}">← {T["icon"]} {esc(T[lang])}</a>'
+    related = [x for x in by_date() if x["kind"] == g["kind"] and x["slug"] != g["slug"]][:3]
+    end_next = ""
+    if related:
+        end_next = (f'<h2 class="ready">{u["more_pillar"]}「{esc(T[lang])}」</h2><div class="acards">'
+                    + "".join(article_card(lang, x) for x in related) + '</div>')
+    done_l, done_d, tab = u["mark_read"], u["is_read"], g["kind"]
     body = f'''
 {crumb}
 <article class="guide" data-guide="{g["slug"]}">
@@ -419,6 +411,7 @@ def guide_page(lang, g):
     {end_next}
     <button class="btn btn-line share-end" type="button" data-share>{ICONS["share"]} {u["share"]}</button>
   </div>
+  {newsletter(lang)}
 </article>'''
     og = (f"https://images.unsplash.com/photo-{media.PHOTOS[g['cover']]['id']}?w=1200&h=630&fit=crop&auto=format&q=75"
           if g.get("cover") else None)
@@ -649,7 +642,7 @@ def about_page(lang):
     body = f'''<section class="page-h"><span class="kicker">PixPlay Learning</span><h1 style="margin-top:12px">{u["about"]}</h1>
 <p class="lede">{esc(u["about_short"])}</p></section>
 <article class="guide plain">{prose(ABOUT[lang])}</article>
-<div class="cta" style="margin-top:22px"><a class="btn" href="{url(lang, "tools/")}">🧰 {u["cta_mission"]}</a>
+<div class="cta" style="margin-top:22px"><a class="btn" href="{url(lang, "library/")}?type=workflow">✍️ {u["cta_mission"]}</a>
 <a class="btn btn-line" href="{url(lang, "library/")}">📚 {u["cta_library"]}</a></div>'''
     return page(lang, "about/", u["about"], u["about_short"], body, "")
 
@@ -687,9 +680,8 @@ def main():
         shutil.rmtree(os.path.join(PUBLIC, d), ignore_errors=True)
     pages = []
     for lang in LANGS:
-        out = [("", home(lang)), ("missions/", missions(lang)), ("library/", library(lang)), ("tools/", tools_page(lang)),
+        out = [("", home(lang)), ("library/", library(lang)), ("tools/", tools_page(lang)),
                ("saved/", saved_page(lang)), ("disclosure/", disclosure_page(lang)), ("about/", about_page(lang))]
-        out += [(f"missions/{p['key']}/", mission_page(lang, p)) for p in PATHS]
         out += [(f"guides/{s}/", guide_page(lang, g)) for s, g in GUIDES.items()]
         out += [(f"tools/{t['key']}/", tool_guide_page(lang, t)) for t in GUIDE_TOOLS]
         out += [("finder/", finder_page(lang))]

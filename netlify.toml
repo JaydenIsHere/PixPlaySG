@@ -17,6 +17,19 @@
   status = 302
   force = true
 
+# Missions were replaced by content pillars (29 Nov 2026); send old links to the articles page.
+[[redirects]]
+  from = "/en/missions/*"
+  to = "/en/library/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zh/missions/*"
+  to = "/zh/library/"
+  status = 301
+  force = true
+
 # React Router client-side routes (e.g. /access, /privacy-policy) have no matching
 # static file on Netlify's CDN, so direct visits or refreshes 404 without this.
 [[redirects]]

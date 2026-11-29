@@ -16,7 +16,7 @@ GUIDES = {}
 def guide(slug, path, minutes, date, en, zh, kind="guide", mission=None):
     """path = the mission this guide is a step of (None for library articles); mission = mission to recommend at the end."""
     if kind == "guide":  # mission lessons: the Start mission is "getting started", the rest are "level up"
-        kind = "start" if path == "start" else "levelup"
+        kind = "affiliate" if path == "start" else "workflow"
     GUIDES[slug] = {"slug": slug, "path": path, "minutes": minutes, "date": date, "en": en, "zh": zh,
                     "kind": kind, "mission": mission or path}
 
@@ -303,7 +303,7 @@ zh={
 
 
 # =============================================================================================== LIBRARY ARTICLES
-guide("why-take-affiliate-marketing-seriously", None, 6, "2026-11-28", kind="start", mission="start",
+guide("why-take-affiliate-marketing-seriously", None, 6, "2026-11-28", kind="affiliate", mission="start",
 en={
     "title": "Why affiliate marketing is worth taking seriously (and what it's not)",
     "desc": "No product to build, almost no cost to start, and skills that help any business. Plus the honest parts: it's slow at first, and it's not passive at the start.",
@@ -382,7 +382,7 @@ zh={
 })
 
 # ---------------------------------------------------------------------------------------------------------------
-guide("make-vs-manychat-vs-metricool", None, 7, "2026-11-28", kind="compare", mission="autopilot",
+guide("make-vs-manychat-vs-metricool", None, 7, "2026-11-28", kind="tools", mission="autopilot",
 en={
     "title": "Make vs ManyChat vs Metricool: which one do you need first?",
     "desc": "Three popular tools that people often mix up. What each one actually does, the pros and cons, and a simple way to decide which to set up first.",
@@ -473,7 +473,7 @@ zh={
 })
 
 # ---------------------------------------------------------------------------------------------------------------
-guide("content-marketing-small-business", None, 6, "2026-11-28", kind="start", mission="content",
+guide("content-marketing-small-business", None, 6, "2026-11-28", kind="workflow", mission="content",
 en={
     "title": "How content marketing grows a small business with zero ad budget",
     "desc": "Why helpful posts keep working long after ads stop, the 3 kinds of content that work for small businesses, and a 1-hour weekly routine with AI.",
@@ -554,7 +554,7 @@ zh={
 })
 
 # ---------------------------------------------------------------------------------------------------------------
-guide("avoid-account-suspension", None, 7, "2026-11-28", kind="levelup", mission="autopilot",
+guide("avoid-account-suspension", None, 7, "2026-11-28", kind="workflow", mission="autopilot",
 en={
     "title": "Don't lose your account: how to stay within Threads and Instagram's rules",
     "desc": "Why accounts get suspended when you automate or post links, the posting habits that keep you in good standing, how to secure your account, and what to do if it happens anyway.",
