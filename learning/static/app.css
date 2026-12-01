@@ -526,3 +526,23 @@ body[data-lang="zh"] .hero h1 { font-size: 34px; line-height: 1.25; }
 .pillar-tools { margin: 6px 0 8px; }
 .cat .fd-promo { margin-top: 16px; }
 .guide .acards { margin-bottom: 10px; }
+
+/* workflow hub + steps */
+.wf-cards { display: grid; gap: 10px; margin: 6px 0 22px; }
+.wf-card { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 16px; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink); }
+.wf-card:active { transform: scale(.985); }
+.wf-n { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-weight: 900; font-size: 19px; color: #fff; background: var(--red); }
+.wf-b b { display: block; font-weight: 900; font-size: 17px; line-height: 1.35; }
+.wf-b small { display: block; color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 3px; }
+.wf-go { display: inline-block; margin-top: 6px; font-weight: 800; font-size: 14px; color: var(--red); }
+.wf-card .row-done { position: absolute; top: 14px; right: 14px; }
+.wf-card.is-done .row-done { display: grid; }
+.wf-pill { display: inline-block; margin: 0 0 12px 10px; font-size: 12.5px; font-weight: 900; color: #fff; background: var(--red); border-radius: 999px; padding: 3px 10px; vertical-align: middle; }
+.toolbox { border-radius: 18px; border: 1.5px solid var(--line); padding: 12px; margin: 6px 0 22px; background: var(--bg-2); }
+.tb-h { font-weight: 900; margin: 2px 4px 10px; }
+.tb-row { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: #fff; color: var(--ink); margin-bottom: 8px; border: 1px solid var(--line); }
+.tb-row:last-child { margin-bottom: 0; }
+.tb-b { flex: 1; min-width: 0; }
+.tb-b b { font-weight: 900; margin-right: 8px; }
+.tb-b small { display: block; color: var(--ink-2); font-size: 14px; margin-top: 4px; line-height: 1.5; }
+.tb-go { font-weight: 900; color: var(--red); }

@@ -647,3 +647,6 @@ zh={
         ("mission", "autopilot"),
     ],
 })
+
+
+import workflow_guides  # noqa: E402,F401  (registers the 7-step workflow hub + articles)
