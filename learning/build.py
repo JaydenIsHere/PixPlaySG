@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import LANGS, SITE, UI, PATHS, TOOLS, TOOL_CATS, TESTING, DISCLOSURE, TYPES, ABOUT, FREE_PDF  # noqa: E402
 from guides import GUIDES  # noqa: E402
-from workflow_guides import WF_HUB, WF_STEPS  # noqa: E402
+from workflow_guides import WF_HUB, WF_STEPS, ELEMENTS  # noqa: E402
 import media  # noqa: E402
 from tools_data import GUIDE_TOOLS, TOOL_GROUPS, PERSONAS, DEEP  # noqa: E402
 
@@ -22,7 +22,7 @@ media.apply(GUIDES)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(os.path.dirname(HERE), "public")
-VERSION = "10"
+VERSION = "11"
 TRACK_FILE = os.path.join(HERE, "stats_url.txt")
 TRACK_URL = open(TRACK_FILE).read().strip() if os.path.exists(TRACK_FILE) else ""
 # Newsletter form (Kit): put the form's action URL from Kit's embed code in newsletter_action.txt. Hidden until then.
@@ -134,6 +134,50 @@ def toolbox_html(lang, items):
     return f'<div class="toolbox"><div class="tb-h">🧰 {w["tools"]}</div>{"".join(rows)}</div>'
 
 
+PERSON = '<span class="ed-p"><i class="ed-head"></i><i class="ed-body"></i></span>'
+
+
+def demo_html(lang, el):
+    k, dm = el["key"], el["demo"][lang]
+    if k == "sub":
+        words = "".join(f'<span class="w" style="animation-delay:{i * 0.35:.2f}s">{esc(w)}</span>' for i, w in enumerate(dm.split()))
+        inner = PERSON + f'<span class="ed-sub">{words}</span>'
+    elif k == "card":
+        inner = PERSON + f'<span class="ed-card"><b>{esc(dm[0])}</b><i>{esc(dm[1])}</i></span>'
+    elif k == "broll":
+        inner = (f'<span class="ed-scene s1">{PERSON}</span>'
+                 f'<span class="ed-scene s2"><span class="ed-prop">☕️</span><span class="ed-tag">{esc(dm)}</span></span>')
+    elif k == "tr":
+        inner = (f'<span class="ed-track"><span class="ed-pane a"><i class="ed-bg office"></i>{PERSON}</span>'
+                 f'<span class="ed-pane b"><i class="ed-bg outdoor"></i>{PERSON}</span></span>')
+    elif k == "sfx":
+        bars = "".join(f'<i style="animation-delay:{i * 0.12:.2f}s"></i>' for i in range(7))
+        inner = PERSON + f'<span class="ed-ding">{esc(dm)}</span><span class="ed-wave">{bars}</span>'
+    elif k == "bgm":
+        notes = "".join(f'<i style="animation-delay:{i * 0.6:.1f}s;left:{18 + i * 24}%">{n}</i>' for i, n in enumerate("♪♫♪♬"))
+        inner = PERSON + f'<span class="ed-notes">{notes}</span><span class="ed-vol"><b></b></span>'
+    elif k == "vfx":
+        inner = f'<span class="ed-zoom">{PERSON}</span>'
+    else:
+        rows = "".join(f'<span class="ed-li" style="animation-delay:{0.4 + i * 0.5:.1f}s"><b>✓</b>{esc(x)}</span>' for i, x in enumerate(dm))
+        inner = PERSON + f'<span class="ed-list">{rows}</span>'
+    return f'<div class="ed ed--{k}" role="img" aria-label="{esc(el[lang][0])}">{inner}</div>'
+
+
+def elements_html(lang):
+    w = UI[lang]["wf"]
+    cards = []
+    for n, el in enumerate(ELEMENTS, 1):
+        title, desc, tip = el[lang]
+        cards.append(f'''<div class="el-card">
+  <h3><span class="el-n">{n}</span>{esc(title)}</h3>
+  {demo_html(lang, el)}
+  <p>{esc(desc)}</p>
+  <p class="el-tip">💡 <b>{w["tip"]}：</b>{esc(tip)}</p>
+</div>''')
+    return f'<p class="muted el-note">{esc(w["demo"])}</p><div class="el-cards">{"".join(cards)}</div>'
+
+
 def steps_html(lang):
     w = UI[lang]["wf"]
     cards = []
@@ -196,6 +240,8 @@ def render_blocks(lang, slug, blocks):
             out.append(toolbox_html(lang, b[1]))
         elif kind == "media":
             pass  # filled in later; listed in learning/PRODUCTION.md
+        elif kind == "elements":
+            out.append(elements_html(lang))
         elif kind == "steps":
             out.append(steps_html(lang))
         elif kind == "mission":

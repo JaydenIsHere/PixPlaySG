@@ -546,3 +546,80 @@ body[data-lang="zh"] .hero h1 { font-size: 34px; line-height: 1.25; }
 .tb-b b { font-weight: 900; margin-right: 8px; }
 .tb-b small { display: block; color: var(--ink-2); font-size: 14px; margin-top: 4px; line-height: 1.5; }
 .tb-go { font-weight: 900; color: var(--red); }
+
+/* 7 editing elements: cards + looping demos */
+.el-note { font-size: 13.5px; margin: -4px 0 12px !important; }
+.el-cards { display: grid; gap: 14px; margin-bottom: 20px; }
+.el-card { border: 1px solid var(--line); border-radius: 20px; padding: 16px; background: #fff; box-shadow: var(--shadow); }
+.el-card h3 { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 900; margin: 0 0 12px; }
+.el-n { width: 30px; height: 30px; border-radius: 10px; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 15px; flex: none; }
+.el-card p { margin: 12px 0 0 !important; }
+.el-tip { background: var(--cyan-soft); border-radius: 12px; padding: 10px 12px; font-size: 15px; }
+.ed { position: relative; width: 150px; height: 266px; margin: 0 auto; border-radius: 22px; border: 6px solid #17181c; overflow: hidden;
+  background: linear-gradient(180deg, #e7fbfa 0%, #ffffff 100%); }
+.ed-p { position: absolute; left: 50%; bottom: -8px; width: 104px; height: 168px; transform: translateX(-50%); }
+.ed-head { position: absolute; left: 50%; top: 0; width: 52px; height: 52px; margin-left: -26px; border-radius: 50%; background: #f1c7a3; }
+.ed-head::after { content: ""; position: absolute; left: -2px; top: -4px; width: 56px; height: 26px; border-radius: 28px 28px 6px 6px; background: #3b2f2a; }
+.ed-body { position: absolute; left: 0; bottom: 0; width: 104px; height: 108px; border-radius: 48px 48px 0 0; background: var(--teal); }
+.ed-sub { position: absolute; left: 8px; right: 8px; bottom: 30px; text-align: center; font-weight: 900; font-size: 13px; line-height: 1.5; z-index: 2; }
+.ed-sub .w, .ed-sub.static { display: inline-block; color: #fff; background: rgba(23,24,28,.78); padding: 1px 5px; margin: 1px; border-radius: 5px; }
+.ed-sub.static { padding: 3px 6px; white-space: nowrap; font-size: 12px; }
+.ed-sub .hl { display: inline-block; border-radius: 4px; padding: 0 3px; }
+.ed-scene, .ed-pane { position: absolute; inset: 0; }
+.ed-prop { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 64px; }
+.ed-tag { position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 900; color: #fff; background: var(--red); padding: 2px 8px; border-radius: 999px; }
+.ed--broll .s2 { background: #fdecef; }
+.ed-track { position: absolute; top: 0; left: 0; width: 200%; height: 100%; display: flex; }
+.ed-pane { position: relative; width: 50%; height: 100%; }
+.ed-pane.b { background: #fdecef; }
+.ed-ding { position: absolute; top: 34px; right: 12px; font-weight: 900; font-size: 18px; color: var(--red); z-index: 2; }
+.ed-wave { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 30px; display: flex; align-items: flex-end; justify-content: center; gap: 4px; z-index: 2; }
+.ed-wave i { width: 6px; height: 6px; border-radius: 3px; background: #fff; }
+.ed-zoom { position: absolute; inset: 0; transform-origin: 50% 30%; }
+.ed-list { position: absolute; top: 14px; left: 10px; right: 10px; display: grid; gap: 6px; z-index: 2; }
+.ed-li { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; background: #fff; border-radius: 8px; padding: 4px 8px; box-shadow: 0 2px 6px rgba(20,20,30,.12); }
+.ed-li b { width: 16px; height: 16px; border-radius: 50%; background: var(--red); color: #fff; font-size: 10px; display: grid; place-items: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .ed-sub .w { opacity: 0; animation: edWord 3.6s ease infinite; }
+  @keyframes edWord { 0% { opacity: 0; transform: translateY(6px); } 8%, 78% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; } }
+  .ed-sub .hl { animation: edHl 3s ease infinite; }
+  @keyframes edHl { 0%, 25% { background: transparent; transform: scale(1); } 35% { background: var(--red); transform: scale(1.18); } 45%, 88% { background: var(--red); transform: scale(1); } 100% { background: transparent; } }
+  .ed--broll .s2 { animation: edCut 3.6s steps(1, end) infinite; }
+  @keyframes edCut { 0% { opacity: 0; } 35% { opacity: 1; } 70% { opacity: 0; } 100% { opacity: 0; } }
+  .ed-track { animation: edSlide 3.6s cubic-bezier(.7, 0, .3, 1) infinite; }
+  @keyframes edSlide { 0%, 30% { transform: translateX(0); } 42%, 72% { transform: translateX(-50%); } 84%, 100% { transform: translateX(0); } }
+  .ed-wave i { animation: edBar 1s ease-in-out infinite; }
+  @keyframes edBar { 0%, 100% { height: 6px; } 50% { height: 28px; } }
+  .ed-ding { opacity: 0; animation: edDing 2.4s ease infinite; }
+  @keyframes edDing { 0%, 30% { opacity: 0; transform: scale(.4) rotate(-10deg); } 40% { opacity: 1; transform: scale(1.25) rotate(4deg); } 55%, 75% { opacity: 1; transform: scale(1) rotate(0); } 90%, 100% { opacity: 0; } }
+  .ed-zoom { animation: edZoom 3.2s ease infinite; }
+  @keyframes edZoom { 0%, 30% { transform: scale(1); } 38% { transform: scale(1.45); } 41% { transform: scale(1.45) translateX(-3px); } 44% { transform: scale(1.45) translateX(3px); } 47%, 80% { transform: scale(1.45); } 90%, 100% { transform: scale(1); } }
+  .ed-li { opacity: 0; animation: edLi 4s ease infinite; }
+  @keyframes edLi { 0% { opacity: 0; transform: translateX(-12px); } 10%, 80% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; } }
+}
+@media (min-width: 760px) { .el-cards { grid-template-columns: 1fr 1fr; } }
+
+/* v2 demos: text card, backgrounds, music */
+.ed-card { position: absolute; top: 26px; left: 10px; right: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 2; }
+.ed-card b { font-size: 26px; font-weight: 900; color: #fff; background: var(--red); padding: 2px 12px; border-radius: 8px; box-shadow: 0 4px 0 #8f0f28; }
+.ed-card i { font-style: normal; font-size: 17px; font-weight: 900; color: #17181c; background: #fff; padding: 1px 10px; border-radius: 6px; box-shadow: 0 3px 0 #c9ccd3; }
+.ed-bg { position: absolute; inset: 0; }
+.ed-bg.office { background: linear-gradient(180deg, #e7fbfa 0 62%, #cfeeed 62% 100%); }
+.ed-bg.office::before { content: ""; position: absolute; top: 22px; left: 14px; width: 40px; height: 52px; border: 4px solid #9fd8d6; border-radius: 4px; background: #fff; }
+.ed-bg.outdoor { background: linear-gradient(180deg, #ffe7c2 0 55%, #b9e3a8 55% 100%); }
+.ed-bg.outdoor::before { content: ""; position: absolute; top: 20px; right: 18px; width: 34px; height: 34px; border-radius: 50%; background: #ffc43d; }
+.ed-pane.b { background: none; }
+.ed-notes { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.ed-notes i { position: absolute; bottom: 120px; font-style: normal; font-size: 20px; font-weight: 900; color: var(--red); opacity: 0; }
+.ed-vol { position: absolute; left: 14px; right: 14px; bottom: 14px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.6); z-index: 2; overflow: hidden; }
+.ed-vol b { display: block; height: 100%; width: 70%; background: var(--red); border-radius: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ed-card b { animation: edCardA 3.2s ease infinite; }
+  .ed-card i { animation: edCardB 3.2s ease infinite; }
+  @keyframes edCardA { 0%, 12% { opacity: 0; transform: scale(.3); } 22% { opacity: 1; transform: scale(1.15); } 30%, 85% { opacity: 1; transform: scale(1); } 95%, 100% { opacity: 0; transform: scale(1); } }
+  @keyframes edCardB { 0%, 30% { opacity: 0; transform: translateY(10px); } 40%, 85% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; } }
+  .ed-notes i { animation: edNote 2.4s ease-in infinite; }
+  @keyframes edNote { 0% { opacity: 0; transform: translateY(0) rotate(-10deg); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-90px) rotate(12deg); } }
+  .ed-vol b { animation: edVol 3.6s ease infinite; }
+  @keyframes edVol { 0%, 25% { width: 70%; } 35%, 70% { width: 22%; } 80%, 100% { width: 70%; } }
+}
