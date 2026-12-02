@@ -652,3 +652,6 @@ body[data-lang="zh"] .hero h1 { font-size: 34px; line-height: 1.25; }
 .yt-box { position: relative; padding-top: 56.25%; border-radius: 14px; overflow: hidden; background: #000; }
 .yt-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media (min-width: 760px) { .cta-big { width: auto; } }
+
+/* sub-sections inside an article */
+.guide h3.sub { font-size: 18.5px; font-weight: 900; margin: 28px 0 10px; padding: 10px 14px; border-radius: 12px; background: var(--red-soft); color: var(--ink); line-height: 1.4; }

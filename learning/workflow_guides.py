@@ -83,7 +83,7 @@ zh={
                    "賣給誰：一種很具體的客人，不是「所有人」。",
                    "他最大的困擾：用他自己會講的話寫。",
                    "為什麼是我（USP）：你跟其他選擇比，有什麼不一樣或更好的地方。"]),
-        ("copy", "品牌定位提示詞（貼到 ChatGPT 或 Claude）", "我在〔城市／市場〕經營〔生意〕，把〔服務／產品〕賣給〔客人類型〕。\n請一次問我一個問題，總共 10 個，幫我找出我的獨特賣點，以及理想客人最大的困擾。\n最後用 4 句話總結我的品牌定位：我賣什麼、賣給誰、他最大的困擾、為什麼是我。\n請用台灣繁體中文。"),
+        ("copy", "品牌定位提示詞（貼到 ChatGPT 或 Claude）", "我在〔城市／市場〕經營〔生意〕，把〔服務／產品〕賣給〔客人類型〕。\n請一次問我一個問題，總共 10 個，幫我找出我的獨特賣點，以及理想客人最大的困擾。\n最後用 4 句話總結我的品牌定位：我賣什麼、賣給誰、他最大的困擾、為什麼是我。\n請用繁體中文。"),
         ("h2", "2. 研究同業中影片有流量的帳號"),
         ("ol", ["找 5–10 個你這一行（或國外類似產業）影片流量很好的帳號。",
                 "把他們的影片按「最多觀看」排序，看前 10 支。",
@@ -111,7 +111,7 @@ en={
         ("h2", "1. Start from your logo"),
         ("p", "Take 2–3 colours from your logo: one main colour, one accent and one neutral (white, black or grey). These become your video text highlights, thumbnail backgrounds and subtitle style."),
         ("h2", "2. No logo yet? Two options"),
-        ("ul", ["<b>AI logo tools:</b> fast and cheap for a first version. Good when you're just starting and testing.",
+        ("ul", ["<b>Make it yourself in Canva:</b> start from a logo template, change the text, colours and icon. Free, and good enough when you're just starting and testing.",
                 "<b>Hire a designer on Fiverr:</b> better if you want something original and polished. Give them your positioning from step 1 and 3 logos you like."]),
         ("h2", "3. Set up your brand kit once"),
         ("check", ["Logo files (with a transparent background).",
@@ -121,9 +121,8 @@ en={
                    "One thumbnail template."]),
         ("media", "shot", "Screenshot of a brand kit (logo, colour codes, fonts, thumbnail template) set up in Canva or your editor.",
          "品牌組合截圖（Logo、色碼、字體、封面模板），在 Canva 或剪輯軟體裡設定好的樣子。"),
-        ("toolbox", [("Canva", "https://www.canva.com", "Brand kit, thumbnail templates, quick graphics.", "品牌組合、封面模板、快速做圖。", True),
-                     ("Fiverr", "https://www.fiverr.com", "Hire a designer for a logo or brand kit.", "找設計師做 Logo 或品牌組合。", False),
-                     ("Looka", "https://looka.com", "AI logo maker for a quick first logo.", "用 AI 快速做出第一版 Logo。", False)]),
+        ("toolbox", [("Canva", "https://www.canva.com", "Logo templates, brand kit, thumbnail templates and quick graphics, all free to start.", "Logo 模板、品牌組合、封面模板、快速做圖，免費就能開始。", True),
+                     ("Fiverr", "https://www.fiverr.com", "Hire a designer for a logo or brand kit.", "找設計師做 Logo 或品牌組合。", False)]),
         ("tip", "Consistency beats creativity here. Five videos that all look the same build more recognition than five beautifully different ones."),
     ],
 },
@@ -135,7 +134,7 @@ zh={
         ("h2", "1. 從你的 Logo 開始"),
         ("p", "從 Logo 裡挑 2–3 個顏色：一個主色、一個強調色、一個中性色（白、黑或灰）。它們會變成你影片的文字重點色、封面底色和字幕樣式。"),
         ("h2", "2. 還沒有 Logo？兩個選擇"),
-        ("ul", ["<b>AI Logo 工具：</b>快又便宜，適合剛開始、還在測試的時候。",
+        ("ul", ["<b>用 Canva 自己做：</b>從 Logo 模板開始，改文字、顏色和圖示。免費，剛開始、還在測試的時候就很夠用。",
                 "<b>在 Fiverr 找設計師：</b>想要原創、精緻一點的話比較好。把第 1 步的品牌定位，加上 3 個你喜歡的 Logo 給他參考。"]),
         ("h2", "3. 一次設定好你的品牌組合"),
         ("check", ["Logo 檔案（透明背景）。",
@@ -145,9 +144,8 @@ zh={
                    "一個封面模板。"]),
         ("media", "shot", "Screenshot of a brand kit (logo, colour codes, fonts, thumbnail template) set up in Canva or your editor.",
          "品牌組合截圖（Logo、色碼、字體、封面模板），在 Canva 或剪輯軟體裡設定好的樣子。"),
-        ("toolbox", [("Canva", "https://www.canva.com", "Brand kit, thumbnail templates, quick graphics.", "品牌組合、封面模板、快速做圖。", True),
-                     ("Fiverr", "https://www.fiverr.com", "Hire a designer for a logo or brand kit.", "找設計師做 Logo 或品牌組合。", False),
-                     ("Looka", "https://looka.com", "AI logo maker for a quick first logo.", "用 AI 快速做出第一版 Logo。", False)]),
+        ("toolbox", [("Canva", "https://www.canva.com", "Logo templates, brand kit, thumbnail templates and quick graphics, all free to start.", "Logo 模板、品牌組合、封面模板、快速做圖，免費就能開始。", True),
+                     ("Fiverr", "https://www.fiverr.com", "Hire a designer for a logo or brand kit.", "找設計師做 Logo 或品牌組合。", False)]),
         ("tip", "這一步，一致比創意重要。5 支風格一樣的影片，比 5 支各自很美但都不一樣的影片，更讓人記得你。"),
     ],
 })
@@ -195,7 +193,7 @@ zh={
                 "<b>迷思與行內知識：</b>只有你這一行的人才知道的事。",
                 "<b>幕後日常：</b>你工作的一天、怎麼跟同事合作、你的理想客人是誰，還有你會拒絕的客人。"]),
         ("tip", "每一種拍 3–4 支，就是 30 支，你再也不會對著空白畫面發呆。"),
-        ("copy", "題目提示詞（接在第 1 步的品牌定位後面貼上）", "這是我的品牌定位：〔貼上你的 4 句話〕。\n請給我 30 個短影音題目，分成這 9 種類型：我是誰、我有什麼不一樣、吸睛內容、受眾痛點、我怎麼解決常見問題、改變的過程、客戶見證、迷思與行內知識、幕後日常。\n每個題目都寫一句 12 個字以內的開頭。請用台灣繁體中文。"),
+        ("copy", "題目提示詞（接在第 1 步的品牌定位後面貼上）", "這是我的品牌定位：〔貼上你的 4 句話〕。\n請給我 30 個短影音題目，分成這 9 種類型：我是誰、我有什麼不一樣、吸睛內容、受眾痛點、我怎麼解決常見問題、改變的過程、客戶見證、迷思與行內知識、幕後日常。\n每個題目都寫一句 12 個字以內的開頭。請用繁體中文。"),
         ("media", "shot", "Screenshot of a 30-topic plan in a sheet, grouped by the 9 types.",
          "30 個題目規劃的截圖（試算表），依 9 種類型分組。"),
         ("warn", "客戶見證一定要是真的，而且要經過客人同意。假評價會毀掉信任，在很多地方也違反廣告法規。"),
@@ -248,7 +246,7 @@ zh={
                 "把品牌定位、題目和開頭給 AI，請它寫一份 45–60 秒的腳本。",
                 "改成你的語氣：刪掉你平常不會講的字，加一個真實例子或加碼小技巧。",
                 "大聲念一次。卡住的地方，就把句子改簡單。"]),
-        ("copy", "腳本提示詞", "我的品牌定位：〔第 1 步的 4 句話〕。\n題目：〔題目〕。開頭：〔第一句話〕。\n請寫一份 45–60 秒、對著鏡頭講的腳本：開頭、問題、3 個簡短重點或步驟、一個行動呼籲。\n句子要短、口語、不要術語。再給我一個重點條列版本，讓我可以自由發揮。請用台灣繁體中文。"),
+        ("copy", "腳本提示詞", "我的品牌定位：〔第 1 步的 4 句話〕。\n題目：〔題目〕。開頭：〔第一句話〕。\n請寫一份 45–60 秒、對著鏡頭講的腳本：開頭、問題、3 個簡短重點或步驟、一個行動呼籲。\n句子要短、口語、不要術語。再給我一個重點條列版本，讓我可以自由發揮。請用繁體中文。"),
         ("media", "video", "Optional short video (60–90s): you turning one topic into a script, then into bullet points. Show the thinking, not the software.",
          "（選擇性）短影片（60–90 秒）：你把一個題目變成腳本，再變成重點條列。重點是思考過程，不是軟體畫面。"),
         ("toolbox", [("Strategic Script System", "https://payhip.com/b/DuAiF", "Our own system. Its prompt generator blends consumer-psychology hooks into your main script, ready to film.", "我們自己的系統。提示詞產生器會把消費心理學的開頭融入你的主要腳本，寫完就能拍。", True),
@@ -407,12 +405,12 @@ zh={
         ("h2", "1. 提前排程"),
         ("p", "用排程工具一次排好一整週。時間要固定，並保持 80/20 的比例：大部分是有幫助的影片，少數才是推銷。"),
         ("h2", "2. 用 AI 寫說明文字"),
-        ("copy", "說明文字提示詞", "這是我的影片腳本：〔貼上腳本〕。\n請寫一段簡短的社群說明文字：一句開頭、2–3 句有價值的內容、一個簡單的行動呼籲，加上 3–5 個相關 hashtag。口語、親切的語氣，用台灣繁體中文。"),
+        ("copy", "說明文字提示詞", "這是我的影片腳本：〔貼上腳本〕。\n請寫一段簡短的社群說明文字：一句開頭、2–3 句有價值的內容、一個簡單的行動呼籲，加上 3–5 個相關 hashtag。口語、親切的語氣，用繁體中文。"),
         ("h2", "3. 封面：標題最關鍵"),
         ("ul", ["用第 2 步的封面模板，顏色永遠跟品牌一致。",
                 "認真花時間想<b>封面標題</b>，它是大家會不會點進來的最大原因。",
                 "要短（6 個字左右）、具體、讓人好奇。請 AI 給 10 個選項，再挑最好的。"]),
-        ("copy", "封面標題提示詞", "我的影片在講：〔題目〕。我的受眾：〔誰〕。\n請給我 10 個封面標題，每個 6–10 個字以內。要具體、讓人好奇，但不要標題黨。標出你最推薦的 3 個。請用台灣繁體中文。"),
+        ("copy", "封面標題提示詞", "我的影片在講：〔題目〕。我的受眾：〔誰〕。\n請給我 10 個封面標題，每個 6–10 個字以內。要具體、讓人好奇，但不要標題黨。標出你最推薦的 3 個。請用繁體中文。"),
         ("media", "shot", "Screenshots: your scheduling calendar with a week of posts, and 3 thumbnails side by side showing a consistent brand look.",
          "截圖：排好一週貼文的排程行事曆，以及 3 張並排、品牌風格一致的封面。"),
         ("h2", "4. 每週看一次數據"),
@@ -471,3 +469,15 @@ ELEMENTS = [
             "用品牌色的圖示和形狀。簡單勝過複雜，不需要 3D 或 After Effects。"),
      "demo": {"en": ["Hook", "Problem", "Solution"], "zh": ["開頭", "問題", "解法"]}},
 ]
+
+
+# Step 1: replace the short "4 lines" checklist with the detailed 4-direction positioning section (3 Dec 2026).
+from positioning_blocks import POS_EN, POS_ZH  # noqa: E402
+from guides import GUIDES as _G  # noqa: E402
+
+for _lang, _new in (("en", POS_EN), ("zh", POS_ZH)):
+    _bl = _G[WF_STEPS[0]][_lang]["blocks"]
+    _i = next(i for i, b in enumerate(_bl) if b[0] == "h2" and b[1].startswith("1."))
+    assert _bl[_i + 1][0] == "check"
+    _bl[_i:_i + 2] = _new
+_G[WF_STEPS[0]]["minutes"] = 12

@@ -211,6 +211,8 @@ def render_blocks(lang, slug, blocks):
             out.append(f"<p>{b[1]}</p>")
         elif kind == "h2":
             out.append(f"<h2>{esc(b[1])}</h2>")
+        elif kind == "h3":
+            out.append(f'<h3 class="sub">{esc(b[1])}</h3>')
         elif kind in ("ul", "ol"):
             out.append(f"<{kind}>" + "".join(f"<li>{x}</li>" for x in b[1]) + f"</{kind}>")
         elif kind == "tip":
