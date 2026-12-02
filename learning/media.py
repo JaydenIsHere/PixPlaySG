@@ -26,6 +26,10 @@ PHOTOS = {
                 "en": "Writing posts with a phone and laptop", "zh": "用手機和筆電寫貼文"},
     "swing": {"id": "1650047708006-227ca59f5992", "by": "Kemal Esensoy", "user": "kemalesensoy",
               "en": "Working on a laptop from a hanging chair on a tropical beach", "zh": "在熱帶海灘的吊椅上用筆電工作"},
+    "dj": {"id": "1777734448523-6b441c719d8d", "by": "Keido wvtvnvbe", "user": "wvtvnvbe",
+           "en": "A DJ mixing music under colourful lights", "zh": "在彩色燈光下混音的 DJ"},
+    "creator_desk": {"id": "1636971828014-0f3493cba88a", "by": "TheRegisti", "user": "theregisti",
+                     "en": "A creator's desk with a laptop, camera and editing controller", "zh": "創作者的桌面：筆電、相機和剪輯控制器"},
     "editing": {"id": "1528109966604-5a6a4a964e8d", "by": "Matthew Kwong", "user": "mattykwong1",
                 "en": "Editing a video on a laptop timeline", "zh": "在筆電的時間軸上剪輯影片"},
     "woman_tech": {"id": "1580894908361-967195033215", "by": "ThisisEngineering", "user": "thisisengineering",
@@ -89,7 +93,7 @@ def hero(lang, key="woman_tech"):
 SLIDES = [
     ("team", {"en": "Strategy & content planning", "zh": "策略與內容規劃"}),
     ("shoot", {"en": "Photo & short-video shoots", "zh": "拍攝：照片與短影音"}),
-    ("studio", {"en": "Production & editing, sped up with AI", "zh": "用 AI 加速製作與剪輯"}),
+    ("editing", {"en": "Production & editing, sped up with AI", "zh": "用 AI 加速製作與剪輯"}),
     ("stats", {"en": "Posting & performance tracking", "zh": "發布與成效追蹤"}),
 ]
 
@@ -227,7 +231,7 @@ MEDIA = {
     "schedule-threads-posts-metricool": {"cover": "planner", "insert": [(10, ("fig", "calendar"))]},
     "why-take-affiliate-marketing-seriously": {"cover": "beach", "insert": [(3, ("img", "suitcase"))]},
     "make-vs-manychat-vs-metricool": {"cover": "desk", "insert": [(2, ("fig", "tools3"))]},
-    "short-video-content-workflow": {"cover": "studio", "insert": []},
+    "short-video-content-workflow": {"cover": "creator_desk", "insert": []},
     "wf-1-brand-positioning": {"cover": "team", "insert": []},
     "wf-2-brand-look": {"cover": "desk", "insert": []},
     "wf-3-30-foundation-videos": {"cover": "planner", "insert": []},
@@ -235,6 +239,7 @@ MEDIA = {
     "wf-5-filming": {"cover": "shoot", "insert": []},
     "wf-6-editing": {"cover": "editing", "insert": []},
     "wf-7-posting-scheduling": {"cover": "stats", "insert": []},
+    "how-to-use-epidemic-sound": {"cover": "dj", "insert": []},
     "avoid-account-suspension": {"cover": "lock", "insert": [(9, ("img", "office"))]},
     "content-marketing-small-business": {"cover": "maker", "insert": [(3, ("fig", "adsvscontent")), (6, ("img", "salon"))]},
 }

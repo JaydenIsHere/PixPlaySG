@@ -22,7 +22,7 @@ media.apply(GUIDES)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(os.path.dirname(HERE), "public")
-VERSION = "11"
+VERSION = "12"
 TRACK_FILE = os.path.join(HERE, "stats_url.txt")
 TRACK_URL = open(TRACK_FILE).read().strip() if os.path.exists(TRACK_FILE) else ""
 # Newsletter form (Kit): put the form's action URL from Kit's embed code in newsletter_action.txt. Hidden until then.
@@ -126,9 +126,11 @@ def wf_label(lang, n):
 def toolbox_html(lang, items):
     w = UI[lang]["wf"]
     rows = []
-    for name, link, en, zh, used in items:
+    for item in items:
+        name, link, en, zh, used = item[:5]
+        sponsored = len(item) > 5 and item[5]  # referral/affiliate link: mark it for search engines
         badge = f'<span class="badge use">{w["use"]}</span>' if used else f'<span class="badge">{w["info"]}</span>'
-        rows.append(f'<a class="tb-row" href="{link}" target="_blank" rel="noopener" data-out="tb-{esc(name)}">'
+        rows.append(f'<a class="tb-row" href="{link}" target="_blank" rel="{"sponsored noopener" if sponsored else "noopener"}" data-out="tb-{esc(name)}">'
                     f'<span class="tb-b"><b>{esc(name)}</b>{badge}<small>{esc(en if lang == "en" else zh)}</small></span>'
                     f'<span class="tb-go">↗</span></a>')
     return f'<div class="toolbox"><div class="tb-h">🧰 {w["tools"]}</div>{"".join(rows)}</div>'
@@ -236,6 +238,16 @@ def render_blocks(lang, slug, blocks):
             out.append(media.photo(lang, b[1]))
         elif kind == "fig":
             out.append(media.fig(lang, b[1]))
+        elif kind == "cta":
+            out.append(f'<p class="cta-wrap"><a class="btn cta-big" href="{b[2]}" target="_blank" rel="sponsored noopener" '
+                       f'data-out="cta-{slug}">{esc(b[1])} ↗</a></p>')
+        elif kind == "pic":
+            out.append(f'<figure class="shot"><img src="{b[1]}" alt="{esc(b[2])}" loading="lazy" decoding="async">'
+                       f'<figcaption>{esc(b[2])}</figcaption></figure>')
+        elif kind == "embed":
+            out.append(f'<figure class="yt"><div class="yt-box"><iframe src="https://www.youtube-nocookie.com/embed/{b[1]}" '
+                       f'title="{esc(b[2])}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" '
+                       f'allowfullscreen></iframe></div><figcaption>{esc(b[2])}</figcaption></figure>')
         elif kind == "toolbox":
             out.append(toolbox_html(lang, b[1]))
         elif kind == "media":
@@ -473,7 +485,7 @@ def library(lang):
 
 def guide_page(lang, g):
     u, G = UI[lang], g[lang]
-    has_tools = any(b[0] == "tool" for b in G["blocks"])
+    has_tools = any(b[0] in ("tool", "cta") or (b[0] == "toolbox" and any(len(i) > 5 and i[5] for i in b[1])) for b in G["blocks"])
     disc = (f'<p class="disc">{esc(u["disclosure_short"])} <a href="{url(lang, "disclosure/")}">{u["disclosure_link"]}</a></p>'
             if has_tools else "")
     T = TYPES[g["kind"]]

@@ -623,3 +623,32 @@ body[data-lang="zh"] .hero h1 { font-size: 34px; line-height: 1.25; }
   .ed-vol b { animation: edVol 3.6s ease infinite; }
   @keyframes edVol { 0%, 25% { width: 70%; } 35%, 70% { width: 22%; } 80%, 100% { width: 70%; } }
 }
+
+/* element cards: one per row on wider screens, text and demo alternating sides */
+@media (min-width: 760px) {
+  .el-cards { grid-template-columns: 1fr; gap: 18px; }
+  .el-card { display: grid; grid-template-columns: 1fr 180px; grid-template-areas: "title demo" "desc demo" "tip demo" "rest demo"; column-gap: 32px; align-items: start; padding: 24px 28px; }
+  .el-card:nth-child(even) { grid-template-columns: 180px 1fr; grid-template-areas: "demo title" "demo desc" "demo tip" "demo rest"; }
+  .el-card h3 { grid-area: title; margin-top: 8px; }
+  .el-card .ed { grid-area: demo; margin: 0; }
+  .el-card p:not(.el-tip) { grid-area: desc; }
+  .el-card .el-tip { grid-area: tip; }
+}
+
+/* top nav: full menu only when there is room; iPads get the ☰ menu */
+.nl { white-space: nowrap; }
+@media (min-width: 760px) and (max-width: 1099px) {
+  .nav { display: none; }
+  .menu { display: block; }
+}
+
+/* referral CTA, screenshots, YouTube embeds */
+.cta-wrap { margin: 6px 0 22px !important; }
+.cta-big { width: 100%; font-size: 17px; min-height: 54px; }
+.shot { margin: 4px 0 22px; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.shot figcaption, .yt figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+.yt { margin: 4px 0 22px; }
+.yt-box { position: relative; padding-top: 56.25%; border-radius: 14px; overflow: hidden; background: #000; }
+.yt-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (min-width: 760px) { .cta-big { width: auto; } }
