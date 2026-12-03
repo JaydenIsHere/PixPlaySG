@@ -16,13 +16,14 @@ from content import LANGS, SITE, UI, PATHS, TOOLS, TOOL_CATS, TESTING, DISCLOSUR
 from guides import GUIDES  # noqa: E402
 from workflow_guides import WF_HUB, WF_STEPS, ELEMENTS  # noqa: E402
 import media  # noqa: E402
-from tools_data import GUIDE_TOOLS, TOOL_GROUPS, PERSONAS, DEEP  # noqa: E402
+from tools_data import GUIDE_TOOLS, TOOL_GROUPS, PERSONAS, DEEP
+from brand_links import autolink, brand_href  # noqa: E402
 
 media.apply(GUIDES)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(os.path.dirname(HERE), "public")
-VERSION = "13"
+VERSION = "14"
 TRACK_FILE = os.path.join(HERE, "stats_url.txt")
 TRACK_URL = open(TRACK_FILE).read().strip() if os.path.exists(TRACK_FILE) else ""
 # Newsletter form (Kit): put the form's action URL from Kit's embed code in newsletter_action.txt. Hidden until then.
@@ -91,8 +92,8 @@ def tool_card(lang, key):
     plan = f'<span class="badge">{u["free_plan"] if t["free"] else u["paid_only"]}</span>'
     return f'''<div class="tool">
   <div class="tool-top"><b class="tool-name">{esc(t["name"])}</b>{badge}{plan}</div>
-  <p>{esc(what)}</p>
-  <p class="who">👉 {esc(who)}</p>
+  <p>{autolink(esc(what), set(), lang)}</p>
+  <p class="who">👉 {autolink(esc(who), set(), lang)}</p>
   <a class="btn btn-line" href="{tool_href(t)}" target="_blank" rel="{tool_rel(t)}" data-out="{key}">{u["visit"]} {esc(t["name"])} ↗</a>
 </div>'''
 
@@ -129,6 +130,9 @@ def toolbox_html(lang, items):
     for item in items:
         name, link, en, zh, used = item[:5]
         sponsored = len(item) > 5 and item[5]  # referral/affiliate link: mark it for search engines
+        if brand_href(name):  # one central link per brand (brand_links.py)
+            link, sp = brand_href(name)
+            sponsored = sponsored or sp
         badge = f'<span class="badge use">{w["use"]}</span>' if used else f'<span class="badge">{w["info"]}</span>'
         rows.append(f'<a class="tb-row" href="{link}" target="_blank" rel="{"sponsored noopener" if sponsored else "noopener"}" data-out="tb-{esc(name)}">'
                     f'<span class="tb-b"><b>{esc(name)}</b>{badge}<small>{esc(en if lang == "en" else zh)}</small></span>'
@@ -186,13 +190,13 @@ def kit_demo(k, d):
     return f'<div class="kd kd--thumb"><div class="kd-frame">{PERSON}<span class="kd-titles">{ts}</span><span class="kd-logo">P</span></div></div>'
 
 
-def kit_html(items):
+def kit_html(items, lang):
     cards = []
     for n, (k, title, desc, demo) in enumerate(items, 1):
         cards.append(f'''<div class="kit-card">
   <h3><span class="el-n">{n}</span>{esc(title)}</h3>
   <div role="img" aria-label="{esc(title)}">{kit_demo(k, demo)}</div>
-  <p>{desc}</p>
+  <p>{autolink(desc, set(), lang)}</p>
 </div>''')
     return f'<div class="kit-cards">{"".join(cards)}</div>'
 
@@ -205,8 +209,8 @@ def elements_html(lang):
         cards.append(f'''<div class="el-card">
   <h3><span class="el-n">{n}</span>{esc(title)}</h3>
   {demo_html(lang, el)}
-  <p>{esc(desc)}</p>
-  <p class="el-tip">💡 <b>{w["tip"]}：</b>{esc(tip)}</p>
+  <p>{autolink(esc(desc), set(), lang)}</p>
+  <p class="el-tip">💡 <b>{w["tip"]}：</b>{autolink(esc(tip), set(), lang)}</p>
 </div>''')
     return f'<p class="muted el-note">{esc(w["demo"])}</p><div class="el-cards">{"".join(cards)}</div>'
 
@@ -236,32 +240,33 @@ def stepnav_html(lang, slug):
 
 def render_blocks(lang, slug, blocks):
     u, out, chk = UI[lang], [], 0
+    L = lambda t: autolink(t, set(), lang)  # noqa: E731  every brand mention becomes a link
     for b in blocks:
         kind = b[0]
         if kind == "p":
-            out.append(f"<p>{b[1]}</p>")
+            out.append(f"<p>{L(b[1])}</p>")
         elif kind == "h2":
             out.append(f"<h2>{esc(b[1])}</h2>")
         elif kind == "h3":
             out.append(f'<h3 class="sub">{esc(b[1])}</h3>')
         elif kind in ("ul", "ol"):
-            out.append(f"<{kind}>" + "".join(f"<li>{x}</li>" for x in b[1]) + f"</{kind}>")
+            out.append(f"<{kind}>" + "".join(f"<li>{L(x)}</li>" for x in b[1]) + f"</{kind}>")
         elif kind == "tip":
-            out.append(f'<div class="note tip">💡 <div>{b[1]}</div></div>')
+            out.append(f'<div class="note tip">💡 <div>{L(b[1])}</div></div>')
         elif kind == "warn":
-            out.append(f'<div class="note warn">⚠️ <div>{b[1]}</div></div>')
+            out.append(f'<div class="note warn">⚠️ <div>{L(b[1])}</div></div>')
         elif kind == "copy":
-            out.append(f'''<div class="copybox"><div class="copy-head"><span>{esc(b[1])}</span>
+            out.append(f'''<div class="copybox"><div class="copy-head"><span>{L(esc(b[1]))}</span>
 <button class="copy-btn" type="button" data-copied="{u["copy_done"]}">{u["copy"]}</button></div><pre>{esc(b[2])}</pre></div>''')
         elif kind == "check":
             items = []
             for x in b[1]:
-                items.append(f'<label class="chk"><input type="checkbox" data-chk="{slug}:{chk}"><span>{esc(x)}</span></label>')
+                items.append(f'<label class="chk"><input type="checkbox" data-chk="{slug}:{chk}"><span>{L(esc(x))}</span></label>')
                 chk += 1
             out.append(f'<div class="checklist"><div class="checklist-h">✅ {u["checklist"]}</div>{"".join(items)}</div>')
         elif kind == "table":
-            head = "".join(f"<th>{esc(h)}</th>" for h in b[1])
-            rows = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in b[2])
+            head = "".join(f"<th>{L(esc(h))}</th>" for h in b[1])
+            rows = "".join("<tr>" + "".join(f"<td>{L(esc(c))}</td>" for c in r) + "</tr>" for r in b[2])
             out.append(f'<div class="tbl"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
         elif kind == "tool":
             out.append(tool_card(lang, b[1]))
@@ -286,7 +291,7 @@ def render_blocks(lang, slug, blocks):
         elif kind == "media":
             pass  # filled in later; listed in learning/PRODUCTION.md
         elif kind == "kit":
-            out.append(kit_html(b[1]))
+            out.append(kit_html(b[1], lang))
         elif kind == "elements":
             out.append(elements_html(lang))
         elif kind == "steps":
@@ -520,7 +525,8 @@ def library(lang):
 
 def guide_page(lang, g):
     u, G = UI[lang], g[lang]
-    has_tools = any(b[0] in ("tool", "cta") or (b[0] == "toolbox" and any(len(i) > 5 and i[5] for i in b[1])) for b in G["blocks"])
+    body_html = render_blocks(lang, g["slug"], G["blocks"])
+    has_tools = 'rel="sponsored' in body_html or any(b[0] in ("tool", "cta") for b in G["blocks"])
     disc = (f'<p class="disc">{esc(u["disclosure_short"])} <a href="{url(lang, "disclosure/")}">{u["disclosure_link"]}</a></p>'
             if has_tools else "")
     T = TYPES[g["kind"]]
@@ -547,9 +553,9 @@ def guide_page(lang, g):
     <button class="act" type="button" data-share>{ICONS["share"]}<span>{u["share"]}</span></button>
   </div>
   {media.photo(lang, g["cover"], cover=True) if g.get("cover") else ""}
-  <p class="intro">{esc(G["desc"])}</p>
+  <p class="intro">{autolink(esc(G["desc"]), set(), lang)}</p>
   {disc}
-  {render_blocks(lang, g["slug"], G["blocks"])}
+  {body_html}
   <div class="end">
     <button class="btn done-btn" type="button" data-done="{g["slug"]}" data-label="{done_l}" data-donelabel="{done_d}">{done_l}</button>
     {end_next}
@@ -698,15 +704,15 @@ def deep_html(lang, t):
     for n, w in enumerate(items, 1):
         flow = '<span class="wf-arrow">→</span>'.join(
             f'<span class="wf-node{" me" if x == t["name"] else ""}">{esc(x)}</span>' for x in w["flow"])
-        steps = "".join(f"<li>{esc(x)}</li>" for x in w["steps"])
+        steps = "".join(f"<li>{autolink(esc(x), set(), lang)}</li>" for x in w["steps"])
         out.append(f'''<div class="walk">
   <span class="walk-k">{k} {n}</span>
   <h3>{esc(w["t"])}</h3>
-  <p class="walk-why"><b>{why}：</b>{esc(w["why"])}</p>
+  <p class="walk-why"><b>{why}：</b>{autolink(esc(w["why"]), set(), lang)}</p>
   <div class="wf" aria-label="flow">{flow}</div>
   <p class="walk-st">{st}</p><ol class="walk-steps">{steps}</ol>
-  <div class="walk-res">✅ <b>{res}：</b>{esc(w["result"])}</div>
-  <p class="walk-tip">💡 <b>{tip}：</b>{esc(w["tip"])}</p>
+  <div class="walk-res">✅ <b>{res}：</b>{autolink(esc(w["result"]), set(), lang)}</div>
+  <p class="walk-tip">💡 <b>{tip}：</b>{autolink(esc(w["tip"]), set(), lang)}</p>
 </div>''')
     return "".join(out)
 
@@ -715,8 +721,9 @@ def tool_guide_page(lang, t):
     u, g, T = UI[lang], UI[lang]["tg"], t[lang]
     grp = TOOL_GROUPS[t["group"]]
     who = "".join(f'<span class="who-chip">{esc(PERSONAS[w][0 if lang == "en" else 1])}</span>' for w in t["who"])
-    li = lambda xs: "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
-    steps = "<ol class=\"steps3\">" + "".join(f"<li>{esc(x)}</li>" for x in T["start"]) + "</ol>"
+    A = lambda x: autolink(esc(x), set(), lang, force={t["name"]})  # noqa: E731  every brand mention becomes a link
+    li = lambda xs: "<ul>" + "".join(f"<li>{A(x)}</li>" for x in xs) + "</ul>"
+    steps = "<ol class=\"steps3\">" + "".join(f"<li>{A(x)}</li>" for x in T["start"]) + "</ol>"
     note = g["used"] if t["use"] else g["info"]
     same = [x for x in GUIDE_TOOLS if x["group"] == t["group"] and x["key"] != t["key"]]
     others = (same + [x for x in GUIDE_TOOLS if x["key"] != t["key"] and x not in same])[:4]
@@ -726,7 +733,7 @@ def tool_guide_page(lang, t):
 <article class="guide tool-guide" data-guide="tool-{t["key"]}">
   <span class="tag" style="--c:#0B8A86">{grp[2]} {esc(grp[0] if lang == "en" else grp[1])}</span>
   <div class="tg-head">{logo(t, 64)}<h1>{esc(t["name"])}</h1></div>
-  <p class="intro">{esc(T["tagline"])}</p>
+  <p class="intro">{A(T["tagline"])}</p>
   <div class="tg-badges">{plan_badge(lang, t)}{f"""<span class="badge use">{u["we_use"]}</span>""" if t["use"] else ""}</div>
   <div class="actions">
     <button class="act" type="button" data-save="tool-{t["key"]}">{ICONS["saved"]}<span>{u["save"]}</span></button>
@@ -734,12 +741,12 @@ def tool_guide_page(lang, t):
   </div>
   <div class="tg-cta-top">{tool_btn(lang, t)}</div>
   <p class="disc">{esc(note)} {esc(u["disclosure_short"])} <a href="{url(lang, "disclosure/")}">{u["disclosure_link"]}</a></p>
-  <h2>{g["overview"]}</h2><p>{esc(T["overview"])}</p>
+  <h2>{g["overview"]}</h2><p>{A(T["overview"])}</p>
   <h2>{g["uses"]}</h2>{deep_html(lang, t) or li(T["uses"])}
   <h2>{g["who"]}</h2><div class="who-chips">{who}</div>
   <h2>{g["content"]}</h2>{li(T["content"])}
   <h2>{g["know"]}</h2><div class="note warn">⚠️ <div>{li(T["know"])}</div></div>
-  <h2>{g["plan"]}</h2><p>{esc(T["plan"])} <span class="muted">{esc(g["check"])}</span></p>
+  <h2>{g["plan"]}</h2><p>{A(T["plan"])} <span class="muted">{esc(g["check"])}</span></p>
   <h2>{g["start"]}</h2>{steps}
   <div class="tg-cta">{tool_btn(lang, t)}</div>
   <div class="end">

@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/lp/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/lp/app.css?v=13">
+<link rel="stylesheet" href="/lp/app.css?v=14">
 </head>
 <body data-lang="zh">
 <header class="top">
@@ -47,13 +47,13 @@
   </div>
   <div class="tg-cta-top"><a class="btn" href="https://www.make.com" target="_blank" rel="noopener" data-out="make">試用 Make ↗</a></div>
   <p class="disc">這個工具我們工作上有在用。 本站部分工具連結可能是聯盟行銷連結：你透過連結購買，PixPlay 可能會獲得佣金，你不用多付任何費用。 <a href="/zh/disclosure/">我們怎麼賺錢</a></p>
-  <h2>它是什麼</h2><p>Make 是視覺化的自動化工具。你在畫布上像畫流程圖一樣，把 App 一個一個接起來，做成一個「情境（scenario）」：A App 發生某件事，Make 就自動在 B App 做另一件事。它可以串接幾千個 App，包括 Google 試算表、Gmail、Slack、Notion，還有大部分社群和 email 工具。</p>
+  <h2>它是什麼</h2><p><a class="brand" href="https://www.make.com" target="_blank" rel="noopener" data-out="brand-Make">Make</a> 是視覺化的自動化工具。你在畫布上像畫流程圖一樣，把 App 一個一個接起來，做成一個「情境（scenario）」：A App 發生某件事，<a class="brand" href="https://www.make.com" target="_blank" rel="noopener" data-out="brand-Make">Make</a> 就自動在 B App 做另一件事。它可以串接幾千個 App，包括 <a class="brand" href="https://www.google.com" target="_blank" rel="noopener" data-out="brand-Google">Google</a> 試算表、<a class="brand" href="https://mail.google.com" target="_blank" rel="noopener" data-out="brand-Gmail">Gmail</a>、<a class="brand" href="https://slack.com" target="_blank" rel="noopener" data-out="brand-Slack">Slack</a>、<a class="brand" href="https://www.notion.com" target="_blank" rel="noopener" data-out="brand-Notion">Notion</a>，還有大部分社群和 email 工具。</p>
   <h2>怎麼用在你的工作上</h2><div class="walk">
   <span class="walk-k">範例 1</span>
   <h3>不漏掉任何一個詢問：表單 → Google 試算表 → 即時通知</h3>
   <p class="walk-why"><b>情境：</b>客人從網站表單詢問的時候你正在忙，一筆一筆複製到試算表很花時間，還常常漏掉。</p>
   <div class="wf" aria-label="flow"><span class="wf-node">表單</span><span class="wf-arrow">→</span><span class="wf-node me">Make</span><span class="wf-arrow">→</span><span class="wf-node">Google 試算表</span><span class="wf-arrow">→</span><span class="wf-node">訊息 / Email</span></div>
-  <p class="walk-st">步驟</p><ol class="walk-steps"><li>建立一個新的情境（scenario），第一個模組（觸發器）放你的表單，例如 Google 表單的「Watch responses」，或網站表單的 Webhook。</li><li>加一個 Google 試算表「Add a row」模組，點每一欄，對應到表單的欄位（姓名、email、留言）。</li><li>加一個訊息模組（Slack、Telegram、Gmail…），用同樣的欄位寫一則通知：「{姓名} 有新詢問：{留言}」。</li><li>按「Run once」，自己填一次表單測試，確認試算表和通知都有收到。</li><li>開啟排程（例如每 15 分鐘），儲存。</li></ol>
+  <p class="walk-st">步驟</p><ol class="walk-steps"><li>建立一個新的情境（scenario），第一個模組（觸發器）放你的表單，例如 <a class="brand" href="https://www.google.com" target="_blank" rel="noopener" data-out="brand-Google">Google</a> 表單的「Watch responses」，或網站表單的 Webhook。</li><li>加一個 <a class="brand" href="https://www.google.com" target="_blank" rel="noopener" data-out="brand-Google">Google</a> 試算表「Add a row」模組，點每一欄，對應到表單的欄位（姓名、email、留言）。</li><li>加一個訊息模組（<a class="brand" href="https://slack.com" target="_blank" rel="noopener" data-out="brand-Slack">Slack</a>、<a class="brand" href="https://telegram.org" target="_blank" rel="noopener" data-out="brand-Telegram">Telegram</a>、<a class="brand" href="https://mail.google.com" target="_blank" rel="noopener" data-out="brand-Gmail">Gmail</a>…），用同樣的欄位寫一則通知：「{姓名} 有新詢問：{留言}」。</li><li>按「Run once」，自己填一次表單測試，確認試算表和通知都有收到。</li><li>開啟排程（例如每 15 分鐘），儲存。</li></ol>
   <div class="walk-res">✅ <b>結果：</b>每一筆詢問都存進同一個試算表，幾分鐘內就通知你，完全不用複製貼上。</div>
   <p class="walk-tip">💡 <b>小技巧：</b>在模組之間加一個篩選器（Filter），例如只有留言裡有「報價」才通知，就只會收到重要的。</p>
 </div><div class="walk">
@@ -61,7 +61,7 @@
   <h3>email 附件自動存到對的資料夾</h3>
   <p class="walk-why"><b>情境：</b>發票、收據、客戶檔案都從 email 寄來，最後全部埋在收件匣裡。</p>
   <div class="wf" aria-label="flow"><span class="wf-node">Gmail / Outlook</span><span class="wf-arrow">→</span><span class="wf-node me">Make</span><span class="wf-arrow">→</span><span class="wf-node">Google 雲端硬碟</span></div>
-  <p class="walk-st">步驟</p><ol class="walk-steps"><li>第一個模組放 email，設定監看「有附件的新信」（可以依寄件人或主旨篩選，例如「發票」）。</li><li>加一個 Iterator，讓每個附件一個一個處理。</li><li>加一個 Google 雲端硬碟「Upload a file」模組，選好資料夾，檔名加上信件日期。</li><li>寄一封測試信跑一次，沒問題再開排程。</li></ol>
+  <p class="walk-st">步驟</p><ol class="walk-steps"><li>第一個模組放 email，設定監看「有附件的新信」（可以依寄件人或主旨篩選，例如「發票」）。</li><li>加一個 Iterator，讓每個附件一個一個處理。</li><li>加一個 <a class="brand" href="https://www.google.com" target="_blank" rel="noopener" data-out="brand-Google">Google</a> 雲端硬碟「Upload a file」模組，選好資料夾，檔名加上信件日期。</li><li>寄一封測試信跑一次，沒問題再開排程。</li></ol>
   <div class="walk-res">✅ <b>結果：</b>每個附件都自動存進對的資料夾，檔名清楚，記帳或交給客戶都很方便。</div>
   <p class="walk-tip">💡 <b>小技巧：</b>用 Router 分流：發票存一個資料夾，合約存另一個。</p>
 </div><div class="walk">
@@ -69,7 +69,7 @@
   <h3>一個內容點子 → 自動發到好幾個地方</h3>
   <p class="walk-why"><b>情境：</b>寫好一篇貼文之後，還要一個平台一個平台手動貼。</p>
   <div class="wf" aria-label="flow"><span class="wf-node">Google 試算表</span><span class="wf-arrow">→</span><span class="wf-node me">Make</span><span class="wf-arrow">→</span><span class="wf-node">社群 / Email</span></div>
-  <p class="walk-st">步驟</p><ol class="walk-steps"><li>準備一個試算表，欄位：日期、內文、圖片連結、狀態。</li><li>情境的第一步放 Google 試算表「Watch rows」（或用「Search rows」找標記為「準備好」的列）。</li><li>依序加上你要發布或通知的地方（社群 App、email 工具、團隊群組）。</li><li>最後加一個 Google 試算表「Update a row」，把狀態改成「已發布」。</li><li>先用一列測試，再開排程。</li></ol>
+  <p class="walk-st">步驟</p><ol class="walk-steps"><li>準備一個試算表，欄位：日期、內文、圖片連結、狀態。</li><li>情境的第一步放 <a class="brand" href="https://www.google.com" target="_blank" rel="noopener" data-out="brand-Google">Google</a> 試算表「Watch rows」（或用「Search rows」找標記為「準備好」的列）。</li><li>依序加上你要發布或通知的地方（社群 App、email 工具、團隊群組）。</li><li>最後加一個 <a class="brand" href="https://www.google.com" target="_blank" rel="noopener" data-out="brand-Google">Google</a> 試算表「Update a row」，把狀態改成「已發布」。</li><li>先用一列測試，再開排程。</li></ol>
   <div class="walk-res">✅ <b>結果：</b>寫內容只在一個試算表；發布自己完成，試算表也看得到哪些做完了。</div>
   <p class="walk-tip">💡 <b>小技巧：</b>各平台對自動發文都有規範，數量要適中，留言記得自己回。</p>
 </div>
@@ -93,6 +93,6 @@
 </main>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>window.PL={lang:"zh",track:"",t:{"save": "收藏", "saved": "已收藏", "copied": "連結已複製", "done_of": "完成"}};</script>
-<script src="/lp/app.js?v=13" defer></script>
+<script src="/lp/app.js?v=14" defer></script>
 </body>
 </html>

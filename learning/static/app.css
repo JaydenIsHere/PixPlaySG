@@ -712,3 +712,7 @@ body[data-lang="zh"] .hero h1 { font-size: 34px; line-height: 1.25; }
   .kd-t.t1 { animation-delay: 2s; }
   .kd-t.t2 { animation-delay: 4s; }
 }
+
+/* brand keyword links inside articles */
+a.brand { color: var(--red); font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--red) 40%, transparent); }
+a.brand:hover { text-decoration-color: var(--red); }
