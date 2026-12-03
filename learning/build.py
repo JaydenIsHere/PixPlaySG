@@ -23,7 +23,7 @@ media.apply(GUIDES)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(os.path.dirname(HERE), "public")
-VERSION = "14"
+VERSION = "16"
 TRACK_FILE = os.path.join(HERE, "stats_url.txt")
 TRACK_URL = open(TRACK_FILE).read().strip() if os.path.exists(TRACK_FILE) else ""
 # Newsletter form (Kit): put the form's action URL from Kit's embed code in newsletter_action.txt. Hidden until then.
@@ -85,6 +85,19 @@ def tool_rel(t):
     return "sponsored noopener" if t["ref"] else "noopener"
 
 
+def promo_html(lang, t):
+    """Promo-code box for a tool (tools_data "promo"): code with a copy button + the offer terms."""
+    pr = t.get("promo") or next((x.get("promo") for x in GUIDE_TOOLS if x["key"] == t["key"]), None)
+    if not pr:
+        return ""
+    lab = "Promo code" if lang == "en" else "優惠碼"
+    u = UI[lang]
+    return (f'<div class="promo"><span class="promo-k">🎁 {lab} · {esc(t["name"])}</span>'
+            f'<div class="promo-row"><code class="promo-code">{esc(pr["code"])}</code>'
+            f'<button class="copy-btn promo-copy" type="button" data-code="{esc(pr["code"])}" data-copied="{u["copy_done"]}">{u["copy"]}</button></div>'
+            f'<small>{esc(pr[lang])}</small></div>')
+
+
 def tool_card(lang, key):
     t, u = TOOL_BY_KEY[key], UI[lang]
     what, who = t[lang]
@@ -95,6 +108,7 @@ def tool_card(lang, key):
   <p>{autolink(esc(what), set(), lang)}</p>
   <p class="who">👉 {autolink(esc(who), set(), lang)}</p>
   <a class="btn btn-line" href="{tool_href(t)}" target="_blank" rel="{tool_rel(t)}" data-out="{key}">{u["visit"]} {esc(t["name"])} ↗</a>
+  {promo_html(lang, t)}
 </div>'''
 
 
@@ -290,6 +304,8 @@ def render_blocks(lang, slug, blocks):
             out.append(toolbox_html(lang, b[1]))
         elif kind == "media":
             pass  # filled in later; listed in learning/PRODUCTION.md
+        elif kind == "promo":
+            out.append(promo_html(lang, TOOL_BY_KEY[b[1]]))
         elif kind == "kit":
             out.append(kit_html(b[1], lang))
         elif kind == "elements":
@@ -526,7 +542,7 @@ def library(lang):
 def guide_page(lang, g):
     u, G = UI[lang], g[lang]
     body_html = render_blocks(lang, g["slug"], G["blocks"])
-    has_tools = 'rel="sponsored' in body_html or any(b[0] in ("tool", "cta") for b in G["blocks"])
+    has_tools = 'rel="sponsored' in body_html or 'class="promo"' in body_html or any(b[0] in ("tool", "cta") for b in G["blocks"])
     disc = (f'<p class="disc">{esc(u["disclosure_short"])} <a href="{url(lang, "disclosure/")}">{u["disclosure_link"]}</a></p>'
             if has_tools else "")
     T = TYPES[g["kind"]]
@@ -717,6 +733,15 @@ def deep_html(lang, t):
     return "".join(out)
 
 
+def tool_guides_html(lang, t):
+    """Our how-to articles for this tool (any guide whose slug contains the tool key)."""
+    gs = [x for x in by_date() if t["key"] in x["slug"]]
+    if not gs:
+        return ""
+    h = f"Our {t['name']} guides" if lang == "en" else f"我們的 {t['name']} 教學"
+    return f'<h2>{esc(h)}</h2><div class="acards">' + "".join(article_card(lang, x) for x in gs) + "</div>"
+
+
 def tool_guide_page(lang, t):
     u, g, T = UI[lang], UI[lang]["tg"], t[lang]
     grp = TOOL_GROUPS[t["group"]]
@@ -740,6 +765,7 @@ def tool_guide_page(lang, t):
     <button class="act" type="button" data-share>{ICONS["share"]}<span>{u["share"]}</span></button>
   </div>
   <div class="tg-cta-top">{tool_btn(lang, t)}</div>
+  {promo_html(lang, t)}
   <p class="disc">{esc(note)} {esc(u["disclosure_short"])} <a href="{url(lang, "disclosure/")}">{u["disclosure_link"]}</a></p>
   <h2>{g["overview"]}</h2><p>{A(T["overview"])}</p>
   <h2>{g["uses"]}</h2>{deep_html(lang, t) or li(T["uses"])}
@@ -748,7 +774,9 @@ def tool_guide_page(lang, t):
   <h2>{g["know"]}</h2><div class="note warn">⚠️ <div>{li(T["know"])}</div></div>
   <h2>{g["plan"]}</h2><p>{A(T["plan"])} <span class="muted">{esc(g["check"])}</span></p>
   <h2>{g["start"]}</h2>{steps}
+  {tool_guides_html(lang, t)}
   <div class="tg-cta">{tool_btn(lang, t)}</div>
+  {promo_html(lang, t)}
   <div class="end">
     <button class="btn btn-line share-end" type="button" data-share>{ICONS["share"]} {u["share"]}</button>
   </div>

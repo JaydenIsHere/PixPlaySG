@@ -136,7 +136,8 @@ GUIDE_TOOLS = [
          "start": ["註冊，連結你的 Instagram（或其他）帳號。", "選「留言關鍵字 → 私訊」模板。", "寫一則親切、附上連結的回覆，用朋友的帳號測試一次，再上線。"],
      }},
     # ------------------------------------------------------------------------------------------------ social
-    {"key": "metricool", "name": "Metricool", "url": "https://metricool.com", "ref": None, "group": "social", "use": True,
+    {"key": "metricool", "name": "Metricool", "url": "https://metricool.com", "ref": "https://i.mtr.cool/pixplaysg",
+     "promo": {"code": "PIXPLAYSG", "en": "30-day free trial of a paid plan. For accounts that have never had a premium plan.", "zh": "免費試用付費方案 30 天。限從來沒用過付費方案的帳號。"}, "group": "social", "use": True,
      "who": ["creator", "smallbiz", "marketer", "freelancer"],
      "en": {
          "tagline": "Plan and schedule posts for all your social accounts in one calendar, with stats included.",

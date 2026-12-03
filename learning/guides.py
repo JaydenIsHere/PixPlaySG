@@ -652,3 +652,4 @@ zh={
 import workflow_guides  # noqa: E402,F401  (registers the 7-step workflow hub + articles)
 import es_guide  # noqa: E402,F401  (Epidemic Sound how-to)
 import fiverr_guide  # noqa: E402,F401  (how to find a logo designer on Fiverr)
+import metricool_guides  # noqa: E402,F401  (5 Metricool how-to guides)

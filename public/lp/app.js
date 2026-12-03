@@ -127,17 +127,20 @@
 
   // ---- copy
   function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    return new Promise(function (ok) {
-      var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); ok();
-    });
+    function fallback() {
+      return new Promise(function (ok) {
+        var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); ok();
+      });
+    }
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(fallback);
+    return fallback();
   }
   $$(".copy-btn").forEach(function (b) {
     var label = b.textContent;
     b.addEventListener("click", function () {
-      var pre = b.closest(".copybox").querySelector("pre");
-      copyText(pre.textContent).then(function () {
+      var code = b.getAttribute("data-code"), box = b.closest(".copybox");
+      copyText(code || (box && box.querySelector("pre").textContent) || "").then(function () {
         b.textContent = b.getAttribute("data-copied"); b.classList.add("ok");
         setTimeout(function () { b.textContent = label; b.classList.remove("ok"); }, 1600);
         track("copy", (guideEl && guideEl.getAttribute("data-guide")) || "");
