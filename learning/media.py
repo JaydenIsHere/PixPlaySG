@@ -26,6 +26,8 @@ PHOTOS = {
                 "en": "Writing posts with a phone and laptop", "zh": "用手機和筆電寫貼文"},
     "swing": {"id": "1650047708006-227ca59f5992", "by": "Kemal Esensoy", "user": "kemalesensoy",
               "en": "Working on a laptop from a hanging chair on a tropical beach", "zh": "在熱帶海灘的吊椅上用筆電工作"},
+    "designer": {"id": "1744686909434-fd158fca1c35", "by": "TourBox", "user": "tourbox",
+                 "en": "A designer drawing on a pen display in her studio", "zh": "設計師在工作室用繪圖螢幕畫圖"},
     "dj": {"id": "1777734448523-6b441c719d8d", "by": "Keido wvtvnvbe", "user": "wvtvnvbe",
            "en": "A DJ mixing music under colourful lights", "zh": "在彩色燈光下混音的 DJ"},
     "creator_desk": {"id": "1636971828014-0f3493cba88a", "by": "TheRegisti", "user": "theregisti",
@@ -240,6 +242,7 @@ MEDIA = {
     "wf-6-editing": {"cover": "editing", "insert": []},
     "wf-7-posting-scheduling": {"cover": "stats", "insert": []},
     "how-to-use-epidemic-sound": {"cover": "dj", "insert": []},
+    "how-to-find-a-logo-designer-on-fiverr": {"cover": "designer", "insert": []},
     "avoid-account-suspension": {"cover": "lock", "insert": [(9, ("img", "office"))]},
     "content-marketing-small-business": {"cover": "maker", "insert": [(3, ("fig", "adsvscontent")), (6, ("img", "salon"))]},
 }

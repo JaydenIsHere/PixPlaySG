@@ -22,7 +22,7 @@ media.apply(GUIDES)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(os.path.dirname(HERE), "public")
-VERSION = "12"
+VERSION = "13"
 TRACK_FILE = os.path.join(HERE, "stats_url.txt")
 TRACK_URL = open(TRACK_FILE).read().strip() if os.path.exists(TRACK_FILE) else ""
 # Newsletter form (Kit): put the form's action URL from Kit's embed code in newsletter_action.txt. Hidden until then.
@@ -166,6 +166,37 @@ def demo_html(lang, el):
     return f'<div class="ed ed--{k}" role="img" aria-label="{esc(el[lang][0])}">{inner}</div>'
 
 
+def kit_demo(k, d):
+    """Small animated demo for one brand-kit item (key k, demo labels d)."""
+    if k == "logo":
+        vs = "".join(f'<span class="kd-v v{i}"><span class="kd-mark">P</span><small>{esc(x)}</small></span>' for i, x in enumerate(d))
+        return f'<div class="kd kd--logo">{vs}</div>'
+    if k == "color":
+        sw = "".join(f'<span class="kd-sw" style="--c:{c};animation-delay:{i * 0.3:.1f}s"><i></i><b>{esc(n)}</b><small>{c}</small></span>'
+                     for i, (n, c) in enumerate(d))
+        return f'<div class="kd kd--color">{sw}</div>'
+    if k == "font":
+        return (f'<div class="kd kd--font"><span class="kd-h">{esc(d[0])}</span><span class="kd-b">{esc(d[1])}</span>'
+                f'<span class="kd-lab"><small>{esc(d[2])}</small><small>{esc(d[3])}</small></span></div>')
+    if k == "sub":
+        words = "".join(f'<span class="w{" hl" if i == len(d[0].split()) - 1 else ""}">{esc(w)}</span>' for i, w in enumerate(d[0].split()))
+        return (f'<div class="kd kd--sub"><div class="ed ed--sub kd-phone">{PERSON}<span class="ed-sub">{words}</span></div>'
+                f'<small class="kd-note">{esc(d[1])}</small></div>')
+    ts = "".join(f'<b class="kd-t t{i}">{esc(t)}</b>' for i, t in enumerate(d))
+    return f'<div class="kd kd--thumb"><div class="kd-frame">{PERSON}<span class="kd-titles">{ts}</span><span class="kd-logo">P</span></div></div>'
+
+
+def kit_html(items):
+    cards = []
+    for n, (k, title, desc, demo) in enumerate(items, 1):
+        cards.append(f'''<div class="kit-card">
+  <h3><span class="el-n">{n}</span>{esc(title)}</h3>
+  <div role="img" aria-label="{esc(title)}">{kit_demo(k, demo)}</div>
+  <p>{desc}</p>
+</div>''')
+    return f'<div class="kit-cards">{"".join(cards)}</div>'
+
+
 def elements_html(lang):
     w = UI[lang]["wf"]
     cards = []
@@ -254,6 +285,8 @@ def render_blocks(lang, slug, blocks):
             out.append(toolbox_html(lang, b[1]))
         elif kind == "media":
             pass  # filled in later; listed in learning/PRODUCTION.md
+        elif kind == "kit":
+            out.append(kit_html(b[1]))
         elif kind == "elements":
             out.append(elements_html(lang))
         elif kind == "steps":
@@ -279,7 +312,7 @@ def page(lang, rel, title, desc, body, tab, extra_head="", og=None):
     other = "zh" if lang == "en" else "en"
     full_title = title if title.startswith("PixPlay") else f"{title} · PixPlay Learning"
     links = "".join(
-        f'<a href="{url(lang, r)}" class="nl{" on" if tab == k else ""}"{CUR if tab == k else ""}'
+        f'<a href="{url(lang, r)}" class="nlink{" on" if tab == k else ""}"{CUR if tab == k else ""}'
         f'{" data-saved-link" if k == "saved" else ""}>{u["tab_" + k]}</a>' for k, r in TABS)
     alts = "".join(f'<link rel="alternate" hreflang="{UI[l]["html_lang"]}" href="{SITE}{url(l, rel)}">' for l in LANGS)
     tjson = json.dumps({k: u[k] for k in ("save", "saved", "copied", "done_of")}, ensure_ascii=False)
