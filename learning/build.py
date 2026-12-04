@@ -23,7 +23,7 @@ media.apply(GUIDES)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(os.path.dirname(HERE), "public")
-VERSION = "16"
+VERSION = "17"
 TRACK_FILE = os.path.join(HERE, "stats_url.txt")
 TRACK_URL = open(TRACK_FILE).read().strip() if os.path.exists(TRACK_FILE) else ""
 # Newsletter form (Kit): put the form's action URL from Kit's embed code in newsletter_action.txt. Hidden until then.
@@ -215,6 +215,72 @@ def kit_html(items, lang):
     return f'<div class="kit-cards">{"".join(cards)}</div>'
 
 
+def deliver_top(L, m):
+    """Top-down setup: camera on tripod, tablet next to it (A), light, presenter. m = 'a' or 'b'."""
+    head_rot = "rotate(12 100 150)" if m == "a" else ""
+    target = (128, 36) if m == "a" else (100, 34)
+    tablet = (f'<g transform="rotate(-10 128 31)"><rect x="115" y="26" width="26" height="9" rx="2" class="dl-tab"/></g>'
+              f'<text x="146" y="22" class="dl-lab" text-anchor="start">{esc(L["tablet"])}</text>') if m == "a" else ""
+    return f'''<svg viewBox="0 0 200 200" class="dl-svg" aria-hidden="true">
+<rect x="1" y="1" width="198" height="198" rx="14" class="dl-floor"/>
+<polygon points="100,34 52,176 148,176" class="dl-fov"/>
+<circle cx="34" cy="62" r="11" class="dl-light"/><text x="34" y="86" class="dl-lab" text-anchor="middle">{esc(L["light"])}</text>
+<rect x="88" y="26" width="24" height="9" rx="2" class="dl-cam"/><circle cx="100" cy="30.5" r="2.2" class="dl-lens"/>
+<text x="100" y="18" class="dl-lab" text-anchor="middle">{esc(L["camera"])}</text>
+{tablet}
+<g class="dl-who dl-who--{m}">
+  <line x1="100" y1="146" x2="{target[0]}" y2="{target[1]}" class="dl-sight"/>
+  <ellipse cx="100" cy="158" rx="30" ry="11" class="dl-body"/>
+  <g transform="{head_rot}"><circle cx="100" cy="150" r="13" class="dl-head"/><path d="M95 138 L100 131 L105 138 Z" class="dl-nose"/></g>
+  <text x="100" y="186" class="dl-lab dl-you" text-anchor="middle">{esc(L["you"])}</text>
+</g>
+<text x="182" y="116" class="dl-lab dl-dist" text-anchor="end">{esc(L["dist"])}</text>
+</svg>'''
+
+
+def deliver_cam(L, m):
+    """What the camera sees: vertical frame with the presenter; A reads a tablet beside the lens, B looks into the lens."""
+    px, py = (1.1, -0.6) if m == "a" else (0, 0)
+    side = ""
+    if m == "a":
+        lines = "".join(f'<rect x="122" y="{10 + i * 8}" width="{26 - (i % 3) * 6}" height="3" rx="1.5" class="dl-line"/>' for i in range(10))
+        side = (f'<rect x="116" y="2" width="38" height="56" rx="5" class="dl-tabv"/>'
+                f'<clipPath id="dlclip"><rect x="118" y="6" width="34" height="48"/></clipPath>'
+                f'<g clip-path="url(#dlclip)"><g class="dl-scroll">{lines}</g></g>')
+    hand = '<g class="dl-hand"><circle cx="82" cy="150" r="7" class="dl-skin"/></g>' if m == "b" else ""
+    return f'''<svg viewBox="0 0 160 200" class="dl-svg" aria-hidden="true">
+<rect x="2" y="2" width="108" height="192" rx="14" class="dl-frame"/>
+<circle cx="56" cy="10" r="2" class="dl-lensv"/>
+<g class="dl-rec"><circle cx="16" cy="20" r="3.5"/><text x="23" y="23" class="dl-reclab">REC</text></g>
+<g class="dl-pres dl-pres--{m}">
+  <path d="M18 194 Q20 140 56 134 Q92 140 94 194 Z" class="dl-shirt"/>
+  <g class="{"dl-tilt" if m == "a" else ""}">
+    <circle cx="56" cy="96" r="24" class="dl-skin"/>
+    <path d="M32 92 Q34 66 56 68 Q80 66 80 92 Q72 78 56 80 Q40 78 32 92 Z" class="dl-hair"/>
+    <circle cx="47" cy="98" r="3.6" class="dl-eye"/><circle cx="65" cy="98" r="3.6" class="dl-eye"/>
+    <circle cx="{47 + px}" cy="{98 + py}" r="1.9" class="dl-pupil"/><circle cx="{65 + px}" cy="{98 + py}" r="1.9" class="dl-pupil"/>
+    <ellipse cx="56" cy="110" rx="5" ry="2.4" class="dl-mouth"/>
+  </g>
+  {hand}
+</g>
+{side}
+</svg>'''
+
+
+def deliver_html(L):
+    cards = []
+    for m in ("a", "b"):
+        cards.append(f'''<div class="dl-card">
+  <h3><span class="el-n">{m.upper()}</span>{esc(L[m])}</h3>
+  <div class="dl-pair">
+    <figure><figcaption>{esc(L["top"])}</figcaption>{deliver_top(L, m)}</figure>
+    <figure><figcaption>{esc(L["cam"])}</figcaption>{deliver_cam(L, m)}</figure>
+  </div>
+  <p>{L[m + "_cap"]}</p>
+</div>''')
+    return f'<div class="dl-cards" role="img" aria-label="{esc(L["a"])} / {esc(L["b"])}">{"".join(cards)}</div>'
+
+
 def elements_html(lang):
     w = UI[lang]["wf"]
     cards = []
@@ -306,6 +372,8 @@ def render_blocks(lang, slug, blocks):
             pass  # filled in later; listed in learning/PRODUCTION.md
         elif kind == "promo":
             out.append(promo_html(lang, TOOL_BY_KEY[b[1]]))
+        elif kind == "deliver":
+            out.append(deliver_html(b[1]))
         elif kind == "kit":
             out.append(kit_html(b[1], lang))
         elif kind == "elements":

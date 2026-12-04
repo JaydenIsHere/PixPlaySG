@@ -724,3 +724,49 @@ a.brand:hover { text-decoration-color: var(--red); }
 .promo-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .promo-code { font: 900 20px/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; background: #fff; border-radius: 10px; padding: 9px 14px; border: 1px solid var(--line); color: var(--ink); }
 .promo small { display: block; margin-top: 8px; color: var(--ink-2); font-size: 13.5px; line-height: 1.5; }
+
+/* step 5: delivery setup demo (top view + camera view) */
+.dl-cards { display: grid; gap: 14px; margin: 6px 0 22px; }
+@media (min-width: 760px) { .dl-pair { gap: 16px; } .dl-pair figure { padding: 12px; } }
+.dl-card { border: 1px solid var(--line); border-radius: 20px; padding: 16px; background: #fff; box-shadow: var(--shadow); }
+.dl-card h3 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; margin: 0 0 12px; }
+.dl-card p { margin: 12px 0 0 !important; font-size: 15.5px; }
+.dl-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dl-pair figure { margin: 0; background: var(--bg-2); border-radius: 14px; padding: 8px; }
+.dl-pair figcaption { font-size: 12px; font-weight: 900; color: var(--muted); margin: 0 0 6px 2px; }
+.dl-svg { display: block; width: 100%; height: auto; }
+.dl-floor { fill: #fff; stroke: var(--line); }
+.dl-fov { fill: color-mix(in srgb, var(--cyan) 22%, transparent); }
+.dl-light { fill: #ffd76a; stroke: #f3b81f; stroke-width: 2; }
+.dl-cam { fill: #17181c; } .dl-lens { fill: var(--cyan); }
+.dl-tab { fill: var(--teal); }
+.dl-body { fill: var(--teal); opacity: .85; } .dl-head { fill: #f1c7a3; stroke: #3b2f2a; stroke-width: 3; } .dl-nose { fill: #3b2f2a; }
+.dl-sight { stroke: var(--red); stroke-width: 2.2; stroke-dasharray: 5 5; stroke-linecap: round; }
+.dl-lab { font: 800 10px Nunito, system-ui, sans-serif; fill: var(--ink-2); }
+.dl-you { fill: var(--red); }
+.dl-dist { fill: var(--muted); font-weight: 700; }
+.dl-frame { fill: #e7fbfa; stroke: #17181c; stroke-width: 4; }
+.dl-lensv { fill: #17181c; }
+.dl-rec circle { fill: var(--red); } .dl-reclab { font: 900 8px system-ui, sans-serif; fill: var(--red); }
+.dl-shirt { fill: var(--teal); } .dl-skin { fill: #f1c7a3; } .dl-hair { fill: #3b2f2a; }
+.dl-eye { fill: #fff; } .dl-pupil { fill: #17181c; } .dl-mouth { fill: #a8433f; }
+.dl-tabv { fill: #17181c; } .dl-line { fill: #fff; opacity: .85; }
+.dl-gaze { fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 3 4; stroke-linecap: round; }
+.dl-tilt { transform: rotate(2deg); transform-box: fill-box; transform-origin: 50% 90%; }
+@media (prefers-reduced-motion: no-preference) {
+  .dl-sight, .dl-gaze { animation: dlDash 1.2s linear infinite; }
+  @keyframes dlDash { to { stroke-dashoffset: -20; } }
+  .dl-who--b { animation: dlWalk 5s ease-in-out infinite; }
+  @keyframes dlWalk { 0%, 100% { transform: translateX(-22px); } 50% { transform: translateX(22px); } }
+  .dl-pres--b { animation: dlSway 5s ease-in-out infinite; }
+  @keyframes dlSway { 0%, 100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+  .dl-scroll { animation: dlScroll 6s linear infinite; }
+  @keyframes dlScroll { from { transform: translateY(0); } to { transform: translateY(-40px); } }
+  .dl-mouth { transform-box: fill-box; transform-origin: center; animation: dlTalk .5s ease-in-out infinite alternate; }
+  @keyframes dlTalk { from { transform: scaleY(.4); } to { transform: scaleY(1.3); } }
+  .dl-hand { transform-box: fill-box; transform-origin: center; animation: dlHand 2.4s ease-in-out infinite; }
+  @keyframes dlHand { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(-6px, -26px); } 60% { transform: translate(4px, -14px); } }
+  .dl-rec { animation: dlBlink 1.2s steps(2, start) infinite; }
+  @keyframes dlBlink { to { opacity: 0; } }
+}
+.dl-pair { max-width: 520px; margin: 0 auto; }
