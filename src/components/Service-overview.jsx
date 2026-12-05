@@ -4,12 +4,15 @@ import feature2 from "../images/feature2.jpeg";
 import feature3 from "../images/feature3.jpeg";
 import feature4 from "../images/feature4.jpeg";
 import feature5 from "../images/feature5.jpeg";
+import feature6 from "../images/feature6.jpeg";
+import feature7 from "../images/feature7.jpeg";
+import feature8 from "../images/feature8.jpeg";
 
 import "./service-overview.css";
 
 const FeaturesSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const images = [feature1, feature2, feature3, feature4, feature5];
+  const images = [feature1, feature2, feature3, feature4, feature5, feature6, feature7, feature8];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -49,7 +52,7 @@ const FeaturesSection = () => {
           <img
             key={index}
             src={image}
-            alt={`Slide ${index + 1}`}
+            alt={`PixPlay behind the scenes, shoot ${index + 1}`}
             className={index === currentSlide ? "feature-carousel-image active" : "feature-carousel-image"}
           />
         ))}

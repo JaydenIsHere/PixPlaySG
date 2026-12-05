@@ -362,6 +362,13 @@ def render_blocks(lang, slug, blocks):
         elif kind == "pic":
             out.append(f'<figure class="shot"><img src="{b[1]}" alt="{esc(b[2])}" loading="lazy" decoding="async">'
                        f'<figcaption>{esc(b[2])}</figcaption></figure>')
+        elif kind == "btsone":
+            img = media.local_img(lang, b[1], "(min-width: 800px) 420px, 100vw", 'class="tall" loading="lazy"')
+            out.append(f'<figure class="shot">{img}<figcaption>{esc(b[2])}</figcaption></figure>')
+        elif kind == "bts":
+            imgs = "".join("<figure>" + media.local_img(lang, k, "(min-width: 800px) 250px, 33vw", 'loading="lazy"') + "</figure>"
+                           for k in b[1])
+            out.append(f'<div class="bts">{imgs}</div><p class="bts-cap">{esc(b[2])}</p>')
         elif kind == "embed":
             out.append(f'<figure class="yt"><div class="yt-box"><iframe src="https://www.youtube-nocookie.com/embed/{b[1]}" '
                        f'title="{esc(b[2])}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" '

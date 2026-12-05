@@ -62,6 +62,38 @@ PHOTOS = {
                 "en": "Planning the week in a notebook", "zh": "在筆記本上規劃一整週"},
 }
 
+# Our own behind-the-scenes photos: frames from PixPlay's client shoots (Desktop/PixPlay/Behide the scene), cropped to 4:5
+# and saved as static/bts-<name>-{600,900}.jpg (served from /lp/). No third-party credit needed.
+LOCAL = {
+    "bts_crew": {"en": "The PixPlay production crew on four client shoots: an interview set-up, a café shoot, a home tour and an on-site gimbal shoot",
+                 "zh": "PixPlay 製作團隊的四個客戶拍攝現場：訪談架設、飲料店拍攝、居家導覽、現場穩定器拍攝"},
+    "bts_monitor": {"en": "Behind the camera on a PixPlay shoot: the camera monitor framing the scene while the crew films",
+                    "zh": "PixPlay 拍攝現場：相機螢幕上的構圖，後面團隊正在拍"},
+    "bts_tripod": {"en": "A camera on a tripod, framed and ready to film a client in her living room",
+                   "zh": "架好腳架、對好構圖，準備在客戶家客廳開拍"},
+    "bts_script": {"en": "Going through the script with a client before filming", "zh": "開拍前和客戶一起過腳本"},
+    "bts_restaurant": {"en": "Filming a hot-pot spread at a restaurant shoot", "zh": "在餐廳拍火鍋菜色"},
+    "bts_worksite": {"en": "Filming on location at a client's excavator yard", "zh": "到客戶的挖土機場地出外景"},
+    "bts_chef": {"en": "Filming a chef at work in a restaurant kitchen", "zh": "在餐廳廚房拍師傅備料"},
+    "bts_home": {"en": "Filming a home tour with a gimbal", "zh": "用穩定器拍居家導覽"},
+    "bts_street": {"en": "Filming a host outdoors with a camera on a gimbal", "zh": "在戶外用穩定器拍主持人"},
+}
+LOCAL_FILE = {"bts_crew": "crew", "bts_monitor": "set-monitor", "bts_tripod": "tripod-room", "bts_script": "script-review",
+              "bts_restaurant": "restaurant", "bts_worksite": "worksite", "bts_chef": "chef", "bts_home": "home",
+              "bts_street": "street"}
+OWN = {"en": "PixPlay on set", "zh": "PixPlay 拍攝現場"}
+OWN_CREW = {"en": "Our production crew on set", "zh": "PixPlay 製作團隊・拍攝現場"}
+
+
+def local_src(key, w):
+    return f"/lp/bts-{LOCAL_FILE[key]}-{w}.jpg"
+
+
+def local_img(lang, key, sizes, extra=""):
+    return (f'<img src="{local_src(key, 900)}" srcset="{local_src(key, 600)} 600w, {local_src(key, 900)} 900w" '
+            f'sizes="{sizes}" width="900" height="1125" alt="{esc(LOCAL[key][lang])}" {extra} decoding="async">')
+
+
 CREDIT = {"en": "Photo", "zh": "照片"}
 LOAD_COVER = 'fetchpriority="high"'
 LOAD_LAZY = 'loading="lazy"'
@@ -88,7 +120,13 @@ def hero_src(key, w):
     return f"https://images.unsplash.com/photo-{PHOTOS[key]['id']}?w={w}&h={round(w * 3 / 4)}&fit=crop&crop=faces,center&auto=format&q=72"
 
 
-def hero(lang, key="woman_tech"):
+def hero(lang, key="bts_crew"):
+    if key in LOCAL:
+        img = local_img(lang, key, "(min-width: 800px) 460px, 100vw", 'class="tall" fetchpriority="high"')
+        if key == "bts_crew":  # collage also has a 1200px version for sharp desktop/retina
+            img = img.replace(f'{local_src(key, 900)} 900w"', f'{local_src(key, 900)} 900w, {local_src(key, 1200)} 1200w"')
+        return (img
+                + f'<span class="hero-credit">{(OWN_CREW if key == "bts_crew" else OWN)[lang]}</span>')
     p = PHOTOS[key]
     return (f'<img src="{hero_src(key, 900)}" srcset="{hero_src(key, 600)} 600w, {hero_src(key, 900)} 900w, '
             f'{hero_src(key, 1400)} 1400w" sizes="(min-width: 800px) 460px, 100vw" width="900" height="675" '
@@ -97,8 +135,9 @@ def hero(lang, key="woman_tech"):
 
 
 SLIDES = [
-    ("team", {"en": "Strategy & content planning", "zh": "策略與內容規劃"}),
-    ("shoot", {"en": "Photo & short-video shoots", "zh": "拍攝：照片與短影音"}),
+    ("bts_script", {"en": "Strategy, scripts & content planning", "zh": "策略、腳本與內容規劃"}),
+    ("bts_restaurant", {"en": "Photo & short-video shoots", "zh": "拍攝：照片與短影音"}),
+    ("bts_worksite", {"en": "On-location filming: shops, homes, worksites", "zh": "到現場拍：店面、居家、工地"}),
     ("editing", {"en": "Production & editing, sped up with AI", "zh": "用 AI 加速製作與剪輯"}),
     ("stats", {"en": "Posting & performance tracking", "zh": "發布與成效追蹤"}),
 ]
@@ -107,14 +146,23 @@ SLIDES = [
 def slideshow(lang):
     slides, dots = [], []
     for i, (key, cap) in enumerate(SLIDES):
-        p = PHOTOS[key]
         load = LOAD_LAZY if i else ""
-        slides.append(f'<figure class="slide"><img src="{photo_src(key, 900)}" srcset="{photo_src(key, 600)} 600w, '
-                      f'{photo_src(key, 900)} 900w, {photo_src(key, 1400)} 1400w" sizes="(min-width: 800px) 500px, 100vw" '
-                      f'width="900" height="506" alt="{esc(p[lang])}" {load} decoding="async">'
+        if key in LOCAL:
+            slides.append(f'<figure class="slide">{local_img(lang, key, "(min-width: 800px) 500px, 100vw", load)}'
+                          f'<figcaption><b>{esc(cap[lang])}</b><span>{OWN[lang]}</span></figcaption></figure>')
+            dots.append(f'<button type="button" class="sdot{" on" if i == 0 else ""}" aria-label="{i + 1}" data-slide="{i}"></button>')
+            continue
+        p = PHOTOS[key]
+        slides.append(f'<figure class="slide"><img src="{tall_src(key, 900)}" srcset="{tall_src(key, 600)} 600w, '
+                      f'{tall_src(key, 900)} 900w" sizes="(min-width: 800px) 500px, 100vw" '
+                      f'width="900" height="1125" alt="{esc(p[lang])}" {load} decoding="async">'
                       f'<figcaption><b>{esc(cap[lang])}</b><span>{CREDIT[lang]}: {esc(p["by"])} / Unsplash</span></figcaption></figure>')
         dots.append(f'<button type="button" class="sdot{" on" if i == 0 else ""}" aria-label="{i + 1}" data-slide="{i}"></button>')
     return f'<div class="show" data-show><div class="slides">{"".join(slides)}</div><div class="sdots">{"".join(dots)}</div></div>'
+
+
+def tall_src(key, w):
+    return f"https://images.unsplash.com/photo-{PHOTOS[key]['id']}?w={w}&h={round(w * 5 / 4)}&fit=crop&auto=format&q=70"
 
 
 def thumb(key):

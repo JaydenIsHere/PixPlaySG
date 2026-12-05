@@ -289,8 +289,10 @@ en={
                    "Clean, simple background that fits your brand.",
                    "Phone on airplane mode, and plenty of storage.",
                    "Film 2–3 takes of each part, then choose the best in editing."]),
-        ("media", "shot", "A photo of the setup from behind the camera (where light, phone and teleprompter sit).",
-         "從鏡頭後方拍的配置照片（燈、手機、提詞機的位置）。"),
+        ("btsone", "bts_tripod", "From behind the camera on one of our client shoots: tripod at eye level, window light in front of her, frame checked before we press record."),
+        ("h2", "Behind the scenes: the same basics on our client shoots"),
+        ("p", "These are from our own shoots at restaurants, homes and a worksite. The kit changes (a camera and a gimbal instead of a phone, because we move around a lot), but the checklist above doesn't: light the subject from the front, keep the shot steady, and film more than one take."),
+        ("bts", ["bts_chef", "bts_home", "bts_street"], "Restaurant kitchen, home tour, outdoor host: PixPlay on set."),
     ],
 },
 zh={
@@ -322,8 +324,10 @@ zh={
                    "背景乾淨簡單，跟品牌風格搭。",
                    "手機開飛航模式，容量要夠。",
                    "每一段拍 2–3 次，剪輯時挑最好的。"]),
-        ("media", "shot", "A photo of the setup from behind the camera (where light, phone and teleprompter sit).",
-         "從鏡頭後方拍的配置照片（燈、手機、提詞機的位置）。"),
+        ("btsone", "bts_tripod", "我們幫客戶拍攝時，從鏡頭後方看的配置：腳架跟眼睛同高、窗光在她前面，構圖確認好才按錄影。"),
+        ("h2", "拍攝現場：我們幫客戶拍，也是同一套基本功"),
+        ("p", "這些是我們自己在餐廳、居家和工地的拍攝現場。器材會換（因為要一直移動，改用相機和穩定器，不是手機），但上面的清單一樣不變：光打在人前面、畫面要穩、每段多拍幾次。"),
+        ("bts", ["bts_chef", "bts_home", "bts_street"], "餐廳廚房、居家導覽、戶外主持：PixPlay 拍攝現場。"),
     ],
 })
 
