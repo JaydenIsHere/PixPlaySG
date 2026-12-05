@@ -44,6 +44,7 @@ en={
             "<b>The links.</b> Apply to the affiliate programs of tools you actually use. Search \"[tool name] affiliate program\". Most are free to join.",
         ]),
         ("p", "Some programs approve anyone. Others want to see a website or an audience first, which is one reason to keep your helpful posts in one place, like a simple site."),
+        ("tip", "One to look at early: Fiverr Affiliates. It's free to join, and Fiverr sells services to almost every kind of business (logos, video editing, websites), so it fits most topics. Check the current commission rates on their page. (That's our referral link: same terms for you.)"),
         ("h2", "The honest part"),
         ("ul", [
             "<b>It's slow at first.</b> Most people earn little in their first months. It grows as your helpful content piles up.",
@@ -85,6 +86,7 @@ zh={
             "<b>連結。</b>去申請你真的在用的工具的聯盟計畫。搜尋「工具名稱 affiliate program」，大部分免費加入。",
         ]),
         ("p", "有些計畫誰都能加入，有些會先看你有沒有網站或粉絲。這也是為什麼建議把你的教學整理在同一個地方，例如一個簡單的網站。"),
+        ("tip", "可以先看看的一個：Fiverr Affiliates。免費加入，而且 Fiverr 賣的服務幾乎每種生意都用得到（Logo、剪片、架網站），大部分主題都搭得上。佣金以他們頁面上的最新規定為準。（這是我們的推薦連結，你的條件一樣。）"),
         ("h2", "真實面"),
         ("ul", [
             "<b>一開始很慢。</b>大部分人前幾個月賺得很少，要等有幫助的內容慢慢累積。",

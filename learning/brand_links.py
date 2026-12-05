@@ -13,7 +13,10 @@ import re
 from tools_data import GUIDE_TOOLS
 
 BRANDS = {
-    "Fiverr": {"url": "https://www.fiverr.com", "ref": None},  # TODO: owner will send the Fiverr affiliate link
+    # Fiverr affiliate links from the owner (5 Dec 2026), used exactly as given
+    "Fiverr": {"url": "https://www.fiverr.com", "ref": "https://go.fiverr.com/visit/?bta=1179999&brand=fiverrmarketplace"},
+    "Fiverr Logo Maker": {"url": "https://www.fiverr.com/logo-maker", "ref": "https://go.fiverr.com/visit/?bta=1179999&brand=logomaker"},
+    "Fiverr Affiliates": {"url": "https://affiliates.fiverr.com", "ref": "https://go.fiverr.com/visit/?bta=1179999&brand=fiverraffiliates"},
     "Canva": {"url": "https://www.canva.com", "ref": None},
     "CapCut": {"url": "https://www.capcut.com", "ref": None},
     "Epidemic Sound": {"url": "https://www.epidemicsound.com", "ref": "https://share.epidemicsound.com/9ampwy"},
