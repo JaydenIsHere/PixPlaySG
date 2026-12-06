@@ -126,6 +126,13 @@ body[data-lang="zh"] .hero h1 { font-size: 34px; line-height: 1.25; }
 .tbl td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; min-width: 120px; }
 .tbl td:first-child { font-weight: 800; background: var(--bg-2); min-width: 96px; }
 .tbl tr:nth-child(even) td:not(:first-child) { background: #fcfcfd; }
+@media (max-width: 600px) {  /* phones: let tables fit the screen instead of scrolling sideways */
+  .tbl { margin: 0 0 18px; padding: 0; }
+  .tbl table { width: 100%; font-size: 13.5px; }
+  .tbl th { white-space: normal; padding: 9px 8px; }
+  .tbl td { min-width: 0; padding: 9px 8px; overflow-wrap: break-word; }
+  .tbl td:first-child { min-width: 0; }
+}
 
 .about-s { padding: 20px 18px; border-radius: var(--radius); background: var(--ink); color: #fff; }
 .about-s h2 { font-size: 20px; font-weight: 900; }

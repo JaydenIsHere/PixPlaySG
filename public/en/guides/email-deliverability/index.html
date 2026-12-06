@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why your emails land in spam, and how to fix it · PixPlay Learning</title>
+<meta name="description" content="Deliverability in plain English: sender authentication (SPF, DKIM, DMARC), bounces, spam complaints, list cleaning, and the habits that keep you in the inbox.">
+<link rel="canonical" href="https://pixplaysg.com/en/guides/email-deliverability/">
+<link rel="alternate" hreflang="en" href="https://pixplaysg.com/en/guides/email-deliverability/"><link rel="alternate" hreflang="zh-Hant-TW" href="https://pixplaysg.com/zh/guides/email-deliverability/"><link rel="alternate" hreflang="x-default" href="https://pixplaysg.com/en/guides/email-deliverability/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PixPlay Learning">
+<meta property="og:title" content="Why your emails land in spam, and how to fix it · PixPlay Learning">
+<meta property="og:description" content="Deliverability in plain English: sender authentication (SPF, DKIM, DMARC), bounces, spam complaints, list cleaning, and the habits that keep you in the inbox.">
+<meta property="og:url" content="https://pixplaysg.com/en/guides/email-deliverability/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1584543515885-b8981dbf0b5d?w=1200&h=630&fit=crop&auto=format&q=75">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PixPlay">
+<link rel="manifest" href="/lp/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/lp/icon-32.png">
+<link rel="apple-touch-icon" href="/lp/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lp/app.css?v=17">
+</head>
+<body data-lang="en">
+<header class="top">
+  <a class="logo" href="/en/" aria-label="PixPlay Learning"><img src="/lp/logo.png" alt="PixPlay" width="120" height="25"><span>Learning</span></a>
+  <nav class="nav" aria-label="PixPlay Learning"><a href="/en/" class="nlink">Home</a><a href="/en/library/?type=workflow" class="nlink">Content workflow</a><a href="/en/library/?type=affiliate" class="nlink">Affiliate marketing</a><a href="/en/tools/" class="nlink">Tool reviews</a><a href="/en/about/" class="nlink">About</a><a href="/en/saved/" class="nlink" data-saved-link>Saved</a></nav>
+  <div class="top-r">
+    <a class="lang" href="/zh/guides/email-deliverability/" hreflang="zh-Hant-TW" aria-label="切換到中文" data-lang-switch="zh">中文</a>
+    <details class="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><nav class="menu-p"><a href="/en/" class="nlink">Home</a><a href="/en/library/?type=workflow" class="nlink">Content workflow</a><a href="/en/library/?type=affiliate" class="nlink">Affiliate marketing</a><a href="/en/tools/" class="nlink">Tool reviews</a><a href="/en/about/" class="nlink">About</a><a href="/en/saved/" class="nlink" data-saved-link>Saved</a></nav></details>
+  </div>
+</header>
+<main class="wrap">
+
+<a class="crumb" href="/en/library/?type=email">← ✉️ Email marketing</a>
+<article class="guide" data-guide="email-deliverability">
+  <span class="tag" style="--c:#C2255C">Email marketing</span>
+  <h1>Why your emails land in spam, and how to fix it</h1>
+  <p class="meta">8 min read</p>
+  <div class="actions">
+    <button class="act" type="button" data-save="email-deliverability"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Save</span></button>
+    <button class="act" type="button" data-share><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg><span>Share</span></button>
+  </div>
+  <figure class="pic cover"><img src="https://images.unsplash.com/photo-1584543515885-b8981dbf0b5d?w=900&h=506&fit=crop&auto=format&q=70" srcset="https://images.unsplash.com/photo-1584543515885-b8981dbf0b5d?w=600&h=338&fit=crop&auto=format&q=70 600w, https://images.unsplash.com/photo-1584543515885-b8981dbf0b5d?w=900&h=506&fit=crop&auto=format&q=70 900w, https://images.unsplash.com/photo-1584543515885-b8981dbf0b5d?w=1400&h=788&fit=crop&auto=format&q=70 1400w" sizes="(min-width: 800px) 760px, 100vw" width="900" height="506" alt="Envelope-shaped lights" fetchpriority="high" decoding="async"><figcaption>Photo: <a href="https://unsplash.com/@xiaowuuuuuuu?utm_source=pixplay_learning&utm_medium=referral" target="_blank" rel="noopener">Le Vu</a> / <a href="https://unsplash.com/?utm_source=pixplay_learning&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>
+  <p class="intro">Deliverability in plain English: sender authentication (SPF, DKIM, DMARC), bounces, spam complaints, list cleaning, and the habits that keep you in the inbox.</p>
+  <p class="disc">Some tool links on this site may be affiliate links. If you buy through one, PixPlay may earn a commission at no extra cost to you. <a href="/en/disclosure/">How we make money</a></p>
+  <p>You can write a great email and still have nobody see it, because it went to spam or the Promotions tab. Inbox providers like <a class="brand" href="https://mail.google.com" target="_blank" rel="noopener" data-out="brand-Gmail">Gmail</a> and Outlook decide where your email goes based on who you are, how people react to your mail, and how clean your list is.</p>
+<h2>The 3 things inbox providers look at</h2>
+<div class="tbl"><table><thead><tr><th>Signal</th><th>What it means</th></tr></thead><tbody><tr><td>Identity</td><td>Can they prove the email really comes from your domain?</td></tr><tr><td>Reputation</td><td>Do people open, reply, or mark you as spam?</td></tr><tr><td>List quality</td><td>Are you sending to real, willing people, or to dead and bought addresses?</td></tr></tbody></table></div>
+<h2>1 · Prove who you are: SPF, DKIM, DMARC</h2>
+<p>These are three records you add to your domain's settings (where you bought the domain). Your email tool gives you the exact values to copy.</p>
+<ul><li><b>SPF:</b> lists which services may send email for your domain.</li><li><b>DKIM:</b> adds a digital signature so receivers know the email wasn't changed.</li><li><b>DMARC:</b> tells receivers what to do if a message fails those checks.</li></ul>
+<p>Since 2024, <a class="brand" href="https://mail.google.com" target="_blank" rel="noopener" data-out="brand-Gmail">Gmail</a> and Yahoo require bulk senders to authenticate their mail, offer one-click unsubscribe, and keep spam complaints low (<a class="brand" href="https://www.google.com" target="_blank" rel="noopener" data-out="brand-Google">Google</a>'s guidance is to stay below 0.3%). Even if you're small, set these up: it's a one-time job that helps every email you send.</p>
+<div class="note tip">💡 <div>Send from your own domain (hello@yourbrand.com) rather than a free <a class="brand" href="https://mail.google.com" target="_blank" rel="noopener" data-out="brand-Gmail">Gmail</a> or Yahoo address. Free addresses fail these checks when sent through email tools.</div></div>
+<h2>2 · Protect your reputation</h2>
+<ul><li><b>Only email people who opted in.</b> Never buy or scrape lists.</li><li><b>Make unsubscribing easy.</b> A hidden link leads to the spam button instead.</li><li><b>Send consistently.</b> Long silences followed by a big blast look suspicious.</li><li><b>Invite replies.</b> Replies are one of the strongest "this is wanted" signals.</li></ul>
+<h2>3 · Keep the list clean</h2>
+<div class="tbl"><table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td>Hard bounce (address doesn&#x27;t exist)</td><td>Remove it right away (most tools do this automatically)</td></tr><tr><td>Soft bounce (full inbox, server down)</td><td>Retry; remove if it keeps bouncing</td></tr><tr><td>Subscribers silent for 3–6 months</td><td>Send a &quot;still want these?&quot; email, then remove non-responders</td></tr><tr><td>Spam complaints</td><td>Remove the person and check what triggered it</td></tr></tbody></table></div>
+<p>A smaller list of people who open beats a big list of ghosts: inbox providers judge you on how the whole list reacts.</p>
+<h2>Content that trips filters</h2>
+<ul><li>Shouty subject lines, lots of symbols and money talk ("$$$", "FREE!!!").</li><li>One big image with almost no text.</li><li>Link shorteners and many links to different domains.</li><li>Attachments: link to a download page instead.</li></ul>
+<div class="note warn">⚠️ <div>Email laws apply based on where your subscribers live, not where you are. The safe baseline: clear consent, a real sender name and address, and a working unsubscribe in every marketing email.</div></div>
+<p>Most email tools handle the technical parts (unsubscribe links, bounce handling) for you. <a class="brand" href="https://systeme.io/?sa=sa0288205816a00d0b9029fed9bcbc1ea4490eec72" target="_blank" rel="sponsored noopener" data-out="brand-Systeme.io">Systeme.io</a>, for example, includes unlimited email sending on every plan, even the free one (checked December 2026), so you won't be tempted to cram everything into one rare blast. More in <a href="/en/tools/systemeio/">our Systeme.io guide</a>.</p>
+<div class="checklist"><div class="checklist-h">✅ Checklist</div><label class="chk"><input type="checkbox" data-chk="email-deliverability:0"><span>I send from my own domain.</span></label><label class="chk"><input type="checkbox" data-chk="email-deliverability:1"><span>SPF, DKIM and DMARC are set up (my email tool&#x27;s setup page shows them verified).</span></label><label class="chk"><input type="checkbox" data-chk="email-deliverability:2"><span>Every email has a clear unsubscribe link.</span></label><label class="chk"><input type="checkbox" data-chk="email-deliverability:3"><span>I removed hard bounces and plan a re-engagement email for silent subscribers.</span></label><label class="chk"><input type="checkbox" data-chk="email-deliverability:4"><span>I send on a regular schedule.</span></label></div>
+<a class="next" href="/en/guides/email-marketing-metrics/">
+  <span class="next-k">Next step</span><b>Email marketing numbers that matter (and the ones that mislead you)</b><span class="next-m">6 min read</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+  <div class="end">
+    <button class="btn done-btn" type="button" data-done="email-deliverability" data-label="Mark as read ✓" data-donelabel="Read ✓">Mark as read ✓</button>
+    <h2 class="ready">More in「Email marketing」</h2><div class="acards"><a class="acard" href="/en/guides/email-marketing-basics/" data-row="email-marketing-basics" data-type="email"><img class="acard-img" src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=600&h=338&fit=crop&auto=format&q=70" width="600" height="338" alt="" loading="lazy" decoding="async"><span class="acard-top"><span class="tag" style="--c:#C2255C">Email marketing</span><span class="row-done">✓</span></span><b>Email marketing basics: why it still works in 2026, and how to start small</b><small>What email marketing is, the 5 kinds of emails worth sending, what you need to start, and the rules that keep you out of the spam folder.</small><span class="acard-m">7 min read</span></a><a class="acard" href="/en/guides/build-an-email-list/" data-row="build-an-email-list" data-type="email"><img class="acard-img" src="https://images.unsplash.com/photo-1507206130118-b5907f817163?w=600&h=338&fit=crop&auto=format&q=70" width="600" height="338" alt="" loading="lazy" decoding="async"><span class="acard-top"><span class="tag" style="--c:#C2255C">Email marketing</span><span class="row-done">✓</span></span><b>How to build an email list from zero (without a website or ad budget)</b><small>A freebie people actually want, a one-screen sign-up page, and 8 places to share it. Plus how to keep the list healthy as it grows.</small><span class="acard-m">8 min read</span></a><a class="acard" href="/en/guides/welcome-email-sequence-with-ai/" data-row="welcome-email-sequence-with-ai" data-type="email"><img class="acard-img" src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=600&h=338&fit=crop&auto=format&q=70" width="600" height="338" alt="" loading="lazy" decoding="async"><span class="acard-top"><span class="tag" style="--c:#C2255C">Email marketing</span><span class="row-done">✓</span></span><b>Write a 5-email welcome sequence with AI (and set it to send itself)</b><small>The welcome emails new subscribers actually open: what each one should do, a copy-paste prompt for Claude or ChatGPT, how to make it sound like you, and how to automate it.</small><span class="acard-m">8 min read</span></a></div>
+    <button class="btn btn-line share-end" type="button" data-share><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg> Share</button>
+  </div>
+  
+</article>
+<footer class="foot">
+  <p>PixPlay Learning by PixPlaySG.</p>
+  <p><a href="/en/about/">About</a> · <a href="/en/disclosure/">How we make money</a> · <a href="/services">Services</a> · <a href="/privacy-policy">Privacy policy</a></p>
+</footer>
+</main>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>window.PL={lang:"en",track:"",t:{"save": "Save", "saved": "Saved", "copied": "Link copied", "done_of": "done"}};</script>
+<script src="/lp/app.js?v=17" defer></script>
+</body>
+</html>
