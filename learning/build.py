@@ -113,7 +113,7 @@ def tool_card(lang, key):
 
 
 def next_card(lang, slug):
-    path, live, titles = find_lesson(slug)
+    live = slug in GUIDES or find_lesson(slug)[1]  # any live article, or a mission lesson (may be "coming soon")
     u = UI[lang]
     if live:
         g = GUIDES[slug]
@@ -919,7 +919,7 @@ def main():
             for b in g[lang]["blocks"]:
                 if b[0] == "tool":
                     assert b[1] in TOOL_BY_KEY, b
-                if b[0] == "next":
+                if b[0] == "next" and b[1] not in GUIDES:
                     find_lesson(b[1])
                 if b[0] == "mission":
                     assert b[1] in PATH_BY_KEY, b

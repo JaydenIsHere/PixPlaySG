@@ -407,7 +407,7 @@ GUIDE_TOOLS = [
                   "遵守 email 規範：只寄給自己訂閱的人，而且一定要附取消訂閱。"],
          "start": ["免費註冊，建立一個登陸頁或表單。", "把連結放在個人簡介和貼文裡。", "寫一封簡短的歡迎信，寄出第一封電子報。"],
      }},
-    {"key": "systemeio", "name": "Systeme.io", "url": "https://systeme.io", "ref": None, "group": "email", "use": False,
+    {"key": "systemeio", "name": "Systeme.io", "url": "https://systeme.io", "ref": "https://systeme.io/?sa=sa0288205816a00d0b9029fed9bcbc1ea4490eec72", "group": "email", "use": False,
      "who": ["educator", "creator", "smallbiz", "freelancer"],
      "en": {
          "tagline": "An all-in-one platform for sales pages, email, online courses and payments.",

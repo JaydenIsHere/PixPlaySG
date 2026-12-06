@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>用 AI 寫 5 封歡迎信序列（再設定成自動寄出） · PixPlay Learning</title>
+<meta name="description" content="新訂閱者真的會打開的歡迎信：每一封要做什麼、可以直接複製給 Claude 或 ChatGPT 的提示詞、怎麼改得像你自己寫的，以及怎麼自動化。">
+<link rel="canonical" href="https://pixplaysg.com/zh/guides/welcome-email-sequence-with-ai/">
+<link rel="alternate" hreflang="en" href="https://pixplaysg.com/en/guides/welcome-email-sequence-with-ai/"><link rel="alternate" hreflang="zh-Hant-TW" href="https://pixplaysg.com/zh/guides/welcome-email-sequence-with-ai/"><link rel="alternate" hreflang="x-default" href="https://pixplaysg.com/en/guides/welcome-email-sequence-with-ai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PixPlay Learning">
+<meta property="og:title" content="用 AI 寫 5 封歡迎信序列（再設定成自動寄出） · PixPlay Learning">
+<meta property="og:description" content="新訂閱者真的會打開的歡迎信：每一封要做什麼、可以直接複製給 Claude 或 ChatGPT 的提示詞、怎麼改得像你自己寫的，以及怎麼自動化。">
+<meta property="og:url" content="https://pixplaysg.com/zh/guides/welcome-email-sequence-with-ai/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=1200&h=630&fit=crop&auto=format&q=75">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PixPlay">
+<link rel="manifest" href="/lp/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/lp/icon-32.png">
+<link rel="apple-touch-icon" href="/lp/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lp/app.css?v=17">
+</head>
+<body data-lang="zh">
+<header class="top">
+  <a class="logo" href="/zh/" aria-label="PixPlay Learning"><img src="/lp/logo.png" alt="PixPlay" width="120" height="25"><span>Learning</span></a>
+  <nav class="nav" aria-label="PixPlay Learning"><a href="/zh/" class="nlink">首頁</a><a href="/zh/library/?type=workflow" class="nlink">內容流程</a><a href="/zh/library/?type=affiliate" class="nlink">聯盟行銷</a><a href="/zh/tools/" class="nlink">工具評測</a><a href="/zh/about/" class="nlink">關於</a><a href="/zh/saved/" class="nlink" data-saved-link>收藏</a></nav>
+  <div class="top-r">
+    <a class="lang" href="/en/guides/welcome-email-sequence-with-ai/" hreflang="en" aria-label="Switch to English" data-lang-switch="en">EN</a>
+    <details class="menu"><summary aria-label="選單"><i></i><i></i><i></i></summary><nav class="menu-p"><a href="/zh/" class="nlink">首頁</a><a href="/zh/library/?type=workflow" class="nlink">內容流程</a><a href="/zh/library/?type=affiliate" class="nlink">聯盟行銷</a><a href="/zh/tools/" class="nlink">工具評測</a><a href="/zh/about/" class="nlink">關於</a><a href="/zh/saved/" class="nlink" data-saved-link>收藏</a></nav></details>
+  </div>
+</header>
+<main class="wrap">
+
+<a class="crumb" href="/zh/library/?type=email">← ✉️ Email 行銷</a>
+<article class="guide" data-guide="welcome-email-sequence-with-ai">
+  <span class="tag" style="--c:#C2255C">Email 行銷</span>
+  <h1>用 AI 寫 5 封歡迎信序列（再設定成自動寄出）</h1>
+  <p class="meta">8 分鐘讀完</p>
+  <div class="actions">
+    <button class="act" type="button" data-save="welcome-email-sequence-with-ai"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>收藏</span></button>
+    <button class="act" type="button" data-share><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg><span>分享</span></button>
+  </div>
+  <figure class="pic cover"><img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=900&h=506&fit=crop&auto=format&q=70" srcset="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=600&h=338&fit=crop&auto=format&q=70 600w, https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=900&h=506&fit=crop&auto=format&q=70 900w, https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=1400&h=788&fit=crop&auto=format&q=70 1400w" sizes="(min-width: 800px) 760px, 100vw" width="900" height="506" alt="在筆電上打字" fetchpriority="high" decoding="async"><figcaption>照片: <a href="https://unsplash.com/@christinhumephoto?utm_source=pixplay_learning&utm_medium=referral" target="_blank" rel="noopener">Christin Hume</a> / <a href="https://unsplash.com/?utm_source=pixplay_learning&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>
+  <p class="intro">新訂閱者真的會打開的歡迎信：每一封要做什麼、可以直接複製給 <a class="brand" href="https://claude.ai" target="_blank" rel="noopener" data-out="brand-Claude">Claude</a> 或 <a class="brand" href="https://chatgpt.com" target="_blank" rel="noopener" data-out="brand-ChatGPT">ChatGPT</a> 的提示詞、怎麼改得像你自己寫的，以及怎麼自動化。</p>
+  <p class="disc">本站部分工具連結可能是聯盟行銷連結：你透過連結購買，PixPlay 可能會獲得佣金，你不用多付任何費用。 <a href="/zh/disclosure/">我們怎麼賺錢</a></p>
+  <p>歡迎信是你開信率最高的信：對方才剛說想收到你的消息。一組短短的自動序列，能把這份注意力變成信任。這很適合交給 AI，前提是你要自己修改。</p>
+<h2>序列一覽</h2>
+<div class="tbl"><table><thead><tr><th>信件</th><th>什麼時候</th><th>唯一任務</th></tr></thead><tbody><tr><td>1 · 歡迎</td><td>馬上</td><td>送上免費資源，介紹你是誰</td></tr><tr><td>2 · 小成果</td><td>第 1 天</td><td>幫他得到一個小結果</td></tr><tr><td>3 · 常見錯誤</td><td>第 3 天</td><td>讓他知道你懂他的問題</td></tr><tr><td>4 · 你的解法</td><td>第 5 天</td><td>分享你怎麼解決（產品或推薦）</td></tr><tr><td>5 · 對話</td><td>第 7 天</td><td>問他卡在哪裡；有人回信也能幫助送達率</td></tr></tbody></table></div>
+<h2>第 1 步 · 產生草稿</h2>
+<p>把這段貼到 <a class="brand" href="https://claude.ai" target="_blank" rel="noopener" data-out="brand-Claude">Claude</a> 或 <a class="brand" href="https://chatgpt.com" target="_blank" rel="noopener" data-out="brand-ChatGPT">ChatGPT</a>，填好括號。你對讀者描述得越具體，要改的就越少。</p>
+<div class="copybox"><div class="copy-head"><span>提示詞：5 封歡迎信序列</span>
+<button class="copy-btn" type="button" data-copied="已複製 ✓">複製</button></div><pre>請幫我寫一組 5 封的歡迎信序列。
+
+關於我：〔你是誰，2 句話〕
+我的讀者：〔他們是誰、主要的問題〕
+他們訂閱是為了：〔免費資源〕
+之後我想推薦：〔產品、服務或聯盟工具〕（只在第 4 封輕輕帶到）
+語氣：〔例如：親切、直接、不誇大〕
+
+寫 5 封短信（每封 200 字以內）：
+1. 第 0 天：送上免費資源、介紹我是誰、現在可以做的一件事
+2. 第 1 天：跟免費資源有關的一個小成果
+3. 第 3 天：一個常見錯誤和怎麼避免
+4. 第 5 天：我怎麼解決這個問題，提到〔產品〕；如果是聯盟連結要清楚揭露
+5. 第 7 天：請他回信說說卡在哪裡
+
+每封附上：3 個標題選項、預覽文字、內文。不要提收入，不要假的急迫感。</pre></div>
+<h2>第 2 步 · 改得像你自己</h2>
+<ul><li><b>唸出來。</b>你不會對朋友這樣說的句子，就改掉。</li><li><b>刪掉 AI 味：</b>「在這個快速變化的時代」「解鎖」「賦能」、三個形容詞排在一起。</li><li><b>每封加一個真實細節：</b>你工作上的事、客人問過你的問題、你真的在用的工具。</li><li><b>檢查每個事實和連結</b>，特別是價格和優惠。</li><li><b>聯盟連結旁邊保留揭露句。</b></li></ul>
+<div class="note tip">💡 <div>問 AI：「把聽起來空泛或太像推銷的句子都標出來，給我更白話的版本。」它挑這個比你想的還厲害。</div></div>
+<h2>第 3 步 · 在 email 工具裡設定自動化</h2>
+<p>每個工具叫法不同（自動化、序列、活動、工作流程），但設定方式都一樣：</p>
+<ol><li>建立一個序列，貼上 5 封信。</li><li>設定間隔：0、1、3、5、7 天。</li><li>設定觸發條件：「有人送出〔你的訂閱表單〕時」。</li><li>每封都寄測試信給自己，用手機檢查連結。</li><li>用另一個 email 訂閱一次，體驗真正的流程。</li></ol>
+<p>比較新的工具可以透過 <b>MCP</b>（讓 AI 應用程式使用其他軟體的標準方式）連上 AI 助理。例如 <a class="brand" href="https://systeme.io/?sa=sa0288205816a00d0b9029fed9bcbc1ea4490eec72" target="_blank" rel="sponsored noopener" data-out="brand-Systeme.io">Systeme.io</a> 表示現在可以透過 MCP 連接 <a class="brand" href="https://claude.ai" target="_blank" rel="noopener" data-out="brand-Claude">Claude</a>、<a class="brand" href="https://chatgpt.com" target="_blank" rel="noopener" data-out="brand-ChatGPT">ChatGPT</a> 等 AI 工具，讓助理依照你的提示建立活動、設定間隔、連結訂閱表單。上線前還是要進工具裡全部檢查一次。</p>
+<h2>要避免的錯誤</h2>
+<ul><li><b>第一封就推銷。</b>先把答應的東西送到。</li><li><b>寫成長篇大論。</b>短信才會被讀完，一封一個重點。</li><li><b>沒有回信的理由。</b>有人回信，信箱業者才知道大家想收你的信。</li><li><b>設定完就忘了。</b>每幾個月重讀一次，連結和優惠會過期。</li></ul>
+<div class="checklist"><div class="checklist-h">✅ 檢查清單</div><label class="chk"><input type="checkbox" data-chk="welcome-email-sequence-with-ai:0"><span>我用提示詞產生草稿，每封都唸出來改過。</span></label><label class="chk"><input type="checkbox" data-chk="welcome-email-sequence-with-ai:1"><span>每封只有一個任務、最多一個連結。</span></label><label class="chk"><input type="checkbox" data-chk="welcome-email-sequence-with-ai:2"><span>自動化由我的訂閱表單觸發，間隔是 0／1／3／5／7 天。</span></label><label class="chk"><input type="checkbox" data-chk="welcome-email-sequence-with-ai:3"><span>我用新訂閱者的身分測試過整個序列。</span></label></div>
+<a class="next" href="/zh/guides/build-an-email-list/">
+  <span class="next-k">下一步</span><b>從零開始建立 email 名單（不用網站、不用廣告預算）</b><span class="next-m">8 分鐘讀完</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+  <div class="end">
+    <button class="btn done-btn" type="button" data-done="welcome-email-sequence-with-ai" data-label="我讀完了 ✓" data-donelabel="已讀 ✓">我讀完了 ✓</button>
+    <h2 class="ready">更多「Email 行銷」</h2><div class="acards"><a class="acard" href="/zh/guides/email-marketing-basics/" data-row="email-marketing-basics" data-type="email"><img class="acard-img" src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=600&h=338&fit=crop&auto=format&q=70" width="600" height="338" alt="" loading="lazy" decoding="async"><span class="acard-top"><span class="tag" style="--c:#C2255C">Email 行銷</span><span class="row-done">✓</span></span><b>Email 行銷入門：為什麼 2026 年還有用，以及怎麼從小開始</b><small>Email 行銷是什麼、值得寄的 5 種信、開始需要什麼，還有不被丟進垃圾信件匣的規則。</small><span class="acard-m">7 分鐘讀完</span></a><a class="acard" href="/zh/guides/build-an-email-list/" data-row="build-an-email-list" data-type="email"><img class="acard-img" src="https://images.unsplash.com/photo-1507206130118-b5907f817163?w=600&h=338&fit=crop&auto=format&q=70" width="600" height="338" alt="" loading="lazy" decoding="async"><span class="acard-top"><span class="tag" style="--c:#C2255C">Email 行銷</span><span class="row-done">✓</span></span><b>從零開始建立 email 名單（不用網站、不用廣告預算）</b><small>一份大家真的想要的免費資源、一頁式訂閱頁，還有 8 個分享的地方。另外，名單變大之後怎麼保持健康。</small><span class="acard-m">8 分鐘讀完</span></a></div>
+    <button class="btn btn-line share-end" type="button" data-share><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg> 分享</button>
+  </div>
+  
+</article>
+<footer class="foot">
+  <p>PixPlay Learning by PixPlaySG.</p>
+  <p><a href="/zh/about/">關於我們</a> · <a href="/zh/disclosure/">我們怎麼賺錢</a> · <a href="/services">服務</a> · <a href="/privacy-policy">隱私權政策</a></p>
+</footer>
+</main>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>window.PL={lang:"zh",track:"",t:{"save": "收藏", "saved": "已收藏", "copied": "連結已複製", "done_of": "完成"}};</script>
+<script src="/lp/app.js?v=17" defer></script>
+</body>
+</html>
