@@ -51,6 +51,16 @@ BRANDS["Buffer"]["after"] = r"(?=[:.,)]|\s+vs\b|\s*$)"
 BRANDS["Kit"]["skip"] = ("en", "zh")  # "Brand Kit" etc.; link the email tool by hand if needed
 
 
+# Big platforms everyone already knows: linking them only sends readers away, so they stay plain text (7 Dec 2026).
+PLAIN = {"Threads", "Instagram", "TikTok", "YouTube", "Facebook", "Reddit", "Google", "Google Drive", "Google Forms",
+         "Google Sheets", "Gmail", "Slack", "LinkedIn", "Telegram", "WhatsApp", "WordPress"}
+_SEEN = set()  # brands already linked on the page being built: only the first mention becomes a link
+
+
+def reset_seen():
+    _SEEN.clear()
+
+
 def brand_href(name):
     """(href, sponsored) for a brand, or None if unknown."""
     b = BRANDS.get(name)
@@ -67,7 +77,8 @@ def autolink(html, skip, lang, force=()):
     """Turn every brand mention in this text into a link. `skip`: names not to link here.
     `force`: names that are unambiguous here (e.g. "Make" on Make's own page), so the ambiguity rules don't apply."""
     for name in _ORDER:
-        if name in skip or name not in html or (lang in BRANDS[name].get("skip", ()) and name not in force):
+        if name in skip or name in PLAIN or name in _SEEN or name not in html \
+                or (lang in BRANDS[name].get("skip", ()) and name not in force):
             continue
         after = BRANDS[name].get("after", "") if lang == "en" and name not in force else ""
         pat = re.compile(r"(?<![A-Za-z0-9_.@/'-])" + re.escape(name) + r"(?![A-Za-z0-9_-])" + after)
@@ -76,6 +87,10 @@ def autolink(html, skip, lang, force=()):
              f'data-out="brand-{name}">{name}</a>')
         parts = _SPLIT.split(html)  # even indexes: plain text; odd: tags or existing links (never touched)
         for i in range(0, len(parts), 2):
-            parts[i] = pat.sub(lambda m: a, parts[i])
+            if name in _SEEN:
+                break
+            parts[i], n = pat.subn(lambda m: a, parts[i], count=1)
+            if n:
+                _SEEN.add(name)
         html = "".join(parts)
     return html

@@ -785,3 +785,13 @@ a.brand:hover { text-decoration-color: var(--red); }
 .bts img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
 .bts-cap { font-size: 13px; color: var(--muted); margin: 0 0 22px; line-height: 1.5; }
 .shot img.tall { aspect-ratio: 4 / 5; object-fit: cover; max-width: 420px; }
+
+/* author box (7 Dec 2026) */
+.author{display:flex;gap:14px;align-items:flex-start;margin:28px 0 8px;padding:16px;border:1px solid #e8e8ef;border-radius:16px;background:#fafafc}
+.author img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.author b{font-size:1.02rem}
+.author-k{display:block;font-size:.78rem;color:#777;text-transform:uppercase;letter-spacing:.04em}
+.author-r{color:#666;font-size:.9rem}
+.author p{margin:6px 0 6px;font-size:.92rem;line-height:1.55;color:#444}
+.author a{font-size:.9rem;font-weight:700}
+.meta time{white-space:nowrap}

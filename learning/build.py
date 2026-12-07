@@ -7,6 +7,7 @@ Content lives in content.py (UI text, paths, tools) and guides.py (the guides).
 """
 import html
 import json
+import re
 import os
 import shutil
 import sys
@@ -17,13 +18,13 @@ from guides import GUIDES  # noqa: E402
 from workflow_guides import WF_HUB, WF_STEPS, ELEMENTS  # noqa: E402
 import media  # noqa: E402
 from tools_data import GUIDE_TOOLS, TOOL_GROUPS, PERSONAS, DEEP
-from brand_links import autolink, brand_href  # noqa: E402
+from brand_links import autolink, brand_href, reset_seen  # noqa: E402
 
 media.apply(GUIDES)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(os.path.dirname(HERE), "public")
-VERSION = "17"
+VERSION = "18"
 TRACK_FILE = os.path.join(HERE, "stats_url.txt")
 TRACK_URL = open(TRACK_FILE).read().strip() if os.path.exists(TRACK_FILE) else ""
 # Newsletter form (Kit): put the form's action URL from Kit's embed code in newsletter_action.txt. Hidden until then.
@@ -403,7 +404,8 @@ def guide_index(lang):
 TABS = (("home", ""), ("workflow", "library/?type=workflow"), ("affiliate", "library/?type=affiliate"), ("tools", "tools/"), ("about", "about/"), ("saved", "saved/"))
 
 
-def page(lang, rel, title, desc, body, tab, extra_head="", og=None):
+def page(lang, rel, title, desc, body, tab, extra_head="", og=None, og_type="website"):
+    reset_seen()  # body is already built: the next page starts linking brands afresh
     u = UI[lang]
     other = "zh" if lang == "en" else "en"
     full_title = title if title.startswith("PixPlay") else f"{title} · PixPlay Learning"
@@ -421,7 +423,7 @@ def page(lang, rel, title, desc, body, tab, extra_head="", og=None):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{SITE}{url(lang, rel)}">
 {alts}<link rel="alternate" hreflang="x-default" href="{SITE}/en/{rel}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="PixPlay Learning">
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -487,6 +489,69 @@ def article_card(lang, g):
 
 def by_date():
     return sorted(GUIDES.values(), key=lambda g: (g["date"], g["kind"] != "guide"), reverse=True)
+
+
+# ------------------------------------------------------------------------------------------------ trust: dates, author, schema (7 Dec 2026)
+AUTHOR = {
+    "name": "PixPlaySG",
+    "photo": "/lp/bts-crew-600.jpg",
+    "en": {"by": "Written by", "role": "Content studio, Singapore",
+           "bio": "We script, film and edit videos for businesses, and build our own AI tools for that work. "
+                  "These guides cover what we use in our own work. Prices and plan limits are checked against "
+                  "each tool's official pages on the date shown.",
+           "more": "About us and how we pick tools", "pub": "Published", "upd": "Updated"},
+    "zh": {"by": "作者", "role": "新加坡內容製作團隊",
+           "bio": "我們幫企業寫腳本、拍片、剪片，也自己開發做內容用的 AI 工具。這裡的教學都是我們工作中實際在用的方法。"
+                  "價格和方案限制以標示日期當天的官方頁面為準。",
+           "more": "關於我們、我們怎麼挑工具", "pub": "發布", "upd": "更新"},
+}
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def fmt_date(lang, d):
+    y, m, day = (int(x) for x in d.split("-"))
+    return f"{y}年{m}月{day}日" if lang == "zh" else f"{day} {MONTHS[m - 1]} {y}"
+
+
+def dates_html(lang, g):
+    a = AUTHOR[lang]
+    pub = f'{a["pub"]} <time datetime="{g["date"]}">{fmt_date(lang, g["date"])}</time>'
+    up = g.get("updated")
+    if up and up != g["date"]:
+        pub += f' · {a["upd"]} <time datetime="{up}">{fmt_date(lang, up)}</time>'
+    return pub
+
+
+def author_box(lang):
+    a = AUTHOR[lang]
+    return f'''<aside class="author">
+  <img src="{AUTHOR["photo"]}" alt="" width="64" height="64" loading="lazy">
+  <div><span class="author-k">{a["by"]}</span><b>{AUTHOR["name"]}</b> <span class="author-r">· {a["role"]}</span>
+  <p>{esc(a["bio"])}</p><a href="{url(lang, "about/")}">{a["more"]} →</a></div>
+</aside>'''
+
+
+def article_schema(lang, g, og):
+    G = g[lang]
+    data = {"@context": "https://schema.org", "@type": "Article", "headline": G["title"], "description": G["desc"],
+            "inLanguage": UI[lang]["html_lang"], "datePublished": g["date"], "dateModified": g.get("updated") or g["date"],
+            "mainEntityOfPage": f"{SITE}{url(lang, 'guides/' + g['slug'] + '/')}",
+            "author": {"@type": "Organization", "name": "PixPlaySG", "url": f"{SITE}{url(lang, 'about/')}"},
+            "publisher": {"@type": "Organization", "name": "PixPlaySG", "logo": {"@type": "ImageObject", "url": f"{SITE}/lp/logo.png"}}}
+    if og:
+        data["image"] = og
+    return (f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
+            f'<meta property="article:published_time" content="{g["date"]}">\n')
+
+
+def word_minutes():
+    """Reading time from the real English word count (about 220 words a minute), not a hand-typed guess."""
+    for s, g in GUIDES.items():
+        h = render_blocks("en", s, g["en"]["blocks"]) + " " + g["en"]["desc"]
+        text = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>", " ", h, flags=re.S))
+        g["words"] = len(text.split())
+        g["minutes"] = max(2, round(g["words"] / 220))
+    reset_seen()
 
 
 # ------------------------------------------------------------------------------------------------ pages
@@ -616,6 +681,7 @@ def library(lang):
 
 def guide_page(lang, g):
     u, G = UI[lang], g[lang]
+    intro_html = autolink(esc(G["desc"]), set(), lang)  # intro first, so its brand mention gets the one link
     body_html = render_blocks(lang, g["slug"], G["blocks"])
     has_tools = 'rel="sponsored' in body_html or 'class="promo"' in body_html or any(b[0] in ("tool", "cta") for b in G["blocks"])
     disc = (f'<p class="disc">{esc(u["disclosure_short"])} <a href="{url(lang, "disclosure/")}">{u["disclosure_link"]}</a></p>'
@@ -638,13 +704,13 @@ def guide_page(lang, g):
 <article class="guide" data-guide="{g["slug"]}">
   {type_tag(lang, g["kind"])}
   <h1>{esc(G["title"])}</h1>
-  <p class="meta">{g["minutes"]} {u["min"]}</p>
+  <p class="meta">{dates_html(lang, g)} · {g["minutes"]} {u["min"]}</p>
   <div class="actions">
     <button class="act" type="button" data-save="{g["slug"]}">{ICONS["saved"]}<span>{u["save"]}</span></button>
     <button class="act" type="button" data-share>{ICONS["share"]}<span>{u["share"]}</span></button>
   </div>
   {media.photo(lang, g["cover"], cover=True) if g.get("cover") else ""}
-  <p class="intro">{autolink(esc(G["desc"]), set(), lang)}</p>
+  <p class="intro">{intro_html}</p>
   {disc}
   {body_html}
   <div class="end">
@@ -652,11 +718,13 @@ def guide_page(lang, g):
     {end_next}
     <button class="btn btn-line share-end" type="button" data-share>{ICONS["share"]} {u["share"]}</button>
   </div>
+  {author_box(lang)}
   {newsletter(lang)}
 </article>'''
     og = (f"https://images.unsplash.com/photo-{media.PHOTOS[g['cover']]['id']}?w=1200&h=630&fit=crop&auto=format&q=75"
           if g.get("cover") else None)
-    return page(lang, f"guides/{g['slug']}/", G["title"], G["desc"], body, tab, og=og)
+    return page(lang, f"guides/{g['slug']}/", G["title"], G["desc"], body, tab, og=og, og_type="article",
+                extra_head=article_schema(lang, g, og))
 
 
 def plan_badge(lang, t):
@@ -930,6 +998,7 @@ def main():
         for lang in LANGS:
             assert len(p[lang]) == 3, p["key"]
 
+    word_minutes()
     for d in ("en", "zh", "lp"):
         shutil.rmtree(os.path.join(PUBLIC, d), ignore_errors=True)
     pages = []
