@@ -1,3 +1,4 @@
 User-agent: *
+Disallow: /queue/
 Allow: /
 Sitemap: https://pixplaysg.com/sitemap.xml

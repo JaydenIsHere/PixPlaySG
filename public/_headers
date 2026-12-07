@@ -3,3 +3,7 @@
   X-XSS-Protection: 1; mode=block
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+/queue/*
+  X-Robots-Tag: noindex
+  Content-Type: text/tab-separated-values; charset=utf-8
+  Cache-Control: no-cache
