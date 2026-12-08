@@ -8,6 +8,7 @@ Content lives in content.py (UI text, paths, tools) and guides.py (the guides).
 import html
 import json
 import re
+import datetime
 import os
 import shutil
 import sys
@@ -89,6 +90,18 @@ def tool_rel(t):
 def promo_html(lang, t):
     """Promo-code box for a tool (tools_data "promo"): code with a copy button + the offer terms."""
     pr = t.get("promo") or next((x.get("promo") for x in GUIDE_TOOLS if x["key"] == t["key"]), None)
+    offers = t.get("offers") or next((x.get("offers") for x in GUIDE_TOOLS if x["key"] == t["key"]), None)
+    if offers:  # partner offer links (e.g. ManyChat): a box of buttons instead of a code; expired ones disappear
+        today = datetime.date.today().isoformat()
+        live = [o for o in offers if not o.get("until") or o["until"] >= today]
+        if live:
+            lab = "Exclusive offers" if lang == "en" else "專屬優惠"
+            note = ("Offers are applied on ManyChat's sign-up page; ManyChat sets the terms and can change them."
+                    if lang == "en" else "優惠會在 ManyChat 的註冊頁面套用；條款由 ManyChat 決定，可能會調整。")
+            btns = "".join(f'<a class="offer" href="{o["url"]}" target="_blank" rel="sponsored noopener" data-out="{o["id"]}">'
+                           f'<b>{esc(o[lang][0])} ↗</b><small>{esc(o[lang][1])}</small></a>' for o in live)
+            return (f'<div class="promo"><span class="promo-k">🎁 {lab} · {esc(t["name"])}</span>'
+                    f'<div class="offers">{btns}</div><small>{note}</small></div>')
     if not pr:
         return ""
     lab = "Promo code" if lang == "en" else "優惠碼"

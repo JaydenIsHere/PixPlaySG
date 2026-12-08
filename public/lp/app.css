@@ -795,3 +795,8 @@ a.brand:hover { text-decoration-color: var(--red); }
 .author p{margin:6px 0 6px;font-size:.92rem;line-height:1.55;color:#444}
 .author a{font-size:.9rem;font-weight:700}
 .meta time{white-space:nowrap}
+.offers { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.offer { display: block; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.offer:hover { border-color: var(--red); }
+.offer b { display: block; color: var(--red); font-size: 16px; }
+.offer small { display: block; margin-top: 4px; color: var(--ink-2); font-size: 13.5px; line-height: 1.45; }

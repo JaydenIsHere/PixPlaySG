@@ -101,6 +101,14 @@ GUIDE_TOOLS = [
          "start": ["開一個 n8n Cloud 試用（最簡單），或安裝社群版。", "從 n8n 的模板庫匯入一個模板。", "連結帳號、每一步測試過，再啟用。"],
      }},
     {"key": "manychat", "name": "ManyChat", "url": "https://manychat.com", "ref": "https://manychat.partnerlinks.io/qvgwpp8zzz7c",  # owner's partner link (8 Dec 2026), verbatim
+    "offers": [  # owner's ManyChat offer links (8 Dec 2026), verbatim; shown on pages only, never in posts. "until": "YYYY-MM-DD" hides one after that day
+        {"id": "mc-free-month", "url": "https://manychat.partnerlinks.io/cqi4ur3dg2ia-ogcg6e", "until": None,
+         "en": ("Your first month free", "Sign up through this link and your first month is on ManyChat."),
+         "zh": ("第一個月免費", "從這個連結註冊，第一個月由 ManyChat 招待。")},
+        {"id": "mc-half-off", "url": "https://manychat.partnerlinks.io/r7epq2hqwun4-wki14", "until": None,
+         "en": ("50% off your first 2 months", "Prefer to start on a bigger plan? Half price for the first two months."),
+         "zh": ("前 2 個月 5 折", "想直接用比較大的方案？前兩個月半價。")},
+    ],
      "group": "automation", "use": True,
      "who": ["creator", "smallbiz", "educator", "marketer"],
      "en": {

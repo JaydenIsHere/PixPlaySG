@@ -412,6 +412,7 @@ en={
             "<b>Not so good:</b> it doesn't work on Threads; the useful features are mostly on the paid plan; you need to write the replies well or they feel robotic.",
             "<b>Pick it if:</b> you're active on Instagram and answer the same DMs again and again.",
         ]),
+        ("promo", "manychat"),
         ("h2", "Make: connect everything"),
         ("ul", [
             "<b>Good:</b> very flexible. A new form entry can go to a sheet, an email and a message, all by itself. Works with thousands of apps.",
@@ -456,6 +457,7 @@ zh={
             "<b>缺點：</b>Threads 不支援；好用的功能大多在付費版；回覆要寫得好，不然會很像機器人。",
             "<b>選它，如果：</b>你主要經營 Instagram，一直在回一樣的私訊。",
         ]),
+        ("promo", "manychat"),
         ("h2", "Make：什麼都能串"),
         ("ul", [
             "<b>優點：</b>非常彈性。有人填表單，就自動存進試算表、寄 email、傳訊息。可以串幾千個 App。",
