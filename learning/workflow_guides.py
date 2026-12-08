@@ -182,7 +182,8 @@ en={
         ("warn", "Testimonials must be real, with the client's permission. A fake review can break trust, and in many places it breaks advertising law too."),
         ("p", "Want more ideas? Our free <i>30 Content Ideas for Any Business</i> PDF gives you a ready-made list, each with a hook. Or use the 8-square method in our <a href=\"https://payhip.com/b/DuAiF\" target=\"_blank\" rel=\"noopener\">Strategic Script System</a> to generate your first 64 targeted topics."),
         ("toolbox", [("Strategic Script System", "https://payhip.com/b/DuAiF", "Our own system. Its 8-square method generates your first 64 targeted topics from your positioning, so you're never stuck for ideas.", "我們自己的系統。用「8 宮格方法」從你的品牌定位，產生前 64 個精準的題目，再也不怕沒點子。", True),
-                     ("30 Content Ideas (free PDF)", "https://payhip.com/b/q1O0r", "A free list of 30 ideas, each with a hook.", "免費 PDF：30 個點子，每個都附開頭。", True)]),
+                     ("30 Content Ideas (free PDF)", "https://payhip.com/b/q1O0r", "A free list of 30 ideas, each with a hook.", "免費 PDF：30 個點子，每個都附開頭。", True),
+                     ("7 Psychology Triggers (free PDF)", "https://payhip.com/b/GRdAx", "7 buyer-psychology triggers, each with 2 hooks and a full short-video script. Works for any business.", "免費 PDF：7 個消費心理技巧，每個都附 2 句開場鉤子和完整短影音腳本，任何行業都能用。", True)]),
     ],
 },
 zh={
@@ -207,7 +208,8 @@ zh={
         ("warn", "客戶見證一定要是真的，而且要經過客人同意。假評價會毀掉信任，在很多地方也違反廣告法規。"),
         ("p", "想要更多點子？我們的免費 PDF <i>30 Content Ideas for Any Business</i>（英文版）有一份現成清單，每個都附開頭。或用我們 <a href=\"https://payhip.com/b/DuAiF\" target=\"_blank\" rel=\"noopener\">Strategic Script System</a> 的「8 宮格方法」，產生你前 64 個精準題目。"),
         ("toolbox", [("Strategic Script System", "https://payhip.com/b/DuAiF", "Our own system. Its 8-square method generates your first 64 targeted topics from your positioning, so you're never stuck for ideas.", "我們自己的系統。用「8 宮格方法」從你的品牌定位，產生前 64 個精準的題目，再也不怕沒點子。", True),
-                     ("30 Content Ideas (free PDF)", "https://payhip.com/b/q1O0r", "A free list of 30 ideas, each with a hook.", "免費 PDF：30 個點子，每個都附開頭。", True)]),
+                     ("30 Content Ideas (free PDF)", "https://payhip.com/b/q1O0r", "A free list of 30 ideas, each with a hook.", "免費 PDF：30 個點子，每個都附開頭。", True),
+                     ("7 Psychology Triggers (free PDF)", "https://payhip.com/b/GRdAx", "7 buyer-psychology triggers, each with 2 hooks and a full short-video script. Works for any business.", "免費 PDF：7 個消費心理技巧，每個都附 2 句開場鉤子和完整短影音腳本，任何行業都能用。", True)]),
     ],
 })
 

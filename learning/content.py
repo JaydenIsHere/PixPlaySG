@@ -9,7 +9,7 @@ Rules for anything written here:
 LANGS = ["en", "zh"]
 SITE = "https://pixplaysg.com"
 SHOP = "https://payhip.com/PixPlaySG"
-FREE_PDF = "https://payhip.com/b/q1O0r"
+FREE_PDF = "https://payhip.com/b/GRdAx"
 
 # Library article types (order = filter chip order). Mission lessons are type "guide".
 TYPES = {
@@ -92,8 +92,8 @@ UI = {
         "about_short": "We make content for a living. Here we share what works for us: the systems, the honest side of affiliate marketing, and which tools are worth it (usually the free plan first).",
         "about_more": "About us",
         "free_h": "Free download",
-        "free_title": "30 Content Ideas for Any Business",
-        "free_body": "A free PDF with 30 post ideas and the hook to start each one. Enter your email on Payhip and it's yours.",
+        "free_title": "7 Psychology Triggers That Stop the Scroll",
+        "free_body": "A free PDF for any business: 7 proven buyer-psychology triggers, each with 2 ready-to-post hooks and a full short-video script. Enter your email on Payhip and it's yours.",
         "free_cta": "Get the free PDF",
         "work_h": "Work with PixPlaySG",
         "work_items": [
@@ -187,8 +187,8 @@ UI = {
         "about_short": "做內容是我們的本業。這裡分享對我們有用的東西：內容系統、聯盟行銷的真實面，以及哪些工具值得用（通常先從免費版開始）。",
         "about_more": "關於我們",
         "free_h": "免費下載",
-        "free_title": "30 Content Ideas for Any Business",
-        "free_body": "免費 PDF（英文版）：30 個貼文點子，每個都附開頭第一句怎麼寫。在 Payhip 留下 email 就能下載。",
+        "free_title": "7 個讓人停止滑動的消費心理技巧",
+        "free_body": "免費 PDF（英文版），任何行業都能用：7 個經過驗證的消費心理技巧，每個都附 2 句可以直接發的開場鉤子 + 一支完整短影音腳本。在 Payhip 留下 email 就能下載。",
         "free_cta": "免費下載 PDF",
         "work_h": "跟 PixPlaySG 合作",
         "work_items": [
