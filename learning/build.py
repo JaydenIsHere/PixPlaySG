@@ -390,6 +390,8 @@ def render_blocks(lang, slug, blocks):
             out.append(steps_html(lang))
         elif kind == "mission":
             pass
+        elif kind == "faq":  # [(question, answer html)], shown as plain Q&A and sent to Google as FAQPage data
+            out.append(f'<h2>{"FAQ" if lang == "en" else "常見問答"}</h2><div class="faq">' + "".join(f'<h3 class="sub">{esc(q)}</h3><p>{L(a)}</p>' for q, a in b[1]) + "</div>")
         else:
             raise ValueError(kind)
     return "\n".join(out)
@@ -540,7 +542,14 @@ def article_schema(lang, g, og):
             "publisher": {"@type": "Organization", "name": "PixPlaySG", "logo": {"@type": "ImageObject", "url": f"{SITE}/lp/logo.png"}}}
     if og:
         data["image"] = og
-    return (f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
+    faq = [qa for b in G["blocks"] if b[0] == "faq" for qa in b[1]]
+    faq_ld = ""
+    if faq:
+        fd = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": UI[lang]["html_lang"],
+              "mainEntity": [{"@type": "Question", "name": q,
+                              "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in faq]}
+        faq_ld = f'<script type="application/ld+json">{json.dumps(fd, ensure_ascii=False)}</script>\n'
+    return (f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n{faq_ld}'
             f'<meta property="article:published_time" content="{g["date"]}">\n')
 
 
