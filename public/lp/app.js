@@ -20,11 +20,41 @@
   // ---- tracking (no-op until a stats URL is configured)
   var sid = get("sid", null);
   if (!sid) { sid = Math.random().toString(36).slice(2, 10); set("sid", sid); }
-  function track(event, label) {
+  // first-touch source: the Threads post tag (?from=) is kept for the whole visit, so later clicks are credited to it
+  var from = new URLSearchParams(location.search).get("from");
+  try { if (from) sessionStorage.setItem("pl_from", from); else from = sessionStorage.getItem("pl_from") || ""; } catch (e) { from = from || ""; }
+  function track(event, label, extra) {
     if (!PL.track) return;
-    var data = JSON.stringify({ event: event, label: label || "", page: "@pl/" + location.pathname, lang: PL.lang,
-      ref: new URLSearchParams(location.search).get("from") || "", session: sid, ts: Date.now() });
+    var d = { event: event, label: label || "", page: "@pl/" + location.pathname, lang: PL.lang,
+      ref: from, session: sid, ts: Date.now(), title: (document.title || "").split(" · ")[0].slice(0, 90) };
+    if (extra) for (var k in extra) d[k] = extra[k];
+    var data = JSON.stringify(d);
     try { navigator.sendBeacon ? navigator.sendBeacon(PL.track, data) : fetch(PL.track, { method: "POST", body: data, mode: "no-cors", keepalive: true }); } catch (e) {}
+  }
+  // who a link goes to, in plain words (for the stats sheet)
+  var PARTNERS = [["fiverr.com", "Fiverr"], ["manychat", "ManyChat"], ["payhip.com", "Payhip"], ["metricool", "Metricool"],
+    ["epidemicsound", "Epidemic Sound"], ["systeme.io", "Systeme.io"], ["canva.com", "Canva"], ["capcut", "CapCut"],
+    ["make.com", "Make"], ["hostinger", "Hostinger"], ["heygen", "HeyGen"], ["elevenlabs", "ElevenLabs"], ["opus.pro", "OpusClip"],
+    ["buffer.com", "Buffer"], ["kit.com", "Kit"], ["n8n", "n8n"], ["captions.ai", "Captions"], ["adobe.com", "Adobe Express"],
+    ["youtube", "YouTube"], ["threads.", "Threads"], ["instagram", "Instagram"]];
+  function partnerOf(a) {
+    var h = a.hostname || "", path = a.pathname || "";
+    if (h === location.hostname) return path.indexOf("/services") === 0 ? "PixPlay services" : "Internal";
+    for (var i = 0; i < PARTNERS.length; i++) if (h.indexOf(PARTNERS[i][0]) >= 0) return PARTNERS[i][1];
+    return h.replace(/^www\./, "");
+  }
+  function placeOf(a) {
+    var o = a.getAttribute("data-out") || "";
+    if (a.classList.contains("offer")) return "Offer box";
+    if (o.indexOf("cta-") === 0) return "Big button";
+    if (o.indexOf("brand-") === 0) return "Text link";
+    if (o.indexOf("tb-") === 0) return "Toolbox";
+    if (o === "free-pdf") return "Free download";
+    if (o === "services") return "Services button";
+    if (a.closest(".tool")) return "Tool card";
+    if (a.closest("nav, header")) return "Menu";
+    if (a.closest("footer")) return "Footer";
+    return o ? "Button" : "Link";
   }
   track("view");
 
@@ -159,7 +189,23 @@
   });
 
   // ---- outbound tool clicks + language choice
-  $$("[data-out]").forEach(function (a) { a.addEventListener("click", function () { track("click", a.getAttribute("data-out")); }); });
+  // every outbound link and every marked button: which partner, which button (its own text), where on the page
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href]");
+    if (!a) return;
+    var external = a.hostname && a.hostname !== location.hostname;
+    if (!external && !a.hasAttribute("data-out")) return;
+    var lab = a.querySelector("b") || a;  // offer cards and tool rows: the bold title, not the small print
+    var text = (lab.innerText || a.getAttribute("aria-label") || "").replace(/\s+/g, " ").replace(/[↗→]/g, "").trim().slice(0, 80);
+    track("click", a.getAttribute("data-out") || "", { partner: partnerOf(a), button: text, place: placeOf(a) });
+  }, true);
+  // how far people read: one "read" event when a reader passes 75% of a guide
+  var art = $("article"), readSent = false;
+  if (art) window.addEventListener("scroll", function () {
+    if (readSent) return;
+    var r = art.getBoundingClientRect();
+    if (r.height > 0 && (window.innerHeight - r.top) / r.height >= 0.75) { readSent = true; track("read", "75%"); }
+  }, { passive: true });
   $$("[data-lang-switch]").forEach(function (a) { a.addEventListener("click", function () { set("lang", a.getAttribute("data-lang-switch")); }); });
 
   // ---- slideshow: swipe, dots, auto-advance (paused on touch/hover, off for reduced motion)
