@@ -100,7 +100,8 @@ GUIDE_TOOLS = [
                   "AI 產出的東西，公開之前一定要自己看過。"],
          "start": ["開一個 n8n Cloud 試用（最簡單），或安裝社群版。", "從 n8n 的模板庫匯入一個模板。", "連結帳號、每一步測試過，再啟用。"],
      }},
-    {"key": "manychat", "name": "ManyChat", "url": "https://manychat.com", "ref": None, "group": "automation", "use": True,
+    {"key": "manychat", "name": "ManyChat", "url": "https://manychat.com", "ref": "https://manychat.partnerlinks.io/qvgwpp8zzz7c",  # owner's partner link (8 Dec 2026), verbatim
+     "group": "automation", "use": True,
      "who": ["creator", "smallbiz", "educator", "marketer"],
      "en": {
          "tagline": "Automatic replies to comments and DMs on Instagram, Facebook, WhatsApp and TikTok.",

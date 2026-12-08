@@ -655,6 +655,7 @@ import workflow_guides  # noqa: E402,F401  (registers the 7-step workflow hub + 
 import es_guide  # noqa: E402,F401  (Epidemic Sound how-to)
 import fiverr_guide  # noqa: E402,F401  (how to find a logo designer on Fiverr)
 import fiverr_hire  # noqa: E402,F401  (8 Dec 2026: Fiverr price guide + hire a video editor)
+import manychat_guide  # noqa: E402,F401  (8 Dec 2026: ManyChat comment-to-DM, owner's partner link)
 import metricool_guides  # noqa: E402,F401  (5 Metricool how-to guides)
 import systeme_guides  # noqa: E402,F401  (batch 1 of articles inspired by the Systeme.io blog)
 import systeme_guides2  # noqa: E402,F401  (batch 2a: email + funnels)
