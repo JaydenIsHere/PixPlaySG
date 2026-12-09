@@ -2,6 +2,8 @@ PIXPLAY WELCOME SERIES · 6 emails · written 9 Dec 2026
 For everyone who downloads "7 Psychology Triggers That Stop the Scroll".
 Each email: English first, Chinese below. Paste one email per step in the Systeme.io campaign.
 Sender: PixPlay <hello@pixplaysg.com>. Systeme.io adds the unsubscribe link itself.
+No affiliate footer: emails link only to our own Payhip products and pixplaysg.com pages, and the site carries the disclosure.
+Keep it that way: never put a partner's affiliate link straight into an email; link our guide page instead.
 
 Send times (delay after sign-up):
   Email 1 · immediately
@@ -336,10 +338,3 @@ https://pixplaysg.com/services?from=em-w6
 
 PixPlay
 
-
-==================================================================
-FOOTER · paste at the bottom of EVERY email
-==================================================================
-
-Some links are affiliate links. If you buy through them, PixPlay may earn a commission at no extra cost to you. We only recommend tools we use or have tested.
-部分連結為聯盟連結，透過連結購買，PixPlay 可能獲得佣金，你不需多付任何費用。我們只推薦自己用過或測試過的工具。
