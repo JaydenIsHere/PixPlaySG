@@ -11,7 +11,7 @@ Send times (delay after sign-up):
   Email 3 · day 4
   Email 4 · day 6   (sells the full 25, $27)
   Email 5 · day 9   (sells the Strategic Script System, $59)
-  Email 6 · day 12  (ManyChat + PixPlay services)
+  Email 6 · day 12  (ManyChat)
 
 Links used:
   Free PDF ............ https://payhip.com/b/GRdAx
@@ -261,7 +261,7 @@ That's why we built the Strategic Script System. It's the system we use to plan 
 You end up with months of topics that all point at the customer you want, not random posts that get likes from the wrong people.
 
 Who it's for: you already post, and you want a plan instead of deciding every morning.
-Who it's not for: you want someone else to do the posting. (That's the next email.)
+Who it's not for: you're not posting yet. Start with the free 7 triggers first.
 
 Strategic Script System, $59:
 https://payhip.com/b/DuAiF
@@ -283,7 +283,7 @@ PixPlay
 做完你會有好幾個月的題目，全部對準你想要的客人，而不是一堆被錯的人按讚的隨機貼文。
 
 適合你，如果：你已經在發文，想要一個計畫，而不是每天早上才想。
-不適合你，如果：你希望有人幫你做。（那是下一封信的內容。）
+不適合你，如果：你還沒開始發文。先從免費的 7 個技巧開始。
 
 Strategic Script System（英文版），59 美元：
 https://payhip.com/b/DuAiF
@@ -292,28 +292,24 @@ PixPlay
 
 
 ==================================================================
-EMAIL 6 · day 12 · ManyChat + PixPlay services
+EMAIL 6 · day 12 · ManyChat
 ==================================================================
 
 SUBJECT: Your hook worked. Now who answers the messages? | 開場有效了，誰來回訊息？
-PREVIEW: Auto-reply to comments in seconds, or let us do the content for you.
+PREVIEW: Reply to every comment in seconds, even when you're busy.
 
 Hi,
 
 When a hook works, people comment and message. And then the real problem starts: you're busy, replies take hours, and some of those people buy from someone who answered faster.
 
-Option 1: automate the first reply.
+The fix: automate the first reply.
 ManyChat can watch your Instagram or Facebook posts. When someone comments a word like "GUIDE", it sends them a DM in seconds with your link, price list or booking page. You still handle the real conversations; the robot just makes sure nobody waits.
 (It doesn't work on Threads yet, only Instagram, Facebook, WhatsApp and a few others.)
 
 Our step-by-step guide has the setup, DM templates, and the current ManyChat offers for new accounts:
 https://pixplaysg.com/en/guides/manychat-comment-to-dm/?from=em-w6
 
-Option 2: let us do the content.
-If you'd rather run your business than run your posting schedule, PixPlay plans, scripts and edits short videos for you:
-https://pixplaysg.com/services?from=em-w6
-
-Either way, you'll keep getting one useful tip from us every week. Hit reply any time.
+From here on, you'll get one useful tip from us each week. Hit reply any time.
 
 PixPlay
 
@@ -323,18 +319,14 @@ PixPlay
 
 開場有效的時候，大家會留言、私訊。真正的問題這時才開始：你很忙，回覆要等好幾個小時，有些人就跟回得比較快的那家買了。
 
-方法 1：讓第一句回覆自動化。
+解法：讓第一句回覆自動化。
 ManyChat 可以盯著你的 Instagram 或 Facebook 貼文。有人留言關鍵字（例如「指南」），幾秒內就私訊他你的連結、價目表或預約頁。真正的對話還是你來，機器人只是確保沒有人在等。
 （目前不支援 Threads，只支援 Instagram、Facebook、WhatsApp 等平台。）
 
 我們的教學有完整設定步驟、私訊範本，還有新帳號的 ManyChat 優惠：
 https://pixplaysg.com/zh/guides/manychat-comment-to-dm/?from=em-w6
 
-方法 2：交給我們做內容。
-如果你寧願把時間花在生意上，而不是排發文，PixPlay 可以幫你規劃、寫腳本、剪短影音：
-https://pixplaysg.com/services?from=em-w6
-
-不管選哪個，之後每週都會收到我們一個實用技巧。有問題隨時回信。
+接下來每週都會收到我們一個實用技巧。有問題隨時回信。
 
 PixPlay
 
@@ -344,13 +336,10 @@ PixPlay
 FOOTER · paste at the bottom of EVERY email (below "PixPlay")
 ==================================================================
 
-—
-📚 All free guides (templates, real prices, step-by-step): https://pixplaysg.com/en/library/?from=em-foot
-🔍 Not sure which tool fits your business? Find it in 30 seconds: https://pixplaysg.com/en/finder/?from=em-foot
-🎬 Rather have it done for you? PixPlay makes your short videos: https://pixplaysg.com/services?from=em-foot
-Reply to this email any time. A real person reads it.
+P.S. Everything we've written is free on the site, with templates and real prices: https://pixplaysg.com/en/library/?from=em-foot
+Not sure which tool to pick? This little quiz chooses one for you in 30 seconds: https://pixplaysg.com/en/finder/?from=em-foot
+Got a question? Just hit reply. I read every one.
 
-📚 所有免費教學（範本、真實價格、一步步做）：https://pixplaysg.com/zh/library/?from=em-foot
-🔍 不知道哪個工具適合你？30 秒找到：https://pixplaysg.com/zh/finder/?from=em-foot
-🎬 想直接交給專人？PixPlay 幫你做短影音：https://pixplaysg.com/services?from=em-foot
-有任何問題，直接回信就好，我們會親自看。
+P.S. 我們寫過的教學都放在網站上，全部免費，有範本也有真實價格：https://pixplaysg.com/zh/library/?from=em-foot
+不知道該選哪個工具？這個小測驗 30 秒幫你挑：https://pixplaysg.com/zh/finder/?from=em-foot
+有問題直接回信就好，每一封我都會看。
