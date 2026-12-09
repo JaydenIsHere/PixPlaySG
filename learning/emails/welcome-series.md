@@ -10,8 +10,9 @@ Delays (Systeme.io counts each delay from the PREVIOUS email; set it when you cl
   Email 2 · 2 days  (day 2)
   Email 3 · 2 days  (day 4)
   Email 4 · 2 days  (day 6)   sells the full 25, $27
-  Email 5 · 3 days  (day 9)   sells the Strategic Script System, $59
-  Email 6 · 3 days  (day 12)  ManyChat
+  Email 5 · 2 days  (day 8)   sells the Strategic Script System, $59
+  Email 6 · 2 days  (day 10)  ManyChat
+  (Live in Systeme.io since 9 Dec 2026 as 0/2/2/2/2/2; the DELAY tooltip confirms it counts from the previous email.)
 
 Links used:
   Free PDF ............ https://payhip.com/b/GRdAx
