@@ -1,6 +1,9 @@
 PIXPLAY NURTURE SERIES · emails 7–36 (30 emails) · written 9 Dec 2026
 Same Systeme.io campaign ("Welcome – 7 Triggers"), added after Email 6. Replaces the old weekly-tips-1-10 draft (never uploaded).
-Sender: PixPlay <hello@pixplaysg.com>. English only. Same P.S. footer under "PixPlay" in every email (bottom of this file).
+Sender: PixPlay <hello@pixplaysg.com>. English only. The P.S. footer is NOT pasted into the body: Systeme.io adds it
+automatically as the account email footer (Settings > Emails), so it appears once on every email.
+UPLOADED 9 Dec 2026 as 30 drafts (Inactive) in campaign 1252424, Classic editor, subject + preview set, links clickable.
+To go live: open each draft in order 7→36, Save and publish with the delay in the table below.
 
 RULES (owner, 9 Dec 2026)
 - Teach and help first. Most emails sell nothing.
@@ -801,7 +804,7 @@ PixPlay
 
 
 ==================================================================
-P.S. FOOTER · paste under "PixPlay" in every email (same as the welcome series)
+P.S. FOOTER · already set as the Systeme.io account email footer (do not paste into bodies)
 ==================================================================
 
 P.S. Everything we've written is free on the site, with templates and real prices: https://pixplaysg.com/en/library/?from=em-foot
