@@ -45,6 +45,7 @@
   }
   function placeOf(a) {
     var o = a.getAttribute("data-out") || "";
+    if (a.closest(".pop")) return "Popup";
     if (a.classList.contains("offer")) return "Offer box";
     if (o.indexOf("cta-") === 0) return "Big button";
     if (o.indexOf("brand-") === 0) return "Text link";
@@ -274,6 +275,30 @@
 
   // close the mobile menu after picking a link
   $$(".menu-p a").forEach(function (a) { a.addEventListener("click", function () { var m = a.closest("details"); if (m) m.open = false; }); });
+
+  // free-notes pop-up: when a reader is about to leave (desktop) or reaches the end of the page; once every 3 days
+  (function () {
+    var pop = document.querySelector("[data-pop]");
+    if (!pop) return;
+    var until = pop.getAttribute("data-until");
+    if (until && new Date().toISOString().slice(0, 10) > until) return;
+    var KEY = "pl_pop", GAP = 3 * 864e5, t0 = Date.now(), shown = false;
+    try { if (Date.now() - (+localStorage.getItem(KEY) || 0) < GAP) return; } catch (e) {}
+    function open() {
+      if (shown || Date.now() - t0 < 8000) return;
+      shown = true; pop.hidden = false; document.body.classList.add("pop-on");
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    }
+    function close() { pop.hidden = true; document.body.classList.remove("pop-on"); }
+    pop.querySelectorAll("[data-pop-close]").forEach(function (b) { b.addEventListener("click", close); });
+    pop.querySelectorAll(".pop-card").forEach(function (a) { a.addEventListener("click", function () { setTimeout(close, 300); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) open(); });
+    window.addEventListener("scroll", function () {
+      var h = document.documentElement;
+      if (h.scrollHeight > h.clientHeight * 1.5 && window.scrollY + h.clientHeight >= h.scrollHeight * 0.92) open();
+    }, { passive: true });
+  })();
 
   paintProgress(); paintSaves();
 })();

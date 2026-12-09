@@ -14,7 +14,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import LANGS, SITE, UI, PATHS, TOOLS, TOOL_CATS, TESTING, DISCLOSURE, TYPES, ABOUT, FREE_PDF  # noqa: E402
+from content import LANGS, SITE, UI, PATHS, TOOLS, TOOL_CATS, TESTING, DISCLOSURE, TYPES, ABOUT, FREE_PDF, FREE_NOTES, POPUP_UNTIL  # noqa: E402
 from guides import GUIDES  # noqa: E402
 from workflow_guides import WF_HUB, WF_STEPS, ELEMENTS  # noqa: E402
 import media  # noqa: E402
@@ -420,6 +420,28 @@ def guide_index(lang):
 TABS = (("home", ""), ("workflow", "library/?type=workflow"), ("affiliate", "library/?type=affiliate"), ("tools", "tools/"), ("about", "about/"), ("saved", "saved/"))
 
 
+def popup(lang):
+    """Leave-page / end-of-page pop-up offering the free notes (shown by app.js at most once every 3 days)."""
+    notes = [n for n in FREE_NOTES if n["url"]]
+    if not notes or POPUP_UNTIL < datetime.date.today().isoformat():
+        return ""
+    zh = lang == "zh"
+    d = datetime.date.fromisoformat(POPUP_UNTIL)
+    until = f"{d.month} 月 {d.day} 日前免費" if zh else f"Free until {d.day} {d.strftime('%b')}"
+    cards = "".join(
+        f'<a class="pop-card" href="{n["url"]}" target="_blank" rel="noopener" data-out="pop-{n["id"]}">'
+        f'<span class="pop-i">{n["icon"]}</span><span><small>{esc(n[lang][0])}</small><b>{esc(n[lang][1])}</b>'
+        f'<span>{esc(n[lang][2])}</span></span><span class="btn">{"免費下載" if zh else "Get it free"} ↗</span></a>' for n in notes)
+    head = "等等，先帶走一份免費資料" if zh else "Before you go: grab a free playbook"
+    sub = ("對內容策略或聯盟行銷有興趣？選一份，留下 email 就能下載。" if zh else
+           "Into content strategy or affiliate marketing? Pick one. Enter your email on Payhip and it's yours.")
+    return (f'<div class="pop" data-pop data-until="{POPUP_UNTIL}" hidden><div class="pop-bg" data-pop-close></div>'
+            f'<div class="pop-box" role="dialog" aria-modal="true" aria-label="{esc(head)}">'
+            f'<button class="pop-x" type="button" data-pop-close aria-label="{"關閉" if zh else "Close"}">×</button>'
+            f'<span class="kicker">🎁 {until}</span><h2>{esc(head)}</h2><p>{esc(sub)}</p>{cards}'
+            f'<button class="pop-no" type="button" data-pop-close>{"不用了，謝謝" if zh else "No thanks"}</button></div></div>')
+
+
 def page(lang, rel, title, desc, body, tab, extra_head="", og=None, og_type="website"):
     reset_seen()  # body is already built: the next page starts linking brands afresh
     u = UI[lang]
@@ -473,6 +495,7 @@ def page(lang, rel, title, desc, body, tab, extra_head="", og=None, og_type="web
 </footer>
 </main>
 <div class="toast" role="status" aria-live="polite"></div>
+{popup(lang)}
 <script>window.PL={{lang:"{lang}",track:"{TRACK_URL}",t:{tjson}}};</script>
 <script src="/lp/app.js?v={VERSION}" defer></script>
 </body>
