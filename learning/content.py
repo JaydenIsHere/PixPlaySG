@@ -18,7 +18,7 @@ FREE_NOTES = [
     {"id": "free7", "url": "https://payhip.com/b/GRdAx", "icon": "🧠",
      "en": ("Content strategy", "7 Psychology Triggers That Stop the Scroll", "7 triggers, 14 hooks and 7 ready-to-film scripts. Any industry."),
      "zh": ("內容策略", "7 Psychology Triggers That Stop the Scroll", "7 個消費心理技巧、14 句開場鉤子、7 支完整腳本，任何行業都能用（英文版）。")},
-    {"id": "aff-roadmap", "url": None, "icon": "🧭",
+    {"id": "aff-roadmap", "url": "https://payhip.com/b/TyDY4", "icon": "🧭",
      "en": ("Affiliate marketing", "The Affiliate Content Roadmap", "7 steps, post templates, the landing-page formula and a 30-day plan."),
      "zh": ("聯盟行銷", "The Affiliate Content Roadmap", "7 個步驟、貼文範本、高轉換頁面公式和 30 天計畫（英文版）。")},
 ]
