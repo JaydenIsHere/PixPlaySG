@@ -20,6 +20,7 @@ from workflow_guides import WF_HUB, WF_STEPS, ELEMENTS  # noqa: E402
 import media  # noqa: E402
 from tools_data import GUIDE_TOOLS, TOOL_GROUPS, PERSONAS, DEEP
 from brand_links import autolink, brand_href, reset_seen  # noqa: E402
+from landing import LP  # noqa: E402
 
 media.apply(GUIDES)
 
@@ -991,6 +992,52 @@ def about_page(lang):
     return page(lang, "about/", u["about"], u["about_short"], body, "")
 
 
+def landing_page(lang, key):
+    """/go/<key>/: one tool, one pain, one button (landing.py). The end of the journey for posts and emails."""
+    d, u = LP[key], UI[lang]
+    c = d[lang]
+    zh = lang == "zh"
+    mark = (f'<img class="lp-logo" src="/lp/logo-{key}.png" width="56" height="56" alt="{esc(d["name"])} logo">' if d["logo"]
+            else f'<span class="lp-logo lp-mark">{esc(d["mark"])}</span>')
+
+    def btn(where):
+        return (f'<a class="btn lp-btn" href="{d["ref"]}" target="_blank" rel="sponsored noopener" data-out="cta-lp-{key}-{where}">'
+                f'{esc(c["btn"])} ↗</a>')
+    h1 = "<br>".join(esc(x) for x in c["h1"].split("\n"))
+    li = lambda xs, cls: f'<ul class="{cls}">' + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
+    steps = "".join(f'<li><b>{esc(a)}</b><span>{esc(b)}</span></li>' for a, b in c["steps"])
+    head = c.get("plans_head") or ("", "免費" if zh else "Free", "付費" if zh else "Paid")
+    three = any(r[2] for r in c["plans"])
+    cols = 3 if three else 2
+    th = "".join(f"<th>{esc(x)}</th>" for x in head[:cols])
+    rows = "".join("<tr>" + "".join(f"<td>{esc(x)}</td>" for x in r[:cols]) + "</tr>" for r in c["plans"])
+    promo = promo_html(lang, {"key": d["promo_key"], "name": d["name"]}) if d.get("promo_key") else ""
+    faq = "".join(f'<h3 class="sub">{esc(q)}</h3><p>{esc(a)}</p>' for q, a in c["faq"])
+    g = GUIDES.get(d["guide"])
+    guide = (f'<a class="next" href="{url(lang, "guides/" + d["guide"] + "/")}"><span class="next-k">{"想看完整步驟？" if zh else "Want every step?"}</span>'
+             f'<b>{esc(g[lang]["title"])}</b><span class="next-m">{g["minutes"]} {u["min"]}</span>{ICONS["arrow"]}</a>') if g else ""
+    L = (lambda en, z: z if zh else en)
+    body = f'''
+<section class="lp-hero">
+  {mark}
+  <h1>{h1}</h1>
+  <p class="lede">{esc(c["sub"])}</p>
+  <div class="lp-cta">{btn("top")}<small>{esc(c["under"])}</small></div>
+</section>
+<section class="lp-sec"><h2>{L("Sound familiar?", "是不是很熟悉？")}</h2>{li(c["pains"], "lp-pains")}</section>
+<section class="lp-sec"><h2>{L("Now picture this", "想像一下")}</h2>{li(c["result"], "lp-result")}</section>
+<section class="lp-sec"><h2>{L("How it works", "怎麼開始")}</h2><ol class="lp-steps">{steps}</ol></section>
+<section class="lp-sec"><h2>{L("Free vs paid, honestly", "免費 vs 付費，老實說")}</h2>
+  <div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>
+  <p class="muted">{esc(c["plans_note"])}</p>{promo}</section>
+<section class="lp-sec"><h2>{L("Who it's not for", "不適合誰")}</h2>{li(c["notfor"], "lp-not")}</section>
+<section class="lp-sec"><h2>{L("Questions", "常見問題")}</h2><div class="faq">{faq}</div></section>
+<section class="lp-final"><h2>{esc(c["final"])}</h2>{btn("end")}</section>
+{guide}
+<p class="disc">{esc(u["disclosure_short"])} <a href="{url(lang, "disclosure/")}">{u["disclosure_link"]}</a></p>'''
+    return page(lang, f"go/{key}/", c["title"], c["sub"], body, "")
+
+
 # ------------------------------------------------------------------------------------------------ write
 def write(rel_file, text):
     path = os.path.join(PUBLIC, rel_file)
@@ -1030,6 +1077,7 @@ def main():
         out += [(f"guides/{s}/", guide_page(lang, g)) for s, g in GUIDES.items()]
         out += [(f"tools/{t['key']}/", tool_guide_page(lang, t)) for t in GUIDE_TOOLS]
         out += [("finder/", finder_page(lang))]
+        out += [(f"go/{k}/", landing_page(lang, k)) for k in LP]
         for rel, text in out:
             write(f"{lang}/{rel}index.html", text)
             pages.append(url(lang, rel))

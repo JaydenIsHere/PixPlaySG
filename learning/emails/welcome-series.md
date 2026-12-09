@@ -180,14 +180,14 @@ PREVIEW: Reply to every comment in seconds, even when you're busy.
 
 Hi,
 
-When a hook works, people comment and message. And then the real problem starts: you're busy, replies take hours, and some of those people buy from someone who answered faster.
+When a hook works, people comment and ask for the link. And then the real problem starts: you're busy, replies take hours, and by the time you answer, the moment has passed.
 
 The fix: automate the first reply.
-ManyChat can watch your Instagram or Facebook posts. When someone comments a word like "GUIDE", it sends them a DM in seconds with your link, price list or booking page. You still handle the real conversations; the robot just makes sure nobody waits.
+ManyChat can watch your Instagram or Facebook posts. When someone comments a word like "GUIDE", it sends them a DM in seconds with your free guide, link or template. You still handle the real conversations; the robot just makes sure nobody waits.
 (It doesn't work on Threads yet, only Instagram, Facebook, WhatsApp and a few others.)
 
-Our step-by-step guide has the setup, DM templates, and the current ManyChat offers for new accounts:
-https://pixplaysg.com/en/guides/manychat-comment-to-dm/?from=em-w6
+How it works, free vs paid, and the current ManyChat offers for new accounts:
+https://pixplaysg.com/en/go/manychat/?from=em-w6
 
 From here on, you'll get one useful tip from us each week. Hit reply any time.
 
