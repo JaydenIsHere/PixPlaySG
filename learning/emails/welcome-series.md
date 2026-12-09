@@ -1,17 +1,17 @@
 PIXPLAY WELCOME SERIES · 6 emails · written 9 Dec 2026
 For everyone who downloads "7 Psychology Triggers That Stop the Scroll".
-Each email: English first, Chinese below. Paste one email per step in the Systeme.io campaign.
+English only (9 Dec 2026: Systeme.io free plan = one list; the posts and emails are English-first). Paste one email per step in the Systeme.io campaign.
 Sender: PixPlay <hello@pixplaysg.com>. Systeme.io adds the unsubscribe link itself.
 No affiliate footer: emails link only to our own Payhip products and pixplaysg.com pages, and the site carries the disclosure.
 Keep it that way: never put a partner's affiliate link straight into an email; link our guide page instead.
 
-Send times (delay after sign-up):
-  Email 1 · immediately
-  Email 2 · day 2
-  Email 3 · day 4
-  Email 4 · day 6   (sells the full 25, $27)
-  Email 5 · day 9   (sells the Strategic Script System, $59)
-  Email 6 · day 12  (ManyChat)
+Delays (Systeme.io counts each delay from the PREVIOUS email; set it when you click Save and publish):
+  Email 1 · 0 days  (arrives on sign-up)
+  Email 2 · 2 days  (day 2)
+  Email 3 · 2 days  (day 4)
+  Email 4 · 2 days  (day 6)   sells the full 25, $27
+  Email 5 · 3 days  (day 9)   sells the Strategic Script System, $59
+  Email 6 · 3 days  (day 12)  ManyChat
 
 Links used:
   Free PDF ............ https://payhip.com/b/GRdAx
@@ -24,7 +24,7 @@ Links used:
 EMAIL 1 · send immediately
 ==================================================================
 
-SUBJECT: Your 7 triggers are here (start with #1 today) | 你的 7 個心理技巧到了
+SUBJECT: Your 7 triggers are here (start with #1 today)
 PREVIEW: One trigger, three hooks, ten minutes.
 
 Hi,
@@ -51,37 +51,12 @@ Hit reply and tell me what you sell. It helps me send tips that fit your busines
 PixPlay
 https://pixplaysg.com/?from=em-w1
 
-------------------------------------------------------------------
-
-你好，
-
-謝謝你下載《7 個讓人停止滑動的消費心理技巧》（英文版 PDF）。
-如果剛才沒下載到，連結在這裡：https://payhip.com/b/GRdAx
-
-這週不用 7 個全部用上，先用第 1 個就好：損失規避（Loss Aversion）。
-
-人怕失去的感覺，比得到同樣東西的開心更強。所以不要說「教你怎麼多賺客人」，而是直接說他現在正在失去什麼。
-
-套這句：
-「大部分〔你的客人〕都因為〔一個常見錯誤〕，白白損失了〔錢／時間／客人〕。這樣做就能避免。」
-
-例子：
-- 美髮店：「大部分新客人做完第一次就不會再來。第一次之後傳一則訊息，就不一樣了。」
-- 家教：「很多爸媽花錢補了孩子根本不需要的課。教你怎麼判斷。」
-- 咖啡店：「很多咖啡店的熟客第一個月就流失了。問題不在咖啡。」
-
-10 分鐘小任務：幫你的生意寫 3 個版本，這週發最好的那一個。
-
-直接回信告訴我你在做什麼生意，我之後寄的技巧會更貼近你。
-
-PixPlay
-
 
 ==================================================================
 EMAIL 2 · day 2
 ==================================================================
 
-SUBJECT: The price post that makes people say yes | 讓人願意付錢的價格貼文
+SUBJECT: The price post that makes people say yes
 PREVIEW: Anchoring + Zero-Risk Bias, with a fill-in template.
 
 Hi,
@@ -108,38 +83,12 @@ https://pixplaysg.com/en/guides/fiverr-price-guide/?from=em-w2
 
 PixPlay
 
-------------------------------------------------------------------
-
-你好，
-
-PDF 裡有兩個技巧，講到「錢」的時候一起用效果最好。
-
-1. 錨定效應（Anchoring）：人看到的第一個數字，會變成他心裡的比較標準。
-2. 零風險偏誤（Zero-Risk Bias）：人願意多付一點，換來「完全沒風險」，而不只是「風險少一點」。
-
-把兩個放進同一篇貼文：
-
-「〔比較貴的做法〕大概要〔A 元〕。
-自己來，每週要花〔B 小時〕。
-〔你的方案〕只要〔C 元〕，如果沒有〔效果〕，〔你的保證〕。」
-
-前兩句是錨點，最後一句幫他把「不敢下手」的顧慮拿掉。
-
-兩個原則：
-- 數字要是真的。假的「原價 500」被查到，信任馬上沒了。
-- 只承諾你做得到的保證：第一次免費、不滿意重做、7 天內退費。
-
-想看真實價格怎麼當錨點？我們的 Fiverr 價格指南，一開始就列出接案者實際收多少，讓讀者知道合理價格長怎樣：
-https://pixplaysg.com/zh/guides/fiverr-price-guide/?from=em-w2
-
-PixPlay
-
 
 ==================================================================
 EMAIL 3 · day 4
 ==================================================================
 
-SUBJECT: Why your hooks get ignored | 為什麼你的開場沒人理
+SUBJECT: Why your hooks get ignored
 PREVIEW: They're about you. Here's how to make them about the customer.
 
 Hi,
@@ -164,36 +113,12 @@ https://pixplaysg.com/en/guides/wf-3-30-foundation-videos/?from=em-w3
 
 PixPlay
 
-------------------------------------------------------------------
-
-你好，
-
-大部分開場被滑過去，只有一個原因：講的是你，不是客人。
-
-「我們推出新菜單了。」「我們團隊有 10 年經驗。」都是真的，但沒有人會為這個停下來。
-
-兩個技巧可以解決。
-
-1.「我懂你」的同理（"I See You" Empathy）：把他的處境講得很準，準到他覺得「這在說我」。
-套這句：
-「如果你〔很具體的情況〕，你不是〔他害怕被貼的標籤〕，你只是〔更真實、更溫柔的原因〕。」
-例子（家教）：「如果孩子在家都會，一考試就卡住，他不是懶，他只是缺一套考試的節奏。」
-
-2. 互惠（Reciprocity）：每篇都免費給一個「完整」的東西。不是講一半，再說「私訊我拿另一半」，是完整的一個技巧。人會記得誰先幫過他，準備買的時候，就會私訊那個人。
-
-這週任務：拿一篇舊貼文，用同理句型重寫，結尾給一個完整的小技巧。
-
-不知道要寫什麼題目？這篇幫你規劃前 30 支影片，分成 9 種建立信任的類型：
-https://pixplaysg.com/zh/guides/wf-3-30-foundation-videos/?from=em-w3
-
-PixPlay
-
 
 ==================================================================
 EMAIL 4 · day 6 · sells the full 25 ($27)
 ==================================================================
 
-SUBJECT: The other 18 triggers | 另外 18 個技巧
+SUBJECT: The other 18 triggers
 PREVIEW: Scarcity, Authority, the Decoy Effect and 15 more, each with hooks and a script.
 
 Hi,
@@ -217,35 +142,12 @@ https://payhip.com/b/wW9Nu
 
 PixPlay
 
-------------------------------------------------------------------
-
-你好，
-
-免費 PDF 裡的 7 個技巧，是幾乎任何行業都用得上的，所以我們先挑它們。
-
-完整版有 25 個，分成 5 組：
-- 信任與風險：權威偏誤、選擇的悖論
-- 抓住注意力：稀缺與 FOMO、感官線索、峰終定律
-- 歸屬感：身份認同、我們 vs. 他們、地位與面子
-- 價值與價格：誘餌效應、勞動錯覺、稟賦效應、IKEA 效應
-- 推動行動：承諾與一致、即時滿足、雙曲折現、認知流暢、出糗效應、聚光燈效應
-
-每一個都跟你手上那 7 個一樣：白話的心理原理、可以直接發的開場鉤子、一支完整短影音腳本。
-
-適合你，如果：你每週至少發一篇，想要比同樣三句開場更多的變化。
-先不用買，如果：免費的 7 個你還沒試過。先用它們，第一個月就夠了。
-
-《25 個消費心理技巧》完整版（英文版），27 美元：
-https://payhip.com/b/wW9Nu
-
-PixPlay
-
 
 ==================================================================
 EMAIL 5 · day 9 · sells the Strategic Script System ($59)
 ==================================================================
 
-SUBJECT: Hooks are step one. What do you post every week? | 開場只是第一步，每週要發什麼？
+SUBJECT: Hooks are step one. What do you post every week?
 PREVIEW: 64 topics from your own positioning, so you're never stuck.
 
 Hi,
@@ -268,34 +170,12 @@ https://payhip.com/b/DuAiF
 
 PixPlay
 
-------------------------------------------------------------------
-
-你好，
-
-好的開場能讓人停下來。但發了幾週之後，大部分老闆都會卡在同一個問題：「這週要發什麼？」
-
-所以我們做了 Strategic Script System（策略腳本系統），這是我們自己規劃內容用的方法：
-
-1. 用 4 句話寫出你的定位：你幫誰、他的問題、你給的結果、為什麼是你。
-2. 用 8 宮格方法，把這 4 句變成 64 個精準題目。
-3. 每個題目配一個心理技巧和一支腳本，每篇貼文都有它存在的理由。
-
-做完你會有好幾個月的題目，全部對準你想要的客人，而不是一堆被錯的人按讚的隨機貼文。
-
-適合你，如果：你已經在發文，想要一個計畫，而不是每天早上才想。
-不適合你，如果：你還沒開始發文。先從免費的 7 個技巧開始。
-
-Strategic Script System（英文版），59 美元：
-https://payhip.com/b/DuAiF
-
-PixPlay
-
 
 ==================================================================
 EMAIL 6 · day 12 · ManyChat
 ==================================================================
 
-SUBJECT: Your hook worked. Now who answers the messages? | 開場有效了，誰來回訊息？
+SUBJECT: Your hook worked. Now who answers the messages?
 PREVIEW: Reply to every comment in seconds, even when you're busy.
 
 Hi,
@@ -313,24 +193,6 @@ From here on, you'll get one useful tip from us each week. Hit reply any time.
 
 PixPlay
 
-------------------------------------------------------------------
-
-你好，
-
-開場有效的時候，大家會留言、私訊。真正的問題這時才開始：你很忙，回覆要等好幾個小時，有些人就跟回得比較快的那家買了。
-
-解法：讓第一句回覆自動化。
-ManyChat 可以盯著你的 Instagram 或 Facebook 貼文。有人留言關鍵字（例如「指南」），幾秒內就私訊他你的連結、價目表或預約頁。真正的對話還是你來，機器人只是確保沒有人在等。
-（目前不支援 Threads，只支援 Instagram、Facebook、WhatsApp 等平台。）
-
-我們的教學有完整設定步驟、私訊範本，還有新帳號的 ManyChat 優惠：
-https://pixplaysg.com/zh/guides/manychat-comment-to-dm/?from=em-w6
-
-接下來每週都會收到我們一個實用技巧。有問題隨時回信。
-
-PixPlay
-
-
 
 ==================================================================
 FOOTER · paste at the bottom of EVERY email (below "PixPlay")
@@ -339,7 +201,3 @@ FOOTER · paste at the bottom of EVERY email (below "PixPlay")
 P.S. Everything we've written is free on the site, with templates and real prices: https://pixplaysg.com/en/library/?from=em-foot
 Not sure which tool to pick? This little quiz chooses one for you in 30 seconds: https://pixplaysg.com/en/finder/?from=em-foot
 Got a question? Just hit reply. I read every one.
-
-P.S. 我們寫過的教學都放在網站上，全部免費，有範本也有真實價格：https://pixplaysg.com/zh/library/?from=em-foot
-不知道該選哪個工具？這個小測驗 30 秒幫你挑：https://pixplaysg.com/zh/finder/?from=em-foot
-有問題直接回信就好，每一封我都會看。
