@@ -152,7 +152,7 @@ PREVIEW: 64 topics from your own positioning, so you're never stuck.
 
 Hi,
 
-Good hooks get people to stop. But after a few weeks, most business owners hit the same wall: "What do I post this week?"
+Good hooks get people to stop. But after a few weeks, most creators hit the same wall: "What do I post this week?"
 
 That's why we built the Strategic Script System. It's the system we use to plan content:
 
@@ -160,7 +160,7 @@ That's why we built the Strategic Script System. It's the system we use to plan 
 2. Use the 8-square method to turn those 4 lines into 64 targeted topics.
 3. Pair each topic with a trigger and a script, so every post has a reason to exist.
 
-You end up with months of topics that all point at the customer you want, not random posts that get likes from the wrong people.
+You end up with months of topics that all point at the audience you want, not random posts that get likes from the wrong people.
 
 Who it's for: you already post, and you want a plan instead of deciding every morning.
 Who it's not for: you're not posting yet. Start with the free 7 triggers first.
