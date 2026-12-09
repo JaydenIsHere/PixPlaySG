@@ -1,5 +1,5 @@
 PIXPLAY WELCOME SERIES · 6 emails · written 9 Dec 2026
-For everyone who downloads "7 Psychology Triggers That Stop the Scroll".
+For everyone who downloads a free funnel note ("7 Psychology Triggers That Stop the Scroll" or the "Affiliate Content Roadmap").
 English only (9 Dec 2026: Systeme.io free plan = one list; the posts and emails are English-first). Paste one email per step in the Systeme.io campaign.
 Sender: PixPlay <hello@pixplaysg.com>. Systeme.io adds the unsubscribe link itself.
 No affiliate footer: emails link only to our own Payhip products and pixplaysg.com pages, and the site carries the disclosure.
@@ -13,6 +13,9 @@ Delays (Systeme.io counts each delay from the PREVIOUS email; set it when you cl
   Email 5 · 2 days  (day 8)   sells the Strategic Script System, $59
   Email 6 · 2 days  (day 10)  ManyChat
   (Live in Systeme.io since 9 Dec 2026 as 0/2/2/2/2/2; the DELAY tooltip confirms it counts from the previous email.)
+  9 Dec 2026 ORDER FIX: the campaign list order is the send order, set by each step's "This email will be sent after".
+  It had been running 6→1; re-chained so Email 1 is first (no "sent after") and each next email is "sent after" the one before.
+  Emails 7–36 (nurture-series.md) follow Email 6 in the same campaign.
 
 Links used:
   Free PDF ............ https://payhip.com/b/GRdAx
@@ -25,15 +28,19 @@ Links used:
 EMAIL 1 · send immediately
 ==================================================================
 
-SUBJECT: Your 7 triggers are here (start with #1 today)
+SUBJECT: Your free note is here (plus a welcome gift)
 PREVIEW: One trigger, three hooks, ten minutes.
+(9 Dec 2026: rewritten so it also fits Affiliate Content Roadmap downloaders, who join the same list.)
 
 Hi,
 
-Thanks for downloading "7 Psychology Triggers That Stop the Scroll".
-If you missed the download page, here it is again: https://payhip.com/b/GRdAx
+Thanks for downloading a PixPlay note. If you need it again, the link is in your Payhip email.
 
-Don't try to use all 7 this week. Start with one: Loss Aversion.
+As a welcome gift, here's our most popular note too, free:
+7 Psychology Triggers That Stop the Scroll
+https://payhip.com/b/GRdAx
+
+The next few emails use it, so it's worth grabbing. Don't try all 7 this week. Start with one: Loss Aversion.
 
 People work harder to avoid losing something than to gain the same thing. So instead of "Here's how to get more customers", say what they're losing right now.
 

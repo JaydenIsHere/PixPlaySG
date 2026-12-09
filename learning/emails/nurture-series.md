@@ -2,8 +2,8 @@ PIXPLAY NURTURE SERIES · emails 7–36 (30 emails) · written 9 Dec 2026
 Same Systeme.io campaign ("Welcome – 7 Triggers"), added after Email 6. Replaces the old weekly-tips-1-10 draft (never uploaded).
 Sender: PixPlay <hello@pixplaysg.com>. English only. The P.S. footer is NOT pasted into the body: Systeme.io adds it
 automatically as the account email footer (Settings > Emails), so it appears once on every email.
-UPLOADED 9 Dec 2026 as 30 drafts (Inactive) in campaign 1252424, Classic editor, subject + preview set, links clickable.
-To go live: open each draft in order 7→36, Save and publish with the delay in the table below.
+LIVE 9 Dec 2026: all 30 published in campaign 1252424 (Classic editor), chained 6→7→…→36 with the delays below.
+Campaign now has 36 active emails, 0 drafts. Checked via the step list: order 1–36 and every delay match this table.
 
 RULES (owner, 9 Dec 2026)
 - Teach and help first. Most emails sell nothing.
