@@ -450,7 +450,7 @@ def popup(lang):
             f'<button class="pop-no" type="button" data-pop-close>{"不用了，謝謝" if zh else "No thanks"}</button></div></div>')
 
 
-def page(lang, rel, title, desc, body, tab, extra_head="", og=None, og_type="website"):
+def page(lang, rel, title, desc, body, tab, extra_head="", og=None, og_type="website", pop=True):
     reset_seen()  # body is already built: the next page starts linking brands afresh
     u = UI[lang]
     other = "zh" if lang == "en" else "en"
@@ -503,7 +503,7 @@ def page(lang, rel, title, desc, body, tab, extra_head="", og=None, og_type="web
 </footer>
 </main>
 <div class="toast" role="status" aria-live="polite"></div>
-{popup(lang)}
+{popup(lang) if pop else ""}
 <script>window.PL={{lang:"{lang}",track:"{TRACK_URL}",t:{tjson}}};</script>
 <script src="/lp/app.js?v={VERSION}" defer></script>
 </body>
@@ -1023,6 +1023,55 @@ def about_page(lang):
     return page(lang, "about/", u["about"], u["about_short"], body, "")
 
 
+# /start/: the ONE link in the Threads bio (owner, 10 Dec 2026: keep the bio clean, send people to one landing page).
+# Order: free notes first (they feed the email list), then one card per tool page, framed as the problem it fixes.
+START_TOOLS = [
+    ("manychat", "💬", ("\"Link pls\" comments you answer hours later", "留言「求連結」，你隔好幾小時才回"),
+     ("Send the link by DM automatically, in seconds.", "對方留言關鍵字，連結幾秒內自動私訊過去。")),
+    ("fiverr", "🎬", ("Footage stuck in your camera roll", "影片拍好了，卻一直卡在手機裡"),
+     ("Hand the editing to a freelancer, pay per video.", "把剪輯交給接案剪輯師，一支一支算。")),
+    ("epidemic", "🎵", ("Videos muted over music", "影片因為配樂被靜音"),
+     ("Music that's licensed for your channels.", "用有授權、可商用的音樂。")),
+    ("systemeio", "✉️", ("Followers you can't reach directly", "粉絲很多，卻沒辦法直接聯絡他們"),
+     ("Start a free email list, no website needed.", "免費開始經營 email 名單，不需要網站。")),
+    ("metricool", "📅", ("Posting by hand at the wrong time", "每天手動發文，時間還不對"),
+     ("Write once, schedule the week, see your best hours.", "一次寫好、排程一週，看出你的最佳發文時段。")),
+]
+
+
+def start_page(lang):
+    zh = lang == "zh"
+    i = 1 if zh else 0
+    notes = "".join(
+        f'<a class="pop-card" href="{n["url"]}" target="_blank" rel="noopener" data-out="start-{n["id"]}">'
+        f'<span class="pop-i">{n["icon"]}</span><span><small>{esc(n[lang][0])}</small><b>{esc(n[lang][1])}</b>'
+        f'<span>{esc(n[lang][2])}</span></span><span class="btn">{"免費下載" if zh else "Get it free"} ↗</span></a>'
+        for n in FREE_NOTES if n["url"])
+    tools = "".join(
+        f'<a class="pop-card" href="{url(lang, "go/" + k + "/")}?from=start" data-out="start-go-{k}">'
+        f'<span class="pop-i">{ic}</span><span><small>{esc(LP[k]["name"])}</small><b>{esc(prob[i])}</b>'
+        f'<span>{esc(fix[i])}</span></span></a>' for k, ic, prob, fix in START_TOOLS)
+    L = (lambda en, z: z if zh else en)
+    body = f'''
+<section class="lp-hero">
+  <span class="kicker">👋 {L("Start here", "從這裡開始")}</span>
+  <h1>{L("Content that brings customers,<br>explained free.", "會帶來客人的內容，<br>免費教你。")}</h1>
+  <p class="lede">{L("For small business owners and creators. Grab a free note, or jump to the problem you want fixed today.",
+                     "給小老闆和創作者。先拿一份免費資料，或直接跳到你今天想解決的問題。")}</p>
+</section>
+<section class="lp-sec"><h2>🎁 {L("Free notes", "免費資料")}</h2>
+  <p class="muted">{L("Enter your email on Payhip and it's yours. No payment.", "在 Payhip 留下 email 就能下載，不用付款。")}</p>
+  <div class="start-list">{notes}</div></section>
+<section class="lp-sec"><h2>🛠️ {L("Fix one problem today", "今天先解決一個問題")}</h2>
+  <div class="start-list">{tools}</div></section>
+<a class="next" href="{url(lang, "library/")}"><span class="next-k">{L("Want to learn more?", "想學更多？")}</span>
+  <b>{L("All free guides", "所有免費指南")}</b><span class="next-m">{L("Content, email, affiliate, AI", "內容、Email、聯盟行銷、AI")}</span>{ICONS["arrow"]}</a>
+<p class="disc">{esc(UI[lang]["disclosure_short"])} <a href="{url(lang, "disclosure/")}">{UI[lang]["disclosure_link"]}</a></p>'''
+    return page(lang, "start/", L("Start here", "從這裡開始"),
+                L("Free notes and one-problem fixes for small business content.", "免費資料，和小生意內容的單一問題解法。"),
+                body, "", pop=False)
+
+
 def landing_page(lang, key):
     """/go/<key>/: one tool, one pain, one button (landing.py). The end of the journey for posts and emails."""
     d, u = LP[key], UI[lang]
@@ -1109,6 +1158,7 @@ def main():
         out += [(f"tools/{t['key']}/", tool_guide_page(lang, t)) for t in GUIDE_TOOLS]
         out += [("finder/", finder_page(lang))]
         out += [(f"go/{k}/", landing_page(lang, k)) for k in LP]
+        out += [("start/", start_page(lang))]
         for rel, text in out:
             write(f"{lang}/{rel}index.html", text)
             pages.append(url(lang, rel))

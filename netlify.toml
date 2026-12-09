@@ -17,6 +17,20 @@
   status = 302
   force = true
 
+# Threads bio link (10 Dec 2026): pixplaysg.com/start -> the reader's language. Query (?from=) is kept.
+[[redirects]]
+  from = "/start"
+  to = "/zh/start/"
+  status = 302
+  force = true
+  conditions = {Language = ["zh", "zh-tw", "zh-hk", "zh-hant", "zh-cn", "zh-sg"]}
+
+[[redirects]]
+  from = "/start"
+  to = "/en/start/"
+  status = 302
+  force = true
+
 # Missions were replaced by content pillars (29 Nov 2026); send old links to the articles page.
 [[redirects]]
   from = "/en/missions/*"
