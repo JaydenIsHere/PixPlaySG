@@ -338,3 +338,19 @@ https://pixplaysg.com/services?from=em-w6
 
 PixPlay
 
+
+
+==================================================================
+FOOTER · paste at the bottom of EVERY email (below "PixPlay")
+==================================================================
+
+—
+📚 All free guides (templates, real prices, step-by-step): https://pixplaysg.com/en/library/?from=em-foot
+🔍 Not sure which tool fits your business? Find it in 30 seconds: https://pixplaysg.com/en/finder/?from=em-foot
+🎬 Rather have it done for you? PixPlay makes your short videos: https://pixplaysg.com/services?from=em-foot
+Reply to this email any time. A real person reads it.
+
+📚 所有免費教學（範本、真實價格、一步步做）：https://pixplaysg.com/zh/library/?from=em-foot
+🔍 不知道哪個工具適合你？30 秒找到：https://pixplaysg.com/zh/finder/?from=em-foot
+🎬 想直接交給專人？PixPlay 幫你做短影音：https://pixplaysg.com/services?from=em-foot
+有任何問題，直接回信就好，我們會親自看。
