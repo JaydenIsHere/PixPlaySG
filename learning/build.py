@@ -367,6 +367,14 @@ def render_blocks(lang, slug, blocks):
             out.append(tool_card(lang, b[1]))
         elif kind == "next":
             out.append(next_card(lang, b[1]))
+        elif kind == "freenote":  # free Payhip note box (content.FREE_NOTES); hidden until the note has a url
+            n = next((x for x in FREE_NOTES if x["id"] == b[1]), None)
+            if n and n["url"]:
+                k = "🎁 免費下載" if lang == "zh" else "🎁 Free download"
+                cta = "免費下載" if lang == "zh" else "Get it free"
+                out.append(f'<section class="free" style="margin:28px 0"><span class="kicker">{k} · {esc(n[lang][0])}</span>'
+                           f'<h2>{esc(n[lang][1])}</h2><p>{esc(n[lang][2])}</p>'
+                           f'<a class="btn" href="{n["url"]}" target="_blank" rel="noopener" data-out="free-{n["id"]}">{cta} ↗</a></section>')
         elif kind == "img":
             out.append(media.photo(lang, b[1]))
         elif kind == "fig":

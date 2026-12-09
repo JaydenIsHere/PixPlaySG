@@ -50,7 +50,7 @@
     if (o.indexOf("cta-") === 0) return "Big button";
     if (o.indexOf("brand-") === 0) return "Text link";
     if (o.indexOf("tb-") === 0) return "Toolbox";
-    if (o === "free-pdf") return "Free download";
+    if (o.indexOf("free-") === 0) return "Free download";
     if (o === "services") return "Services button";
     if (a.closest(".tool")) return "Tool card";
     if (a.closest("nav, header")) return "Menu";
