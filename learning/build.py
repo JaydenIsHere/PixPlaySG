@@ -1149,8 +1149,8 @@ def free_signup_page(lang, n):
     <input class="mail-in" type="email" name="email" required autocomplete="email" placeholder="{L("Your email", "你的 email")}" aria-label="Email">
     <button class="btn" type="submit">{L("Send it to me", "免費寄給我")} →</button>
   </form>
-  <p class="muted" style="font-size:14px">{L("Free. The PDF arrives in a minute. Occasional practical tips after that, unsubscribe any time.",
-                                             "免費。PDF 一分鐘內寄到。之後偶爾寄實用技巧，隨時可以取消訂閱。")}</p>
+  <p class="muted" style="font-size:14px">{L("By entering your email you agree to receive these free notes and occasional tips from PixPlay Learning. Unsubscribe any time.",
+                                             "留下 email 即同意收到這份免費資料，以及 PixPlay Learning 的實用技巧電子報，可隨時取消訂閱。")}</p>
 </section>
 <style>.mail-form{{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}}.mail-in{{flex:1 1 220px;min-width:0;font:inherit;font-size:17px;padding:13px 14px;border:2px solid currentColor;border-radius:12px;background:#fff;color:#1f2433}}.mail-form .btn{{flex:0 0 auto;font-size:17px;cursor:pointer}}.mail-hp{{position:absolute;left:-9999px}}</style>
 <script>(function(){{var f=document.querySelector(".mail-form");var q=new URLSearchParams(location.search).get("from");if(q)f.elements["from"].value=q.slice(0,60);}})();</script>'''
