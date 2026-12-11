@@ -14,7 +14,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import LANGS, SITE, UI, PATHS, TOOLS, TOOL_CATS, TESTING, DISCLOSURE, TYPES, ABOUT, FREE_PDF, FREE_NOTES, POPUP_UNTIL  # noqa: E402
+from content import LANGS, SITE, UI, PATHS, TOOLS, TOOL_CATS, TESTING, DISCLOSURE, TYPES, ABOUT, FREE_PDF, FREE_NOTES, POPUP_UNTIL, OWN_MAILER  # noqa: E402
 from guides import GUIDES  # noqa: E402
 from workflow_guides import WF_HUB, WF_STEPS, ELEMENTS  # noqa: E402
 import media  # noqa: E402
@@ -374,7 +374,7 @@ def render_blocks(lang, slug, blocks):
                 cta = "免費下載" if lang == "zh" else "Get it free"
                 out.append(f'<section class="free" style="margin:28px 0"><span class="kicker">{k} · {esc(n[lang][0])}</span>'
                            f'<h2>{esc(n[lang][1])}</h2><p>{esc(n[lang][2])}</p>'
-                           f'<a class="btn" href="{n["url"]}" target="_blank" rel="noopener" data-out="free-{n["id"]}">{cta} ↗</a></section>')
+                           f'<a class="btn" href="{note_url(n, lang)}"{note_tgt()} data-out="free-{n["id"]}">{cta} ↗</a></section>')
         elif kind == "img":
             out.append(media.photo(lang, b[1]))
         elif kind == "fig":
@@ -437,12 +437,12 @@ def popup(lang):
     d = datetime.date.fromisoformat(POPUP_UNTIL)
     until = f"{d.month} 月 {d.day} 日前免費" if zh else f"Free until {d.day} {d.strftime('%b')}"
     cards = "".join(
-        f'<a class="pop-card" href="{n["url"]}" target="_blank" rel="noopener" data-out="pop-{n["id"]}">'
+        f'<a class="pop-card" href="{note_url(n, lang)}"{note_tgt()} data-out="pop-{n["id"]}">'
         f'<span class="pop-i">{n["icon"]}</span><span><small>{esc(n[lang][0])}</small><b>{esc(n[lang][1])}</b>'
         f'<span>{esc(n[lang][2])}</span></span><span class="btn">{"免費下載" if zh else "Get it free"} ↗</span></a>' for n in notes)
     head = "等等，先帶走一份免費資料" if zh else "Before you go: grab a free playbook"
     sub = ("對內容策略或聯盟行銷有興趣？選一份，留下 email 就能下載。" if zh else
-           "Into content strategy or affiliate marketing? Pick one. Enter your email on Payhip and it's yours.")
+           "Into content strategy or affiliate marketing? Pick one. Enter your email " + ("" if OWN_MAILER else "on Payhip ") + "and it's yours.")
     return (f'<div class="pop" data-pop data-until="{POPUP_UNTIL}" hidden><div class="pop-bg" data-pop-close></div>'
             f'<div class="pop-box" role="dialog" aria-modal="true" aria-label="{esc(head)}">'
             f'<button class="pop-x" type="button" data-pop-close aria-label="{"關閉" if zh else "Close"}">×</button>'
@@ -1043,7 +1043,7 @@ def start_page(lang):
     zh = lang == "zh"
     i = 1 if zh else 0
     notes = "".join(
-        f'<a class="pop-card" href="{n["url"]}" target="_blank" rel="noopener" data-out="start-{n["id"]}">'
+        f'<a class="pop-card" href="{note_url(n, lang)}"{note_tgt()} data-out="start-{n["id"]}">'
         f'<span class="pop-i">{n["icon"]}</span><span><small>{esc(n[lang][0])}</small><b>{esc(n[lang][1])}</b>'
         f'<span>{esc(n[lang][2])}</span></span><span class="btn">{"免費下載" if zh else "Get it free"} ↗</span></a>'
         for n in FREE_NOTES if n["url"])
@@ -1060,7 +1060,7 @@ def start_page(lang):
                      "給小老闆和創作者。先拿一份免費資料，或直接跳到你今天想解決的問題。")}</p>
 </section>
 <section class="lp-sec"><h2>🎁 {L("Free notes", "免費資料")}</h2>
-  <p class="muted">{L("Enter your email on Payhip and it's yours. No payment.", "在 Payhip 留下 email 就能下載，不用付款。")}</p>
+  <p class="muted">{L("Enter your email and it's yours. No payment.", "留下 email 就能下載，不用付款。") if OWN_MAILER else L("Enter your email on Payhip and it's yours. No payment.", "在 Payhip 留下 email 就能下載，不用付款。")}</p>
   <div class="start-list">{notes}</div></section>
 <section class="lp-sec"><h2>🛠️ {L("Fix one problem today", "今天先解決一個問題")}</h2>
   <div class="start-list">{tools}</div></section>
@@ -1119,6 +1119,62 @@ def landing_page(lang, key):
 
 
 # ------------------------------------------------------------------------------------------------ write
+
+# ------------------------------------------------------------------------------------------------ free notes + own mailer
+MAILER_FORM = "/api/mail/subscribe"  # proxied to jls-mailer.netlify.app (netlify.toml)
+
+
+def note_url(n, lang):
+    return url(lang, f"free/{n['id']}/") if OWN_MAILER else n["url"]
+
+
+def note_tgt():
+    return "" if OWN_MAILER else ' target="_blank" rel="noopener"'
+
+
+def free_signup_page(lang, n):
+    """/xx/free/<id>/: one note, one email field. Posts to our mailer, which emails the PDF and redirects to /xx/free/thanks/."""
+    zh = lang == "zh"
+    L = (lambda en, z: z if zh else en)
+    small, title, what = n[lang]
+    body = f'''
+<section class="lp-hero">
+  <span class="kicker">{n["icon"]} {L("Free notes", "免費資料")} · {esc(small)}</span>
+  <h1>{esc(title)}</h1>
+  <p class="lede">{esc(what)}</p>
+  <form class="mail-form" method="post" action="{MAILER_FORM}" data-out="signup-{n["id"]}">
+    <input type="hidden" name="list" value="pixplay-{n["id"]}-{lang}">
+    <input type="hidden" name="from" value="">
+    <label class="mail-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+    <input class="mail-in" type="email" name="email" required autocomplete="email" placeholder="{L("Your email", "你的 email")}" aria-label="Email">
+    <button class="btn" type="submit">{L("Send it to me", "免費寄給我")} →</button>
+  </form>
+  <p class="muted" style="font-size:14px">{L("Free. The PDF arrives in a minute. Occasional practical tips after that, unsubscribe any time.",
+                                             "免費。PDF 一分鐘內寄到。之後偶爾寄實用技巧，隨時可以取消訂閱。")}</p>
+</section>
+<style>.mail-form{{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}}.mail-in{{flex:1 1 220px;min-width:0;font:inherit;font-size:17px;padding:13px 14px;border:2px solid currentColor;border-radius:12px;background:#fff;color:#1f2433}}.mail-form .btn{{flex:0 0 auto;font-size:17px;cursor:pointer}}.mail-hp{{position:absolute;left:-9999px}}</style>
+<script>(function(){{var f=document.querySelector(".mail-form");var q=new URLSearchParams(location.search).get("from");if(q)f.elements["from"].value=q.slice(0,60);}})();</script>'''
+    return page(lang, f"free/{n['id']}/", title, what, body, "", pop=False)
+
+
+def free_thanks_page(lang):
+    zh = lang == "zh"
+    L = (lambda en, z: z if zh else en)
+    pdfs = json.dumps({n["id"]: "/free/" + n["pdf"] for n in FREE_NOTES})
+    body = f'''
+<section class="lp-hero" style="text-align:center">
+  <span class="kicker">📬 {L("Check your inbox", "去收信吧")}</span>
+  <h1>{L("Your free notes are on the way", "免費資料已經寄出")}</h1>
+  <p class="lede">{L("It should arrive within a minute. Not there? Check Promotions or Spam, or download it right here:",
+                     "一分鐘內會寄到。沒看到的話，看看「促銷內容」或垃圾郵件，或直接在這裡下載：")}</p>
+  <p><a class="btn" id="dl" href="/free/{FREE_NOTES[0]["pdf"]}" data-out="thanks-pdf">⬇️ {L("Download the PDF", "下載 PDF")}</a></p>
+</section>
+<a class="next" href="{url(lang, "start/")}?from=thanks"><span class="next-k">{L("While you're here", "順便看看")}</span>
+  <b>{L("Fix one problem today", "今天先解決一個問題")}</b><span class="next-m">{L("Free tools and guides", "免費工具和指南")}</span>{ICONS["arrow"]}</a>
+<script>(function(){{var m={pdfs};var k=new URLSearchParams(location.search).get("note");if(m[k])document.getElementById("dl").href=m[k];}})();</script>'''
+    return page(lang, "free/thanks/", L("Check your inbox", "去收信吧"), "", body, "", pop=False)
+
+
 def write(rel_file, text):
     path = os.path.join(PUBLIC, rel_file)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -1159,6 +1215,8 @@ def main():
         out += [("finder/", finder_page(lang))]
         out += [(f"go/{k}/", landing_page(lang, k)) for k in LP]
         out += [("start/", start_page(lang))]
+        if OWN_MAILER:
+            out += [(f"free/{n['id']}/", free_signup_page(lang, n)) for n in FREE_NOTES] + [("free/thanks/", free_thanks_page(lang))]
         for rel, text in out:
             write(f"{lang}/{rel}index.html", text)
             pages.append(url(lang, rel))

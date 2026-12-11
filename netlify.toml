@@ -3,6 +3,13 @@
   publish = "dist"
   functions = "netlify/functions"
 
+# Own mailer (Dec 2026): sign-up forms and unsubscribe links go to the jls-mailer Netlify site (~/threads-automation/mailer).
+[[redirects]]
+  from = "/api/mail/*"
+  to = "https://jls-mailer.netlify.app/api/mail/:splat"
+  status = 200
+  force = true
+
 # PixPlay Learning is the homepage: send "/" to the reader's language (static pages in public/zh and public/en).
 [[redirects]]
   from = "/"
