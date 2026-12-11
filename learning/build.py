@@ -1176,6 +1176,11 @@ def free_thanks_page(lang):
 
 
 def write(rel_file, text):
+    if OWN_MAILER:  # any leftover Payhip free-note link (home button, guide tool lists) -> our own sign-up page
+        lang = rel_file.split("/")[0]
+        if lang in LANGS:
+            for n in FREE_NOTES:
+                text = text.replace(n["url"], url(lang, f"free/{n['id']}/"))
     path = os.path.join(PUBLIC, rel_file)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:

@@ -16,7 +16,7 @@ FREE_PDF = "https://payhip.com/b/GRdAx"
 POPUP_UNTIL = "2026-12-31"
 # Own mailer (~/threads-automation/mailer, Dec 2026): True = free notes use our sign-up pages (/xx/free/<id>/) and our
 # welcome emails instead of Payhip's email gate. Switch on once Resend is verified for pixplaysg.com.
-OWN_MAILER = False
+OWN_MAILER = True
 FREE_NOTES = [
     {"id": "free7", "url": "https://payhip.com/b/GRdAx", "pdf": "7-Psychology-Triggers-Free.pdf", "icon": "🧠",
      "en": ("Content strategy", "7 Psychology Triggers That Stop the Scroll", "7 triggers, 14 hooks and 7 ready-to-film scripts. Any industry."),
