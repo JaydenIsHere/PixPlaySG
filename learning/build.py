@@ -1132,6 +1132,26 @@ def note_tgt():
     return "" if OWN_MAILER else ' target="_blank" rel="noopener"'
 
 
+# Content diagnosis (13 Dec 2026, English first): the answers pick which email series they get (Mailroom list pixplay-content-en,
+# ~/threads-automation/mailer/pixplay_stages.py). Keys must match STAGES / PURPOSES there.
+DX_STAGES = [("start", "I haven't started posting"), ("views", "I post, but few people see it"), ("clicks", "People see it, but nobody clicks"),
+             ("sales", "People click, but nobody buys"), ("systems", "I'm making sales, I want to save time")]
+DX_PURPOSES = [("aff", "Affiliate side income"), ("biz", "My own business or service"), ("brand", "Personal brand")]
+DX_DEFAULT_PURPOSE = {"aff-roadmap": "aff"}  # pre-picked from the note they came for
+
+
+def diagnosis_fields(n):
+    pre = DX_DEFAULT_PURPOSE.get(n["id"])
+    st = "".join(f'<label><input type="radio" name="stage" value="{k}" required><span>{esc(t)}</span></label>' for k, t in DX_STAGES)
+    pu = "".join(f'<label><input type="radio" name="purpose" value="{k}" required{" checked" if k == pre else ""}><span>{esc(t)}</span></label>'
+                 for k, t in DX_PURPOSES)
+    return f"""
+    <fieldset class="dx"><legend>1. Where is your content stuck right now?</legend><div class="chips">{st}</div>
+      <p class="hint">Your emails will focus on this one problem first.</p></fieldset>
+    <fieldset class="dx"><legend>2. What's your content for?</legend><div class="chips">{pu}</div>
+      <p class="hint">So the examples fit what you do.</p></fieldset>"""
+
+
 def free_signup_page(lang, n):
     """/xx/free/<id>/: one note, one email field. Posts to our mailer, which emails the PDF and redirects to /xx/free/thanks/."""
     zh = lang == "zh"
@@ -1143,16 +1163,20 @@ def free_signup_page(lang, n):
   <h1>{esc(title)}</h1>
   <p class="lede">{esc(what)}</p>
   <form class="mail-form" method="post" action="{MAILER_FORM}" data-out="signup-{n["id"]}">
-    <input type="hidden" name="list" value="pixplay-{n["id"]}-{lang}">
+    <input type="hidden" name="list" value="{"pixplay-content-en" if lang == "en" else f"pixplay-{n['id']}-{lang}"}">
+    <input type="hidden" name="note" value="{n["id"]}">{diagnosis_fields(n) if lang == "en" else ""}
     <input type="hidden" name="from" value="">
     <label class="mail-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
     <input class="mail-in" type="email" name="email" required autocomplete="email" placeholder="{L("Your email", "你的 email")}" aria-label="Email">
     <button class="btn" type="submit">{L("Send it to me", "免費寄給我")} →</button>
   </form>
-  <p class="muted" style="font-size:14px">{L("By entering your email you agree to receive these free notes and occasional tips from PixPlay Learning. Unsubscribe any time.",
+  <p class="muted" style="font-size:14px">{L("By entering your email you agree to receive your free notes, a short email series for the stage you picked, and occasional tips from PixPlay Learning. Unsubscribe any time.",
                                              "留下 email 即同意收到這份免費資料，以及 PixPlay Learning 的實用技巧電子報，可隨時取消訂閱。")}</p>
 </section>
-<style>.mail-form{{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}}.mail-in{{flex:1 1 220px;min-width:0;font:inherit;font-size:17px;padding:13px 14px;border:2px solid currentColor;border-radius:12px;background:#fff;color:#1f2433}}.mail-form .btn{{flex:0 0 auto;font-size:17px;cursor:pointer}}.mail-hp{{position:absolute;left:-9999px}}</style>
+<style>.dx{{flex:1 1 100%;border:0;margin:0 0 6px;padding:0}}.dx legend{{font-weight:800;font-size:17px;margin:0 0 8px;padding:0}}.dx .chips{{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}}
+.dx label{{position:relative}}.dx input{{position:absolute;opacity:0;pointer-events:none}}.dx span{{display:block;border:2px solid #1f2433;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;background:#fff;cursor:pointer;line-height:1.3}}
+.dx input:checked+span{{background:#1f2433;color:#fff}}.dx input:focus-visible+span{{outline:3px solid #42E9E3}}.dx .hint{{font-size:13px;opacity:.75;margin:6px 0 0}}
+.mail-form{{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}}.mail-in{{flex:1 1 220px;min-width:0;font:inherit;font-size:17px;padding:13px 14px;border:2px solid currentColor;border-radius:12px;background:#fff;color:#1f2433}}.mail-form .btn{{flex:0 0 auto;font-size:17px;cursor:pointer}}.mail-hp{{position:absolute;left:-9999px}}</style>
 <script>(function(){{var f=document.querySelector(".mail-form");var q=new URLSearchParams(location.search).get("from");if(q)f.elements["from"].value=q.slice(0,60);}})();</script>'''
     return page(lang, f"free/{n['id']}/", title, what, body, "", pop=False)
 

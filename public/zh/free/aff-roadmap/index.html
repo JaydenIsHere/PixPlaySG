@@ -41,6 +41,7 @@
   <p class="lede">7 個步驟、貼文範本、高轉換頁面公式和 30 天計畫（英文版）。</p>
   <form class="mail-form" method="post" action="/api/mail/subscribe" data-out="signup-aff-roadmap">
     <input type="hidden" name="list" value="pixplay-aff-roadmap-zh">
+    <input type="hidden" name="note" value="aff-roadmap">
     <input type="hidden" name="from" value="">
     <label class="mail-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
     <input class="mail-in" type="email" name="email" required autocomplete="email" placeholder="你的 email" aria-label="Email">
@@ -48,7 +49,10 @@
   </form>
   <p class="muted" style="font-size:14px">留下 email 即同意收到這份免費資料，以及 PixPlay Learning 的實用技巧電子報，可隨時取消訂閱。</p>
 </section>
-<style>.mail-form{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}.mail-in{flex:1 1 220px;min-width:0;font:inherit;font-size:17px;padding:13px 14px;border:2px solid currentColor;border-radius:12px;background:#fff;color:#1f2433}.mail-form .btn{flex:0 0 auto;font-size:17px;cursor:pointer}.mail-hp{position:absolute;left:-9999px}</style>
+<style>.dx{flex:1 1 100%;border:0;margin:0 0 6px;padding:0}.dx legend{font-weight:800;font-size:17px;margin:0 0 8px;padding:0}.dx .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dx label{position:relative}.dx input{position:absolute;opacity:0;pointer-events:none}.dx span{display:block;border:2px solid #1f2433;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;background:#fff;cursor:pointer;line-height:1.3}
+.dx input:checked+span{background:#1f2433;color:#fff}.dx input:focus-visible+span{outline:3px solid #42E9E3}.dx .hint{font-size:13px;opacity:.75;margin:6px 0 0}
+.mail-form{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}.mail-in{flex:1 1 220px;min-width:0;font:inherit;font-size:17px;padding:13px 14px;border:2px solid currentColor;border-radius:12px;background:#fff;color:#1f2433}.mail-form .btn{flex:0 0 auto;font-size:17px;cursor:pointer}.mail-hp{position:absolute;left:-9999px}</style>
 <script>(function(){var f=document.querySelector(".mail-form");var q=new URLSearchParams(location.search).get("from");if(q)f.elements["from"].value=q.slice(0,60);})();</script>
 <footer class="foot">
   <p>PixPlay Learning by PixPlaySG.</p>
