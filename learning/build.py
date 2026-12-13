@@ -1137,19 +1137,26 @@ def note_tgt():
 DX_STAGES = [("start", "I haven't started posting"), ("views", "I post, but few people see it"), ("clicks", "People see it, but nobody clicks"),
              ("sales", "People click, but nobody buys"), ("systems", "I'm making sales, I want to save time")]
 DX_PURPOSES = [("aff", "Affiliate side income"), ("biz", "My own business or service"), ("brand", "Personal brand")]
+DX_STAGES_ZH = ["還沒開始發文", "有發文，但沒什麼人看", "有人看，但沒人點", "有人點，但沒成交", "有成交了，想省時間"]
+DX_PURPOSES_ZH = ["聯盟行銷副業", "自己的生意或服務", "個人品牌"]
 DX_DEFAULT_PURPOSE = {"aff-roadmap": "aff"}  # pre-picked from the note they came for
 
 
-def diagnosis_fields(n):
+def diagnosis_fields(n, lang="en"):
+    zh = lang == "zh"
     pre = DX_DEFAULT_PURPOSE.get(n["id"])
-    st = "".join(f'<label><input type="radio" name="stage" value="{k}" required><span>{esc(t)}</span></label>' for k, t in DX_STAGES)
+    stages = [(k, z if zh else t) for (k, t), z in zip(DX_STAGES, DX_STAGES_ZH)]
+    purposes = [(k, z if zh else t) for (k, t), z in zip(DX_PURPOSES, DX_PURPOSES_ZH)]
+    st = "".join(f'<label><input type="radio" name="stage" value="{k}" required><span>{esc(t)}</span></label>' for k, t in stages)
     pu = "".join(f'<label><input type="radio" name="purpose" value="{k}" required{" checked" if k == pre else ""}><span>{esc(t)}</span></label>'
-                 for k, t in DX_PURPOSES)
+                 for k, t in purposes)
+    q1, h1, q2, h2 = (("1. 你的內容現在卡在哪裡？", "接下來的信會先專心解決這一個問題。", "2. 你做內容是為了？", "這樣信裡的例子才會跟你做的事對得上。") if zh else
+                      ("1. Where is your content stuck right now?", "Your emails will focus on this one problem first.", "2. What's your content for?", "So the examples fit what you do."))
     return f"""
-    <fieldset class="dx"><legend>1. Where is your content stuck right now?</legend><div class="chips">{st}</div>
-      <p class="hint">Your emails will focus on this one problem first.</p></fieldset>
-    <fieldset class="dx"><legend>2. What's your content for?</legend><div class="chips">{pu}</div>
-      <p class="hint">So the examples fit what you do.</p></fieldset>"""
+    <fieldset class="dx"><legend>{q1}</legend><div class="chips">{st}</div>
+      <p class="hint">{h1}</p></fieldset>
+    <fieldset class="dx"><legend>{q2}</legend><div class="chips">{pu}</div>
+      <p class="hint">{h2}</p></fieldset>"""
 
 
 def free_signup_page(lang, n):
@@ -1163,15 +1170,15 @@ def free_signup_page(lang, n):
   <h1>{esc(title)}</h1>
   <p class="lede">{esc(what)}</p>
   <form class="mail-form" method="post" action="{MAILER_FORM}" data-out="signup-{n["id"]}">
-    <input type="hidden" name="list" value="{"pixplay-content-en" if lang == "en" else f"pixplay-{n['id']}-{lang}"}">
-    <input type="hidden" name="note" value="{n["id"]}">{diagnosis_fields(n) if lang == "en" else ""}
+    <input type="hidden" name="list" value="pixplay-content-{lang}">
+    <input type="hidden" name="note" value="{n["id"]}">{diagnosis_fields(n, lang)}
     <input type="hidden" name="from" value="">
     <label class="mail-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
     <input class="mail-in" type="email" name="email" required autocomplete="email" placeholder="{L("Your email", "你的 email")}" aria-label="Email">
     <button class="btn" type="submit">{L("Send it to me", "免費寄給我")} →</button>
   </form>
   <p class="muted" style="font-size:14px">{L("By entering your email you agree to receive your free notes, a short email series for the stage you picked, and occasional tips from PixPlay Learning. Unsubscribe any time.",
-                                             "留下 email 即同意收到這份免費資料，以及 PixPlay Learning 的實用技巧電子報，可隨時取消訂閱。")}</p>
+                                             "留下 email 即同意收到這份免費資料、你選的那一步的系列信，以及 PixPlay Learning 的實用技巧電子報，可隨時取消訂閱。")}</p>
 </section>
 <style>.dx{{flex:1 1 100%;border:0;margin:0 0 6px;padding:0}}.dx legend{{font-weight:800;font-size:17px;margin:0 0 8px;padding:0}}.dx .chips{{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}}
 .dx label{{position:relative}}.dx input{{position:absolute;opacity:0;pointer-events:none}}.dx span{{display:block;border:2px solid #1f2433;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;background:#fff;cursor:pointer;line-height:1.3}}
