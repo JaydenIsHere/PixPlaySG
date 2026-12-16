@@ -187,9 +187,9 @@ def hero_src(key, w):
     return f"https://images.unsplash.com/photo-{PHOTOS[key]['id']}?w={w}&h={round(w * 3 / 4)}&fit=crop&crop=faces,center&auto=format&q=72"
 
 
-def hero(lang, key="bts_crew"):
+def hero(lang, key="bts_chef"):  # one photo, no collage (owner, 16 Dec 2026)
     if key in LOCAL:
-        img = local_img(lang, key, "(min-width: 800px) 460px, 100vw", 'class="tall" fetchpriority="high"')
+        img = local_img(lang, key, "(min-width: 800px) 460px, 100vw", 'class="one" fetchpriority="high"')
         if key == "bts_crew":  # collage also has a 1200px version for sharp desktop/retina
             img = img.replace(f'{local_src(key, 900)} 900w"', f'{local_src(key, 900)} 900w, {local_src(key, 1200)} 1200w"')
         return (img

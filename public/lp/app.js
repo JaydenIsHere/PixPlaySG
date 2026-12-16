@@ -277,14 +277,21 @@
   // close the mobile menu after picking a link
   $$(".menu-p a").forEach(function (a) { a.addEventListener("click", function () { var m = a.closest("details"); if (m) m.open = false; }); });
 
-  // free-notes pop-up: when a reader is about to leave (desktop) or reaches the end of the page; once every 3 days
+  // free-notes pop-up: when a reader is about to leave (desktop) or reaches the end of the page.
+  // Only from the third visit, and only once ever (owner, 16 Dec 2026). A new visit = back after 30+ minutes away.
   (function () {
+    var visits = 1, now = Date.now();
+    try {
+      var V = JSON.parse(localStorage.getItem("pl_visits") || "{}");
+      visits = now - (V.t || 0) > 18e5 ? (V.n || 0) + 1 : V.n || 1;
+      localStorage.setItem("pl_visits", JSON.stringify({ n: visits, t: now }));
+    } catch (e) { return; }
     var pop = document.querySelector("[data-pop]");
     if (!pop) return;
     var until = pop.getAttribute("data-until");
     if (until && new Date().toISOString().slice(0, 10) > until) return;
-    var KEY = "pl_pop", GAP = 3 * 864e5, t0 = Date.now(), shown = false;
-    try { if (Date.now() - (+localStorage.getItem(KEY) || 0) < GAP) return; } catch (e) {}
+    var KEY = "pl_pop", t0 = now, shown = false;
+    if (visits < 3 || localStorage.getItem(KEY)) return;
     function open() {
       if (shown || Date.now() - t0 < 8000) return;
       shown = true; pop.hidden = false; document.body.classList.add("pop-on");

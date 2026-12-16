@@ -26,7 +26,7 @@ media.apply(GUIDES)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(os.path.dirname(HERE), "public")
-VERSION = "22"
+VERSION = "23"
 TRACK_FILE = os.path.join(HERE, "stats_url.txt")
 TRACK_URL = open(TRACK_FILE).read().strip() if os.path.exists(TRACK_FILE) else ""
 # Newsletter form (Kit): put the form's action URL from Kit's embed code in newsletter_action.txt. Hidden until then.
@@ -429,7 +429,7 @@ TABS = (("home", ""), ("workflow", "library/?type=workflow"), ("affiliate", "lib
 
 
 def popup(lang):
-    """Leave-page / end-of-page pop-up offering the free notes (shown by app.js at most once every 3 days)."""
+    """Leave-page / end-of-page pop-up offering the free notes (shown by app.js once, from the third visit)."""
     notes = [n for n in FREE_NOTES if n["url"]]
     if not notes or POPUP_UNTIL < datetime.date.today().isoformat():
         return ""
