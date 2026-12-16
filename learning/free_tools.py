@@ -12,7 +12,7 @@ TOOLS = {
 def promo(where):
     """Both tools, for the top of the English home and Start pages."""
     cards = "".join(
-        f'<a class="pop-card" href="/en/free/{k}/?from={where}" data-out="{where}-{k}"><span class="pop-i">{ic}</span>'
+        f'<a class="pop-card" href="/en/free/{k}/" data-out="{where}-{k}"><span class="pop-i">{ic}</span>'
         f'<span><small>Free tool</small><b>{esc(name)}</b><span>{esc(desc)}</span></span><span class="btn">Try it free</span></a>'
         for k, (ic, name, desc) in TOOLS.items())
     return (f'<section class="lp-sec ft-top"><h2>Not sure what to film? Start here</h2>'

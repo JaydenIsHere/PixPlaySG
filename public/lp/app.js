@@ -23,8 +23,19 @@
   // first-touch source: the Threads post tag (?from=) is kept for the whole visit, so later clicks are credited to it
   var from = new URLSearchParams(location.search).get("from");
   try { if (from) sessionStorage.setItem("pl_from", from); else from = sessionStorage.getItem("pl_from") || ""; } catch (e) { from = from || ""; }
+  // the owner's own phones: open any page once with ?count=off (or ?count=on) and nothing they do is counted
+  var q = new URLSearchParams(location.search).get("count");
+  if (q === "off" || q === "on") set("nocount", q === "off");
+  var counted = !get("nocount", false) && location.hostname.indexOf("pixplaysg.com") >= 0;
+  // free tools: one anonymous step ("ideas:prompt") for the Mailroom stats page; never what people type
+  PL.step = function (name) {
+    if (!counted) return;
+    var src = from || (document.referrer.indexOf(location.hostname) > 0 ? "site" : "direct");
+    var data = JSON.stringify({ event: "tool", detail: name, source: src, session: sid });
+    try { navigator.sendBeacon ? navigator.sendBeacon("/api/mail/t", data) : fetch("/api/mail/t", { method: "POST", body: data, keepalive: true }); } catch (e) {}
+  };
   function track(event, label, extra) {
-    if (!PL.track || location.hostname.indexOf("pixplaysg.com") < 0) return;  // previews and local tests are not counted
+    if (!PL.track || !counted) return;  // previews and local tests are not counted
     var d = { event: event, label: label || "", page: "@pl/" + location.pathname, lang: PL.lang,
       ref: from, session: sid, ts: Date.now(), title: (document.title || "").split(" · ")[0].slice(0, 90) };
     if (extra) for (var k in extra) d[k] = extra[k];
@@ -308,5 +319,6 @@
     }, { passive: true });
   })();
 
+  if (q === "off" || q === "on") toast(q === "off" ? "Your visits are not counted on this phone" : "Your visits are counted again");
   paintProgress(); paintSaves();
 })();

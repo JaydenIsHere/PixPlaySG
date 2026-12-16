@@ -3,6 +3,8 @@
 (function () {
   var root = document.querySelector("[data-ft]"); if (!root) return;
   var PL = window.PL || {}, send = function (l) { if (PL.send) PL.send("finder", l); };
+  var TOOL = root.getAttribute("data-ft"), step = function (s) { if (PL.step) PL.step(TOOL + ":" + s); };
+  step("open");
   function $(s, r) { return (r || root).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || root).querySelectorAll(s)); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -19,7 +21,7 @@
 
   function val(id) { return $(id).value.trim().replace(/\s+/g, " "); }
   function prompt(name, text) { $('[data-p="' + name + '"]').textContent = text; }
-  $$("[data-copy]").forEach(function (b) { b.onclick = function () { var n = b.getAttribute("data-copy"); copy(b, $('[data-p="' + n + '"]').textContent, "prompt-" + n); }; });
+  $$("[data-copy]").forEach(function (b) { b.onclick = function () { var n = b.getAttribute("data-copy"); copy(b, $('[data-p="' + n + '"]').textContent, "prompt-" + n); step(n === "14" ? "copy-plan" : "copy"); }; });
   // one tap: copy first (synchronously, before the new tab takes over), then the link opens as normal
   $$("[data-ai]").forEach(function (a) { a.addEventListener("click", function () {
     var n = a.getAttribute("data-ai"), t = $('[data-p="' + n + '"]').textContent, ta = el("textarea"), ok = false;
@@ -30,6 +32,7 @@
     if (!ok && navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {});
     $('[data-done-ai="' + n + '"]').hidden = false;
     if (PL.send) PL.send("copy", "prompt-" + n + "-" + a.textContent);
+    step("ai-" + a.textContent.toLowerCase());
   }); });
   // keep every text box for next time
   function keep(key, ids, changed) {
@@ -109,7 +112,7 @@
         "- Cover at least 6 different Square 1 items and 6 different customers.\n- Start with the 3 that are easiest to film today.\n- Don't put two videos of the same type next to each other.\n\n" +
         "For each day give me: the topic and its number, the first line to say (under 12 words, spoken style), 3 shots to film on my phone, and one closing line that tells viewers what to do next.\n" +
         "Then tell me which 3 you would film first, and why. Never invent facts about my business. Write in " + lang + ".");
-      $("[data-result]").hidden = false; send("ideas-prompt"); go($("[data-result]"));
+      $("[data-result]").hidden = false; send("ideas-prompt"); step("prompt"); go($("[data-result]"));
     };
     if (st) squares();
     return;
@@ -139,6 +142,6 @@
       H.map(function (h, i) { return (i + 1) + ". " + h[0] + ": " + h[1] + ". So " + h[2] + "."; }).join("\n") + "\n\n" + RULES +
       "- Under 14 words each. They will be said out loud, so write the way people talk.\n- The video must be able to keep the promise the hook makes.\n\n" +
       "Format: a table with Trigger | Hook | What to show on screen in the first 2 seconds. Then name the 3 strongest for this viewer and say why in one line each. Write in " + (val("#ft-lang") || "English") + ".");
-    $("[data-result]").hidden = false; send("hooks-prompt"); go($("[data-result]"));
+    $("[data-result]").hidden = false; send("hooks-prompt"); step("prompt"); go($("[data-result]"));
   };
 })();
