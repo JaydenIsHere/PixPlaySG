@@ -24,7 +24,7 @@
   var from = new URLSearchParams(location.search).get("from");
   try { if (from) sessionStorage.setItem("pl_from", from); else from = sessionStorage.getItem("pl_from") || ""; } catch (e) { from = from || ""; }
   function track(event, label, extra) {
-    if (!PL.track) return;
+    if (!PL.track || location.hostname.indexOf("pixplaysg.com") < 0) return;  // previews and local tests are not counted
     var d = { event: event, label: label || "", page: "@pl/" + location.pathname, lang: PL.lang,
       ref: from, session: sid, ts: Date.now(), title: (document.title || "").split(" · ")[0].slice(0, 90) };
     if (extra) for (var k in extra) d[k] = extra[k];
@@ -57,6 +57,7 @@
     if (a.closest("footer")) return "Footer";
     return o ? "Button" : "Link";
   }
+  PL.send = track;  // used by free-tools.js
   track("view");
 
   // ---- done + progress

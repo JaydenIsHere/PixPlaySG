@@ -849,3 +849,43 @@ body.pop-on { overflow: hidden; }
 /* /start/ link-in-bio page */
 .start-list { display: grid; gap: 12px; margin-top: 12px; }
 .start-list .pop-card { color: inherit; text-decoration: none; }
+
+/* free tools (64 ideas, hook maker) */
+[hidden] { display: none !important; }
+.ft { max-width: 720px; margin: 0 auto; }
+.ft-sec h2 { font-size: 21px; font-weight: 900; margin: 0 0 4px; }
+.ft-sec h2 i { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; font-style: normal; font-size: 15px; margin-right: 6px; }
+.ft-sec > p { margin: 0 0 14px; }
+.ft-wide { width: 100%; margin-top: 16px; }
+.ft-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ft-chip { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 10px 14px; font-weight: 800; font-size: 15px; }
+.ft-chip.on { border-color: var(--red); background: var(--red-soft); }
+.ft-sq { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ft-sq textarea, .ft-mid { min-height: 84px; border-radius: 14px; width: 100%; }
+.ft-sq textarea { border: 1.5px solid var(--line); background: var(--bg-2); padding: 10px 6px; font: 700 16px/1.25 "Nunito", sans-serif; color: var(--ink); text-align: center; resize: none; }
+.ft-sq textarea::placeholder { color: #8b8f98; font-weight: 600; }
+.ft-sq textarea:focus, .ft-in:focus { outline: 3px solid rgba(11,138,134,.3); border-color: var(--teal); background: #fff; }
+.ft-sq textarea.bad { border-color: var(--red); background: var(--red-soft); }
+.ft-mid { background: var(--red); color: #fff; display: grid; place-content: center; text-align: center; font-size: 22px; line-height: 1.3; }
+.ft-mid b { font-size: 15px; }
+.ft-64 { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.ft-64 button { aspect-ratio: 1; border: 2px solid transparent; border-radius: 10px; padding: 0; font-size: clamp(15px, 4.6vw, 26px); line-height: 1; }
+.ft-64 button.on { border-color: var(--red); box-shadow: 0 0 0 2px #fff inset; }
+.ft-key { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.ft-key span, .ft-tag { font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 3px 10px; color: var(--ink-2); display: inline-block; }
+.ft-card { border: 2px solid var(--red); border-radius: 18px; padding: 16px; }
+.ft-title { display: block; font-size: 18px; font-weight: 900; line-height: 1.35; margin: 8px 0 10px; }
+.ft-idea p { margin: 0 0 8px; color: var(--ink-2); }
+.ft-idea p small { display: block; font-weight: 900; color: var(--teal); font-size: 12.5px; }
+.ft-mini { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-weight: 800; font-size: 14.5px; }
+.ft-mini button, .ft-hooks button { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 14.5px; }
+.ft-days, .ft-hooks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ft-days li, .ft-hooks li { border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; background: #fff; box-shadow: var(--shadow); }
+.ft-day { float: right; font-weight: 900; color: var(--red); font-size: 14px; }
+.ft-row { display: flex; gap: 10px; margin-top: 14px; }
+.ft-row .btn { flex: 1; }
+.ft-l { display: block; font-weight: 900; margin: 14px 0 6px; }
+.ft-in { width: 100%; font: 700 17px/1.4 "Nunito", sans-serif; color: var(--ink); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: #fff; }
+.ft-hooks b { display: block; font-size: 18px; font-weight: 900; line-height: 1.4; }
+.ft-why { display: block; font-size: 14px; color: var(--ink-2); margin: 6px 0 10px; line-height: 1.5; }
+.ft-after { background: var(--cyan-soft); border-radius: 18px; padding: 18px; }

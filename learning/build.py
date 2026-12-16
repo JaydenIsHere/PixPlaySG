@@ -26,7 +26,7 @@ media.apply(GUIDES)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(os.path.dirname(HERE), "public")
-VERSION = "18"
+VERSION = "19"
 TRACK_FILE = os.path.join(HERE, "stats_url.txt")
 TRACK_URL = open(TRACK_FILE).read().strip() if os.path.exists(TRACK_FILE) else ""
 # Newsletter form (Kit): put the form's action URL from Kit's embed code in newsletter_action.txt. Hidden until then.
@@ -1256,6 +1256,10 @@ def main():
         for rel, text in out:
             write(f"{lang}/{rel}index.html", text)
             pages.append(url(lang, rel))
+    import free_tools  # English only for now
+    for rel, text in free_tools.pages(page, VERSION):
+        write(f"en/{rel}index.html", text)
+        pages.append(url("en", rel))
 
     os.makedirs(os.path.join(PUBLIC, "lp"), exist_ok=True)
     for f in os.listdir(os.path.join(HERE, "static")):
