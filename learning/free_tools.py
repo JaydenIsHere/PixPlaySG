@@ -4,9 +4,19 @@ reader's own AI writes the ideas (the user rejected fill-in-the-blank sentences 
 from html import escape as esc
 
 TOOLS = {
-    "64-ideas": ("🎯", "64 Video Ideas", "8 things you sell × 8 kinds of customers = one prompt that gets you 64 video topics."),
+    "64-ideas": ("🎯", "64 Video Topics", "8 things you sell × 8 kinds of customers = one prompt that gets you 64 video topics."),
     "hook-maker": ("🪝", "Hook Maker", "Get a prompt that writes 10 opening lines built on buyer psychology."),
 }
+
+
+def promo(where):
+    """Both tools, for the top of the English home and Start pages."""
+    cards = "".join(
+        f'<a class="pop-card" href="/en/free/{k}/?from={where}" data-out="{where}-{k}"><span class="pop-i">{ic}</span>'
+        f'<span><small>Free tool</small><b>{esc(name)}</b><span>{esc(desc)}</span></span><span class="btn">Try it free</span></a>'
+        for k, (ic, name, desc) in TOOLS.items())
+    return (f'<section class="lp-sec ft-top"><h2>Not sure what to film? Start here</h2>'
+            f'<p class="muted">Free tools for small business owners. No sign-up.</p><div class="start-list">{cards}</div></section>')
 
 
 def other_tool(key):
@@ -15,7 +25,8 @@ def other_tool(key):
             f'<span class="next-m">{esc(desc)}</span></a>')
 
 
-AIS = (("ChatGPT", "https://chatgpt.com/"), ("Claude", "https://claude.ai/new"), ("Gemini", "https://gemini.google.com/app"))
+AIS = (("ChatGPT", "https://chatgpt.com/"), ("Claude", "https://claude.ai/new"), ("Gemini", "https://gemini.google.com/app"),
+       ("Grok", "https://grok.com/"))
 
 
 def open_ai(name, label):

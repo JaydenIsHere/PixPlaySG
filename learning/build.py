@@ -26,7 +26,7 @@ media.apply(GUIDES)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(os.path.dirname(HERE), "public")
-VERSION = "21"
+VERSION = "22"
 TRACK_FILE = os.path.join(HERE, "stats_url.txt")
 TRACK_URL = open(TRACK_FILE).read().strip() if os.path.exists(TRACK_FILE) else ""
 # Newsletter form (Kit): put the form's action URL from Kit's embed code in newsletter_action.txt. Hidden until then.
@@ -609,6 +609,9 @@ def word_minutes():
 
 
 # ------------------------------------------------------------------------------------------------ pages
+import free_tools  # noqa: E402  (64 topics + hook maker, English only for now)
+
+
 def home(lang):
     u = UI[lang]
     cats = []
@@ -642,6 +645,7 @@ def home(lang):
   </div>
   <div class="hero-pic">{media.hero(lang)}</div>
 </section>
+{free_tools.promo("home") if lang == "en" else ""}
 <section class="cont" data-continue hidden>
   <h2 class="sec">{u["continue_h"]}</h2>
   <a class="cont-card" href="#"><span class="cont-t"></span>{ICONS["arrow"]}</a>
@@ -1059,6 +1063,7 @@ def start_page(lang):
   <p class="lede">{L("For small business owners and creators. Grab a free note, or jump to the problem you want fixed today.",
                      "給小老闆和創作者。先拿一份免費資料，或直接跳到你今天想解決的問題。")}</p>
 </section>
+{free_tools.promo("start") if lang == "en" else ""}
 <section class="lp-sec"><h2>🎁 {L("Free notes", "免費資料")}</h2>
   <p class="muted">{L("Enter your email and it's yours. No payment.", "留下 email 就能下載，不用付款。") if OWN_MAILER else L("Enter your email on Payhip and it's yours. No payment.", "在 Payhip 留下 email 就能下載，不用付款。")}</p>
   <div class="start-list">{notes}</div></section>
@@ -1256,7 +1261,6 @@ def main():
         for rel, text in out:
             write(f"{lang}/{rel}index.html", text)
             pages.append(url(lang, rel))
-    import free_tools  # English only for now
     for rel, text in free_tools.pages(page, VERSION):
         write(f"en/{rel}index.html", text)
         pages.append(url("en", rel))
