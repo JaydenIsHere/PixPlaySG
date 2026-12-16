@@ -20,6 +20,17 @@
   function val(id) { return $(id).value.trim().replace(/\s+/g, " "); }
   function prompt(name, text) { $('[data-p="' + name + '"]').textContent = text; }
   $$("[data-copy]").forEach(function (b) { b.onclick = function () { var n = b.getAttribute("data-copy"); copy(b, $('[data-p="' + n + '"]').textContent, "prompt-" + n); }; });
+  // one tap: copy first (synchronously, before the new tab takes over), then the link opens as normal
+  $$("[data-ai]").forEach(function (a) { a.addEventListener("click", function () {
+    var n = a.getAttribute("data-ai"), t = $('[data-p="' + n + '"]').textContent, ta = el("textarea"), ok = false;
+    ta.value = t; ta.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px"; document.body.appendChild(ta);
+    ta.focus({ preventScroll: true }); ta.setSelectionRange(0, t.length);
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    if (!ok && navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {});
+    $('[data-done-ai="' + n + '"]').hidden = false;
+    if (PL.send) PL.send("copy", "prompt-" + n + "-" + a.textContent);
+  }); });
   // keep every text box for next time
   function keep(key, ids, changed) {
     var o = get(key, {});

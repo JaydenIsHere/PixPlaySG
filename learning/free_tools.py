@@ -18,8 +18,12 @@ def other_tool(key):
 AIS = (("ChatGPT", "https://chatgpt.com/"), ("Claude", "https://claude.ai/new"), ("Gemini", "https://gemini.google.com/app"))
 
 
-def open_ai():
-    return '<div class="ft-ai"><span>Open</span>' + "".join(f'<a href="{u}" target="_blank" rel="noopener" data-out="ft-ai">{n} ↗</a>' for n, u in AIS) + "</div>"
+def open_ai(name, label):
+    """The prompt, then one tap = copied + the AI opens in a new tab; the reader only has to paste."""
+    btns = "".join(f'<a class="btn" href="{u}" target="_blank" rel="noopener" data-out="ft-ai" data-ai="{name}">{n}</a>' for n, u in AIS)
+    return (f'<div class="ft-p"><pre data-p="{name}" tabindex="0" aria-label="{label}"></pre></div><p class="ft-l">Copy it and open:</p><div class="ft-ai">{btns}</div>'
+            f'<p class="ft-done" data-done-ai="{name}" role="status" hidden>✓ Copied. Now paste it into the chat and press send.</p>'
+            f'<button class="btn btn-line ft-wide" type="button" data-copy="{name}">Just copy {label}</button>')
 
 
 def prompt_box(name, label):
@@ -58,8 +62,8 @@ def ideas_body():
 </div>
 <div data-result hidden>
 <section class="ft-sec"><h2>Get your 64 topics</h2>
-  <p class="muted">Copy this, then paste it into ChatGPT, Claude or Gemini. A free account is enough to try it.</p>
-  {prompt_box("64", "the 64-topic prompt")}{open_ai()}</section>
+  <p class="muted">Pick the AI you use. We copy the prompt for you, so you only need to paste it.</p>
+  {open_ai("64", "the 64-topic prompt")}</section>
 <section class="ft-sec"><h2>📅 Then turn them into 14 videos</h2>
   <p class="muted">Paste this second prompt in the same chat. It picks the best 14 and plans two weeks, with first lines and what to film.</p>
   {prompt_box("14", "the 14-video prompt")}</section>
@@ -85,8 +89,8 @@ def hooks_body():
   <p class="fd-err" data-err hidden>Fill in the boxes marked in red first.</p>
   <button class="btn ft-wide" type="button" data-go>Make my prompt</button></section>
 <div data-result hidden><section class="ft-sec"><h2>Get your 10 hooks</h2>
-  <p class="muted">Copy this, then paste it into ChatGPT, Claude or Gemini.</p>
-  {prompt_box("hooks", "the hook prompt")}{open_ai()}</section></div>
+  <p class="muted">Pick the AI you use. We copy the prompt for you, so you only need to paste it.</p>
+  {open_ai("hooks", "the hook prompt")}</section></div>
 <section class="ft-sec"><h2>🧠 The 10 triggers it uses</h2><ul class="ft-tr" data-triggers></ul></section>
 <section class="ft-sec ft-after"><h2>Want to use them yourself?</h2>
   <p>Our free PDF explains 7 triggers, with 14 hooks and 7 ready-to-film scripts. It takes an email to get it.</p>
