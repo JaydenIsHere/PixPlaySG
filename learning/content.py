@@ -13,7 +13,7 @@ FREE_PDF = "https://payhip.com/b/GRdAx"
 
 # Free notes offered in the leave-page / end-of-page pop-up (app.js). url None = hidden until the Payhip link exists.
 # POPUP_UNTIL: the "free until" date shown in the pop-up; after it the pop-up stops by itself (build and app.js both check).
-POPUP_UNTIL = "2026-12-31"
+POPUP_UNTIL = ""  # no end date: the notes stay free (owner, 16 Dec 2026)
 # Own mailer (~/threads-automation/mailer, Dec 2026): True = free notes use our sign-up pages (/xx/free/<id>/) and our
 # welcome emails instead of Payhip's email gate. Switch on once Resend is verified for pixplaysg.com.
 OWN_MAILER = True

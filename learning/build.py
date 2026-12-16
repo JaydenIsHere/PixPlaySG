@@ -431,11 +431,11 @@ TABS = (("home", ""), ("workflow", "library/?type=workflow"), ("affiliate", "lib
 def popup(lang):
     """Leave-page / end-of-page pop-up offering the free notes (shown by app.js once, from the third visit)."""
     notes = [n for n in FREE_NOTES if n["url"]]
-    if not notes or POPUP_UNTIL < datetime.date.today().isoformat():
+    if not notes or (POPUP_UNTIL and POPUP_UNTIL < datetime.date.today().isoformat()):
         return ""
     zh = lang == "zh"
-    d = datetime.date.fromisoformat(POPUP_UNTIL)
-    until = f"{d.month} 月 {d.day} 日前免費" if zh else f"Free until {d.day} {d.strftime('%b')}"
+    d = datetime.date.fromisoformat(POPUP_UNTIL) if POPUP_UNTIL else None
+    until = ("免費" if zh else "Free") if not d else f"{d.month} 月 {d.day} 日前免費" if zh else f"Free until {d.day} {d.strftime('%b')}"
     cards = "".join(
         f'<a class="pop-card" href="{note_url(n, lang)}"{note_tgt()} data-out="pop-{n["id"]}">'
         f'<span class="pop-i">{n["icon"]}</span><span><small>{esc(n[lang][0])}</small><b>{esc(n[lang][1])}</b>'
