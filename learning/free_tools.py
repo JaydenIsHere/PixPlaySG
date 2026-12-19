@@ -82,7 +82,6 @@ def ideas_body():
   <p>We use Metricool to line up a week of posts. There's a free plan. Partner link: we may earn a commission, at no extra cost to you.</p>
   <a class="btn btn-line" href="/en/go/metricool/?from=ft-ideas" data-out="ft-metricool">See how we schedule →</a></section>
 </div>
-{other_tool("hook-maker")}
 </div>'''
 
 
@@ -106,7 +105,6 @@ def hooks_body():
 <section class="ft-sec ft-after"><h2>Want to use them yourself?</h2>
   <p>Our free PDF explains 7 triggers, with 14 hooks and 7 ready-to-film scripts. It takes an email to get it.</p>
   <a class="btn btn-line" href="/en/free/free7/?from=ft-hooks" data-out="ft-free7">Get the free PDF →</a></section>
-{other_tool("64-ideas")}
 </div>'''
 
 

@@ -643,7 +643,7 @@ def home(lang):
       <a class="btn btn-line" href="{url(lang, "tools/")}">🧰 {u["cta_library"]}</a>
     </div>
   </div>
-  <div class="hero-pic">{media.hero(lang)}</div>
+  <div class="hero-pic">{media.strategy_board(lang)}</div>
 </section>
 {free_tools.promo("home") if lang == "en" else ""}
 <section class="cont" data-continue hidden>

@@ -362,6 +362,10 @@ MEDIA = {
     "wf-7-posting-scheduling": {"cover": "stats", "insert": []},
     "how-to-use-epidemic-sound": {"cover": "dj", "insert": []},
     "how-to-find-a-logo-designer-on-fiverr": {"cover": "designer", "insert": []},
+    "fiverr-price-guide": {"cover": "nomad", "insert": []},
+    "hire-a-video-editor-on-fiverr": {"cover": "studio", "insert": []},
+    "manychat-comment-to-dm": {"cover": "office", "insert": []},
+    "is-affiliate-marketing-passive-income": {"cover": "swing", "insert": []},
     "what-is-metricool": {"cover": "stats", "insert": []},
     "metricool-integrations": {"cover": "creator_desk", "insert": []},
     "metricool-google-business-profile": {"cover": "barista", "insert": []},
@@ -438,3 +442,42 @@ def apply(guides):
             for pos, block in sorted(m["insert"], key=lambda x: -x[0]):
                 blocks.insert(pos, block)
             g[lang]["blocks"] = blocks
+
+
+# Home hero (owner, 19 Dec 2026): replaces the on-set photo with a "content plan" board built from the site's own
+# frameworks: what you sell x who buys (64 Video Topics), hooks tested A vs B (Hook Maker), and a planned week.
+BOARD = {
+    "en": {"title": "Content plan", "tag": "Week 1", "grid": "Who it's for", "sell": "What you sell",
+           "rows": ["Birthday cakes", "Egg-free cakes", "Cupcake boxes"], "cols": ["Busy parents", "Allergy families", "Offices"],
+           "pick": "Egg-free cake × allergy family", "hooks": "Hook test", "a": "Curiosity", "b": "Loss aversion",
+           "a_line": "“The one thing we never put in our cakes.”", "b_line": "“Most party cakes aren't safe for her. This one is.”",
+           "win": "keep the winner", "days": ["M", "T", "W", "T", "F", "S", "S"],
+           "plan": ["Problem", "", "How we fix it", "", "Mistake to avoid", "", "Result"], "label": "A content plan: a what-you-sell by who-buys grid, two hooks tested against each other, and a week of planned posts"},
+    "zh": {"title": "內容企劃", "tag": "第 1 週", "grid": "給誰看", "sell": "你賣什麼",
+           "rows": ["生日蛋糕", "無蛋蛋糕", "杯子蛋糕禮盒"], "cols": ["忙碌爸媽", "過敏家庭", "辦公室"],
+           "pick": "無蛋蛋糕 × 過敏家庭", "hooks": "開頭測試", "a": "好奇心", "b": "損失規避",
+           "a_line": "「我們的蛋糕，永遠不放這一樣。」", "b_line": "「大部分派對蛋糕她都不能吃，這個可以。」",
+           "win": "留下表現好的", "days": ["一", "二", "三", "四", "五", "六", "日"],
+           "plan": ["痛點", "", "怎麼解決", "", "常見錯誤", "", "成果"], "label": "內容企劃板：你賣什麼 × 誰會買的表格、兩個開頭互相測試、一週的發文計畫"},
+}
+
+
+def strategy_board(lang):
+    b = BOARD[lang]
+    head = "".join(f"<span>{esc(c)}</span>" for c in b["cols"])
+    rows = ""
+    for r, name in enumerate(b["rows"]):
+        cells = "".join(f'<i class="{"on" if (r, c) == (1, 1) else ""}"></i>' for c in range(3))
+        rows += f'<div class="sb-row"><b>{esc(name)}</b>{cells}</div>'
+    week = "".join(f'<div class="sb-day{" on" if p else ""}"><small>{esc(d)}</small>{f"<span>{esc(p)}</span>" if p else ""}</div>'
+                   for d, p in zip(b["days"], b["plan"]))
+    return (f'<div class="sboard" role="img" aria-label="{esc(b["label"])}">'
+            f'<div class="sb-top"><strong>📋 {esc(b["title"])}</strong><em>{esc(b["tag"])}</em></div>'
+            f'<div class="sb-card"><div class="sb-cap">{esc(b["sell"])} × {esc(b["grid"])}</div>'
+            f'<div class="sb-grid"><div class="sb-row sb-h"><b></b>{head}</div>{rows}</div>'
+            f'<div class="sb-pick">🎯 {esc(b["pick"])}</div></div>'
+            f'<div class="sb-card"><div class="sb-cap">🪝 {esc(b["hooks"])}</div>'
+            f'<div class="sb-ab"><div><em>A · {esc(b["a"])}</em><p>{esc(b["a_line"])}</p><div class="sb-bar"><span style="width:46%"></span></div></div>'
+            f'<div class="win"><em>B · {esc(b["b"])}</em><p>{esc(b["b_line"])}</p><div class="sb-bar"><span style="width:78%"></span></div></div></div>'
+            f'<div class="sb-note">✓ {esc(b["win"])}</div></div>'
+            f'<div class="sb-week">{week}</div></div>')
