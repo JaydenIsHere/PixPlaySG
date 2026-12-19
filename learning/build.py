@@ -612,24 +612,40 @@ def word_minutes():
 import free_tools  # noqa: E402  (64 topics + hook maker, English only for now)
 
 
+# Home (19 Dec 2026, owner: too many blogs on one page): 3 hand-picked guides + one tile per topic, not all 82 cards.
+START_HERE = ["wf-1-brand-positioning", "hire-a-video-editor-on-fiverr", "what-is-metricool"]
+HOME_UI = {
+    "en": {"start_k": "Start here", "start_h": "Three guides worth your first 15 minutes",
+           "start_p": "Our most complete, practical guides. If you only read three, read these.",
+           "topics_h": "Browse by topic", "topics_p": "Pick what you're working on. Each topic opens its own page.",
+           "n": "guides", "tools_n": "tools compared"},
+    "zh": {"start_k": "從這裡開始", "start_h": "先花 15 分鐘看這三篇",
+           "start_p": "我們最完整、最實用的指南。只看三篇的話，就看這三篇。",
+           "topics_h": "依主題瀏覽", "topics_p": "選你現在在做的事，每個主題都有自己的頁面。",
+           "n": "篇", "tools_n": "個工具比較"},
+}
+
+
 def home(lang):
-    u = UI[lang]
-    cats = []
-    for n, (k, t) in enumerate(TYPES.items(), 1):
-        arts = [g for g in by_date() if g["kind"] == k]
-        if not arts:
+    u, h = UI[lang], HOME_UI[lang]
+    start = "".join(article_card(lang, GUIDES[x]) for x in START_HERE)
+    tiles = []
+    for k, t in TYPES.items():
+        n = sum(1 for g in GUIDES.values() if g["kind"] == k)
+        if not n:
             continue
-        cards = "".join(article_card(lang, g) for g in arts)
-        extra = ""
-        if k == "tools":
-            extra = (f'<div class="tgrid pillar-tools">{"".join(tool_tile(lang, x) for x in GUIDE_TOOLS)}</div>'
-                     f'<a class="cat-more" href="{url(lang, "tools/")}">{u["tg"]["all"]} →</a>{finder_promo(lang)}')
-        cats.append(f'''<section class="cat" style="--c:{t["color"]}">
-  <div class="cat-h"><span class="cat-n">{n}</span><div><h2>{t["icon"]} {esc(t[lang])}</h2><p>{esc(t["d" + lang])}</p></div></div>
-  <div class="rail">{cards}</div>
-  <a class="cat-more" href="{url(lang, "library/")}?type={k}">{u["pillar_all"]}「{esc(t[lang])}」→</a>
-  {extra}
-</section>''')
+        href = url(lang, "tools/") if k == "tools" else f'{url(lang, "library/")}?type={k}'
+        count = f'{len(GUIDE_TOOLS)} {h["tools_n"]}' if k == "tools" else f'{n} {h["n"]}'
+        tiles.append(f'<a class="topic" href="{href}" style="--c:{t["color"]}"><span class="topic-i">{t["icon"]}</span>'
+                     f'<b>{esc(t[lang])}</b><small>{esc(t["d" + lang])}</small><span class="topic-n">{count} →</span></a>')
+    cats = [f'''<section class="start">
+  <span class="kicker">{h["start_k"]}</span><h2>{esc(h["start_h"])}</h2><p class="muted">{esc(h["start_p"])}</p>
+  <div class="start-grid">{start}</div>
+</section>
+<section class="topics">
+  <h2>{esc(h["topics_h"])}</h2><p class="muted">{esc(h["topics_p"])}</p>
+  <div class="topic-grid">{"".join(tiles)}</div>
+</section>''']
     work = "".join(
         f'<a class="work" href="{href}"{BLANK if href.startswith("http") else ""}>'
         f'<b>{esc(t)}</b><small>{esc(d)}</small></a>' for t, d, href in u["work_items"])

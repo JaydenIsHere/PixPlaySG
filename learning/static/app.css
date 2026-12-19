@@ -913,3 +913,19 @@ body.pop-on { overflow: hidden; }
 @keyframes sbpulse { 50% { box-shadow: 0 0 0 7px var(--red-soft); } }
 @media (prefers-reduced-motion: reduce) { .sb-row i.on { animation: none; } }
 .hero-pic img.one.sq { aspect-ratio: 1 / 1; object-position: 50% 55%; }
+
+/* Home: start here + topic tiles (19 Dec 2026) */
+.start, .topics { margin: 34px 0; }
+.start h2, .topics h2 { margin: 4px 0 4px; }
+.start-grid { display: grid; gap: 14px; margin-top: 16px; }
+.topic-grid { display: grid; gap: 12px; margin-top: 16px; }
+.topic { display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 14px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--c); box-shadow: var(--shadow); color: var(--ink); transition: transform .12s ease; }
+.topic:hover { transform: translateY(-2px); }
+.topic-i { font-size: 22px; }
+.topic b { font-size: 16px; }
+.topic small { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.topic-n { margin-top: auto; padding-top: 8px; font-weight: 700; font-size: 13px; color: var(--c); }
+@media (min-width: 700px) { .start-grid { grid-template-columns: repeat(3, 1fr); } .topic-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .topic-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 700px) and (max-width: 999px) { .topic:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 1000px) { .topic:last-child:nth-child(3n+1) { grid-column: 1 / -1; } }
