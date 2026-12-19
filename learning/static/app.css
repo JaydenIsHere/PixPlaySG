@@ -912,3 +912,4 @@ body.pop-on { overflow: hidden; }
 .sb-day.on { border-color: var(--red); background: var(--red-soft); }
 @keyframes sbpulse { 50% { box-shadow: 0 0 0 7px var(--red-soft); } }
 @media (prefers-reduced-motion: reduce) { .sb-row i.on { animation: none; } }
+.hero-pic img.one.sq { aspect-ratio: 1 / 1; object-position: 50% 55%; }
